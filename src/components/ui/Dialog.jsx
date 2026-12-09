@@ -31,7 +31,7 @@ const FOCUSABLE =
 function DialogPanel({
   onClose,
   closeLabel = 'Close',
-  fullscreenMobile = false,
+  mobile = 'sheet',
   title,
   hideTitle,
   size,
@@ -107,7 +107,7 @@ function DialogPanel({
         tabIndex={-1}
         className={cn(
           'relative flex w-full flex-col overflow-hidden border border-line bg-surface shadow-lift outline-none sm:max-h-[92dvh] sm:rounded-panel',
-          fullscreenMobile ? 'h-[100dvh] max-sm:border-0 sm:h-auto' : 'max-h-[92dvh] rounded-t-panel',
+          mobile === 'fullscreen' ? 'h-[100dvh] max-sm:border-0 sm:h-auto' : 'max-h-[92dvh] rounded-t-panel',
           widths[size] || widths.md,
           className
         )}
@@ -142,6 +142,8 @@ function DialogPanel({
 /**
  * Accessible modal dialog: role=dialog + aria-modal, labelled by `title`,
  * focus trap, Esc to close, focus restore, shared scroll lock, background inert.
+ * On small screens `mobile="sheet"` (default) rises from the bottom edge and
+ * `mobile="fullscreen"` fills the viewport.
  */
 export default function Dialog({ open, ...props }) {
   if (typeof document === 'undefined') return null;

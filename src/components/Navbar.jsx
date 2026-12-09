@@ -189,7 +189,7 @@ export default function Navbar({ onOpenCVModal }) {
         onClose={() => setMenuOpen(false)}
         title={ui.common.menu}
         closeLabel={ui.common.menuClose}
-        fullscreenMobile
+        mobile="fullscreen"
         bodyClassName="px-5 py-6 sm:px-7"
       >
         <nav aria-label={ui.nav.primary}>
