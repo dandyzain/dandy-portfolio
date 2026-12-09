@@ -70,6 +70,8 @@ export const uiCopy = {
       whatIDo: 'What I do',
       principles: 'How I work',
       basedIn: 'Based in',
+      readMore: 'Read more',
+      showLess: 'Show fewer',
     },
     experience: {
       eyebrow: 'Experience',
@@ -258,6 +260,8 @@ export const uiCopy = {
       whatIDo: 'Yang saya kerjakan',
       principles: 'Cara saya bekerja',
       basedIn: 'Berbasis di',
+      readMore: 'Baca selengkapnya',
+      showLess: 'Tampilkan lebih sedikit',
     },
     experience: {
       eyebrow: 'Pengalaman',

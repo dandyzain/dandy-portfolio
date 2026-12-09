@@ -88,6 +88,64 @@ test.describe('section navigation on tablets', () => {
   });
 });
 
+test.describe('experience tabs', () => {
+  test('a row of tabs on a tablet, with the detail below', async ({ page }) => {
+    await page.setViewportSize({ width: 834, height: 1000 });
+    await page.goto('/');
+    await expect(page.locator('#experience [role="tablist"]')).toHaveAttribute('aria-orientation', 'horizontal');
+    const tabs = page.getByRole('tab');
+    // One tab per experience; the phone accordion lists the same entries.
+    await expect(tabs).toHaveCount(await page.locator('#experience h3 > button').count());
+    const [first, second] = [await box(tabs.nth(0)), await box(tabs.nth(1))];
+    expect(Math.abs(first.y - second.y), 'first two tabs share a row').toBeLessThan(2);
+    await expect(page.locator('#experience h3 > button').first()).toBeHidden();
+  });
+
+  test('a list down the side on a desktop, driven by the arrow keys', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto('/');
+    await expect(page.locator('#experience [role="tablist"]')).toHaveAttribute('aria-orientation', 'vertical');
+    const tabs = page.getByRole('tab');
+    await tabs.nth(0).focus();
+    await page.keyboard.press('ArrowDown');
+    await expect(tabs.nth(1)).toHaveAttribute('aria-selected', 'true');
+    await expect(tabs.nth(1)).toBeFocused();
+    await expect(page.getByRole('tabpanel')).toHaveAttribute('aria-labelledby', await tabs.nth(1).getAttribute('id'));
+  });
+
+  test('on a phone the tabs become an accordion', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/');
+    await expect(page.getByRole('tab').first()).toBeHidden();
+    await expect(page.locator('#experience h3 > button').first()).toBeVisible();
+  });
+});
+
+test.describe('about: paragraphs 3–4 fold below 768px', () => {
+  test('on a phone they sit behind a toggle that opens them', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/');
+    const toggle = page.locator('#about button[aria-controls]');
+    await expect(toggle).toBeVisible();
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    const region = page.locator(`[id="${await toggle.getAttribute('aria-controls')}"]`);
+    await expect(region).toHaveAttribute('inert', '');
+    await toggle.click();
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    await expect(region).not.toHaveAttribute('inert', '');
+  });
+
+  test('from 768px every paragraph shows and the toggle is gone', async ({ page }) => {
+    await page.setViewportSize({ width: 834, height: 1000 });
+    await page.goto('/');
+    const toggle = page.locator('#about button[aria-controls]');
+    await expect(toggle).toBeHidden();
+    const region = page.locator(`[id="${await toggle.getAttribute('aria-controls')}"]`);
+    await expect(region).not.toHaveAttribute('inert', '');
+    await expect(region.locator('p').last()).toBeVisible();
+  });
+});
+
 test('no horizontal scroll from 320 to 1920 wide', async ({ page }) => {
   for (const width of [320, 390, 768, 834, 1024, 1280, 1920]) {
     await page.setViewportSize({ width, height: 900 });

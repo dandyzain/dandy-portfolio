@@ -6,6 +6,7 @@ import { sectionIndex } from '../data/sections';
 import { shortTitle } from '../data/projectMeta';
 import { useCopy } from '../hooks/useCopy';
 import { useProjects } from '../hooks/useProjects';
+import { useMediaQuery } from '../hooks/useMediaQuery';
 import { openProject, projectPath } from '../lib/projectUrl';
 import { cn } from '../lib/cn';
 import { drawLine, duration, ease, pop, rowRise, spring, stagger } from '../lib/motion';
@@ -122,6 +123,7 @@ export default function Experience() {
   const [openMobile, setOpenMobile] = useState(experiences[0].id);
   const tabRefs = useRef([]);
   const baseId = useId();
+  const isDesktop = useMediaQuery('(min-width: 1024px)');
 
   const relatedFor = (exp) => projects.filter((p) => p.client.toLowerCase().includes(exp.company.toLowerCase()));
   const activeIndex = experiences.findIndex((e) => e.id === selected);
@@ -147,13 +149,13 @@ export default function Experience() {
       title={ui.experience.title}
       intro={t.experience.subtitle}
     >
-      {/* Desktop: vertical tabs */}
-      <div className="hidden gap-12 lg:grid lg:grid-cols-12">
+      {/* md: tabs in a row above the detail. lg: tabs down the side, beside it. */}
+      <div className="hidden md:block lg:grid lg:grid-cols-12 lg:gap-12">
         <div
           role="tablist"
-          aria-orientation="vertical"
+          aria-orientation={isDesktop ? 'vertical' : 'horizontal'}
           aria-label={ui.experience.listLabel}
-          className="relative col-span-4 border-l border-line"
+          className="mb-8 grid grid-cols-2 gap-x-6 lg:col-span-4 lg:mb-0 lg:block lg:border-l lg:border-line"
         >
           {experiences.map((exp, i) => {
             const isSel = exp.id === selected;
@@ -168,13 +170,13 @@ export default function Experience() {
                 tabIndex={isSel ? 0 : -1}
                 onClick={() => setSelected(exp.id)}
                 onKeyDown={(e) => onTabKey(e, i)}
-                className="group relative block w-full py-4 pl-6 pr-2 text-left"
+                className="group relative block w-full border-t border-line py-4 pr-2 text-left lg:border-t-0 lg:pl-6"
               >
                 {isSel && (
                   <motion.span
                     layoutId="exp-active"
                     transition={spring}
-                    className="absolute -left-px bottom-2 top-2 w-0.5 rounded-full bg-signal"
+                    className="absolute inset-x-0 -top-px h-0.5 rounded-full bg-signal lg:inset-x-auto lg:-left-px lg:bottom-2 lg:top-2 lg:h-auto lg:w-0.5"
                     aria-hidden="true"
                   />
                 )}
@@ -195,7 +197,7 @@ export default function Experience() {
           })}
         </div>
 
-        <div className="col-span-8">
+        <div className="lg:col-span-8">
           <AnimatePresence mode="wait" initial={false}>
             <Card
               as={motion.div}
@@ -217,8 +219,8 @@ export default function Experience() {
         </div>
       </div>
 
-      {/* Mobile/tablet: accordion */}
-      <ul className="divide-y divide-line border-y border-line lg:hidden">
+      {/* Phone: accordion */}
+      <ul className="divide-y divide-line border-y border-line md:hidden">
         {experiences.map((exp) => {
           const open = openMobile === exp.id;
           const panelId = `${baseId}-m-${exp.id}`;
