@@ -18,10 +18,6 @@ export const portfolioData = {
     linkedin: 'https://www.linkedin.com/in/dandy-zain-ab380a290',
     github: 'https://github.com/dandyzain',
     avatar: '/images/portrait-640.webp',
-    status: {
-      en: 'Available for Hire & Collaborations',
-      id: 'Terbuka untuk Peluang Kerja & Kolaborasi',
-    },
     bio: {
       en: [
         'I am a Full Stack Developer with experience in web and mobile application development. I specialize in building robust enterprise architectures and distributed systems using Laravel, Express.js, and modern Next.js/React ecosystems, alongside cutting-edge graph workflow orchestration (DAG) and RAG vector search engines.',
