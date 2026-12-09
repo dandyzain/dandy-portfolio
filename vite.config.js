@@ -34,9 +34,35 @@ function pdfjsCMaps() {
   };
 }
 
+// The hero's lead paragraph is the LCP element on phones and uses this family (Latin
+// subset). Preloading it lets the paragraph paint in its final face on first render.
+// Without it, the font swaps in a moment later and reflows the paragraph (CLS).
+const LEAD_FONT_FILE = /^plus-jakarta-sans-latin-wght-normal-.*\.woff2$/;
+
+function preloadLeadFont() {
+  return {
+    name: 'preload-lead-font',
+    apply: 'build',
+    transformIndexHtml: {
+      order: 'post',
+      handler(html, ctx) {
+        const files = Object.keys(ctx.bundle || {}).filter((f) => LEAD_FONT_FILE.test(f.split('/').pop()));
+        return {
+          html,
+          tags: files.map((f) => ({
+            tag: 'link',
+            attrs: { rel: 'preload', as: 'font', type: 'font/woff2', crossorigin: '', href: `/${f}` },
+            injectTo: 'head',
+          })),
+        };
+      },
+    },
+  };
+}
+
 // https://vitejs.dev/config/
 export default defineConfig({
-  plugins: [react(), pdfjsCMaps()],
+  plugins: [react(), pdfjsCMaps(), preloadLeadFont()],
   server: {
     port: 3000,
     open: false,

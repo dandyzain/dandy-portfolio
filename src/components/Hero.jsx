@@ -18,9 +18,9 @@ import { allProjects } from '../hooks/useProjects';
 import { useAmbientMotion } from '../context/MotionContext';
 
 // Entrance choreography: one sequence (~1.2s), never repeated.
-const seq = (i, delay = 0.08 + i * 0.09) => ({
+const seq = (i) => ({
   initial: { opacity: 0, y: 16 },
-  animate: { opacity: 1, y: 0, transition: { duration: duration.slow + 0.1, ease: ease.out, delay } },
+  animate: { opacity: 1, y: 0, transition: { duration: duration.slow + 0.1, ease: ease.out, delay: 0.08 + i * 0.09 } },
 });
 
 // Borders for a 2-col grid on mobile that becomes 4-col on desktop.
@@ -204,8 +204,10 @@ export default function Hero({ onOpenCVModal }) {
   // Headline count excludes coursework/exam/concept projects.
   const projectCount = allProjects.filter((p) => !p.academic).length;
   const h = ui.hero;
-  // Phones get a shorter entrance. The lead is the LCP element there, so it starts almost at once.
+  // Phones get a shorter entrance. The lead is the LCP element there, so it paints at once
+  // rather than fading in (the fade would hold its paint back by a few hundred ms).
   const compact = !useMediaQuery('(min-width: 768px)');
+  const leadMotion = compact ? { initial: false } : seq(3);
 
   const years = personal.stats.find((s) => /year/i.test(s.label.en))?.value || '4+';
   const proof = [
@@ -278,7 +280,7 @@ export default function Hero({ onOpenCVModal }) {
             </h1>
 
             <motion.p
-              {...seq(3, compact ? 0.12 : undefined)}
+              {...leadMotion}
               className="mt-6 max-w-prose text-[0.95rem] leading-[1.6] text-ink-2 sm:mt-7 sm:text-lg sm:leading-relaxed"
             >
               <MarkedText
