@@ -112,6 +112,20 @@ Selama secret belum diisi, workflow dilewati tanpa error. Jalankan manual lewat 
 
 ---
 
+## 🧪 Kualitas kode & pengujian
+
+| Perintah | Isi |
+| --- | --- |
+| `npm run lint` | ESLint (aturan React Hooks, jsx-a11y, variabel tak terpakai) |
+| `npm run format:check` | Prettier (`.prettierrc.json`); `npm run format` untuk memperbaiki |
+| `npm test` | Unit & komponen dengan Vitest + Testing Library (`src/**/*.test.*`) |
+| `npm run test:e2e` | Playwright di build produksi (`e2e/`); Chromium diambil dari instalasi yang ada bila `PLAYWRIGHT_BROWSERS_PATH` diset |
+| `npm run check` | Lint + format + unit + build |
+
+Playwright mencari browser di `PLAYWRIGHT_BROWSERS_PATH` bila diset. Di mesin baru, pasang dulu dengan `npx playwright install chromium`.
+
+---
+
 ## 📬 Kontak
 
 - **Email**: [dandyzain.work@gmail.com](mailto:dandyzain.work@gmail.com)
