@@ -1,9 +1,10 @@
 import { useEffect, useId, useRef } from 'react';
 import { createPortal } from 'react-dom';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, motion, useAnimate, useDragControls, useReducedMotion } from 'framer-motion';
 import { X } from 'lucide-react';
 import { cn } from '../../lib/cn';
-import { dialogMotion } from '../../lib/motion';
+import { useMediaQuery } from '../../hooks/useMediaQuery';
+import { dialogMotion, duration, ease } from '../../lib/motion';
 
 // Shared scroll lock so stacked dialogs don't unlock each other.
 let lockCount = 0;
@@ -28,6 +29,10 @@ function unlockScroll() {
 const FOCUSABLE =
   'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
+// A phone sheet closes when dragged down past this distance (px) or flicked down faster than this (px/s).
+const DISMISS_DISTANCE = 120;
+const DISMISS_VELOCITY = 600;
+
 function DialogPanel({
   onClose,
   closeLabel = 'Close',
@@ -48,6 +53,26 @@ function DialogPanel({
   const restoreRef = useRef(null);
   const reduce = useReducedMotion();
   const panelMotion = reduce ? dialogMotion.panelFade : dialogMotion.panel;
+
+  // Phone sheets close by dragging their grab handle down. Touch only, below the sm breakpoint.
+  const dragCapable = useMediaQuery('(max-width: 639px) and (pointer: coarse)');
+  const sheetDrag = mobile === 'sheet' && dragCapable;
+  const dragControls = useDragControls();
+  const [, animate] = useAnimate();
+
+  const onDragEnd = (_, info) => {
+    if (info.offset.y <= DISMISS_DISTANCE && info.velocity.y <= DISMISS_VELOCITY) return;
+    if (reduce || !panelRef.current) {
+      onClose();
+      return;
+    }
+    // Slide the sheet off the bottom edge first; the exit then fades out a panel that is already hidden.
+    animate(
+      panelRef.current,
+      { y: window.innerHeight, opacity: 0 },
+      { duration: duration.fast, ease: ease.inOut }
+    ).then(() => onClose());
+  };
 
   useEffect(() => {
     restoreRef.current = document.activeElement;
@@ -108,6 +133,13 @@ function DialogPanel({
         aria-modal="true"
         aria-labelledby={titleId}
         tabIndex={-1}
+        drag={sheetDrag ? 'y' : false}
+        dragListener={false}
+        dragControls={dragControls}
+        dragConstraints={{ top: 0, bottom: 0 }}
+        dragElastic={{ top: 0, bottom: 1 }}
+        dragMomentum={false}
+        onDragEnd={onDragEnd}
         className={cn(
           'relative flex w-full flex-col overflow-hidden border border-line bg-surface shadow-lift outline-none sm:max-h-[92dvh] sm:rounded-panel',
           mobile === 'fullscreen' ? 'h-[100dvh] max-sm:border-0 sm:h-auto' : 'max-h-[92dvh] rounded-t-panel',
@@ -115,6 +147,16 @@ function DialogPanel({
           className
         )}
       >
+        {sheetDrag && (
+          <div
+            data-sheet-handle
+            aria-hidden="true"
+            onPointerDown={(e) => dragControls.start(e)}
+            className="flex h-7 shrink-0 touch-none cursor-grab items-center justify-center active:cursor-grabbing"
+          >
+            <span className="h-1 w-10 rounded-full bg-muted/50" />
+          </div>
+        )}
         <div className="flex items-start justify-between gap-4 border-b border-line px-5 py-4 sm:px-7">
           <div className="min-w-0 flex-1">
             {header}
