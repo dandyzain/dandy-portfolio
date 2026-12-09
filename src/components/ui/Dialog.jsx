@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef } from 'react';
 import { createPortal } from 'react-dom';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { X } from 'lucide-react';
 import { cn } from '../../lib/cn';
 import { dialogMotion } from '../../lib/motion';
@@ -45,6 +45,8 @@ function DialogPanel({
   const panelRef = useRef(null);
   const titleId = useId();
   const restoreRef = useRef(null);
+  const reduce = useReducedMotion();
+  const panelMotion = reduce ? dialogMotion.panelFade : dialogMotion.panel;
 
   useEffect(() => {
     restoreRef.current = document.activeElement;
@@ -99,7 +101,7 @@ function DialogPanel({
         aria-hidden="true"
       />
       <motion.div
-        {...dialogMotion.panel}
+        {...panelMotion}
         ref={panelRef}
         role="dialog"
         aria-modal="true"

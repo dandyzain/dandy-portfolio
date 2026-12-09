@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { motion } from 'framer-motion';
 import { cn } from '../lib/cn';
 
 // Deterministic pseudo-random generator so each project always gets the same art.
@@ -221,7 +222,13 @@ export function Screenshot({ shot, alt, sizes = '(min-width: 1024px) 60vw, 100vw
  * otherwise generated SVG art (themed via CSS variables, deterministic per
  * project). Shows the real logo when present.
  */
-export default function ProjectCover({ project, className, showLabel = true, sizes }) {
+// Shared-element id: a case study dialog morphs its cover out of the card with this id.
+export const coverLayoutId = (slug) => `case-cover-${slug}`;
+
+export default function ProjectCover({ project, className, showLabel = true, sizes, layoutId, ...rest }) {
+  // With a layoutId the root is a shared element (motion.div); otherwise a plain div.
+  const Root = layoutId ? motion.div : 'div';
+  const rootProps = layoutId ? { ...rest, layoutId } : rest;
   const shot = project.shots?.[0];
   // Hooks run unconditionally (before the screenshot early return) so the
   // call order stays the same for every project.
@@ -235,7 +242,7 @@ export default function ProjectCover({ project, className, showLabel = true, siz
 
   if (shot) {
     return (
-      <div className={cn('relative overflow-hidden bg-surface-2', className)} aria-hidden="true">
+      <Root {...rootProps} className={cn('relative overflow-hidden bg-surface-2', className)} aria-hidden="true">
         <Screenshot
           shot={shot}
           alt=""
@@ -243,12 +250,12 @@ export default function ProjectCover({ project, className, showLabel = true, siz
           className="transition-transform duration-slow ease-out group-hover:scale-[1.02]"
         />
         <div className="pointer-events-none absolute inset-0 rounded-[inherit] ring-1 ring-inset ring-ink/5" />
-      </div>
+      </Root>
     );
   }
 
   return (
-    <div className={cn('relative overflow-hidden bg-surface-2', className)} aria-hidden="true">
+    <Root {...rootProps} className={cn('relative overflow-hidden bg-surface-2', className)} aria-hidden="true">
       <div className="bg-grid absolute inset-0 opacity-70" />
       <svg
         viewBox={`0 0 ${W} ${H}`}
@@ -267,6 +274,6 @@ export default function ProjectCover({ project, className, showLabel = true, siz
           {project.slug.replace(/-/g, '_')}
         </span>
       )}
-    </div>
+    </Root>
   );
 }

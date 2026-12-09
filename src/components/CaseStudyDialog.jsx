@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { duration, ease, pop, rowRise, stagger } from '../lib/motion';
 import { ArrowLeft, ArrowRight, ExternalLink, Github, Gitlab, Link2, Lock } from 'lucide-react';
 import { fmt } from '../data/uiCopy';
@@ -10,7 +10,7 @@ import { track } from '../lib/analytics';
 import Dialog from './ui/Dialog';
 import Chip from './ui/Chip';
 import Button from './ui/Button';
-import ProjectCover, { Screenshot } from './ProjectCover';
+import ProjectCover, { Screenshot, coverLayoutId } from './ProjectCover';
 import { useToast } from './ui/Toast';
 
 function Block({ title, children }) {
@@ -26,11 +26,15 @@ function Block({ title, children }) {
  * Case study: Problem → What I built → Key decisions → Outcome, with real
  * screenshots when available and Role/Client/Stack/Links in the sidebar.
  */
-export default function CaseStudyDialog({ project, list, onClose, onNavigate }) {
+export default function CaseStudyDialog({ project, list, onClose, onNavigate, morphSlug }) {
   const { ui, language } = useCopy();
   const toast = useToast();
   const p = ui.projects;
   const study = project ? caseStudies[project.slug] : null;
+  // Only the case study that was opened from its card morphs its cover in.
+  const morphId = project && morphSlug === project.slug ? coverLayoutId(project.slug) : undefined;
+  // Reduced motion: the text and sidebar are in their final state from the first frame.
+  const reduce = useReducedMotion();
 
   const index = project ? list.findIndex((x) => x.id === project.id) : -1;
   const prev = index > 0 ? list[index - 1] : list[list.length - 1];
@@ -113,25 +117,47 @@ export default function CaseStudyDialog({ project, list, onClose, onNavigate }) 
         <article key={project.id}>
           {heroShot ? (
             <figure className="border-b border-line bg-surface-2">
+              {/* The frame is the shared element; the image inside fades in only when it isn't morphing. */}
               <motion.div
-                initial={{ opacity: 0, scale: 1.04 }}
-                animate={{ opacity: 1, scale: 1, transition: { duration: duration.story, ease: ease.out, delay: 0.1 } }}
+                layoutId={morphId}
+                data-case-cover
                 className="aspect-[16/10] max-h-[28rem] w-full overflow-hidden"
               >
-                <Screenshot
-                  shot={heroShot}
-                  alt={heroShot.alt[language]}
-                  sizes="(min-width: 1024px) 64rem, 100vw"
-                  eager
-                />
+                <motion.div
+                  initial={morphId ? false : { opacity: 0, scale: 1.04 }}
+                  animate={{
+                    opacity: 1,
+                    scale: 1,
+                    transition: { duration: duration.story, ease: ease.out, delay: 0.1 },
+                  }}
+                  className="h-full w-full"
+                >
+                  <Screenshot
+                    shot={heroShot}
+                    alt={heroShot.alt[language]}
+                    sizes="(min-width: 1024px) 64rem, 100vw"
+                    eager
+                  />
+                </motion.div>
               </motion.div>
             </figure>
           ) : (
-            <ProjectCover project={project} className="h-44 border-b border-line sm:h-60" showLabel={false} />
+            <ProjectCover
+              project={project}
+              className="h-44 border-b border-line sm:h-60"
+              showLabel={false}
+              layoutId={morphId}
+              data-case-cover
+            />
           )}
 
           <div className="grid gap-10 px-5 py-8 sm:px-8 lg:grid-cols-12">
-            <motion.div initial="hidden" animate="visible" variants={stagger(0.08, 0.2)} className="lg:col-span-8">
+            <motion.div
+              initial={reduce ? false : 'hidden'}
+              animate="visible"
+              variants={stagger(0.08, 0.2)}
+              className="lg:col-span-8"
+            >
               {subtitleOf(project.title) && (
                 <motion.p variants={rowRise} className="mb-8 font-display text-xl font-medium text-ink-2 sm:text-2xl">
                   {subtitleOf(project.title)}
@@ -201,7 +227,7 @@ export default function CaseStudyDialog({ project, list, onClose, onNavigate }) 
             </motion.div>
 
             <motion.aside
-              initial={{ opacity: 0, x: 16 }}
+              initial={reduce ? false : { opacity: 0, x: 16 }}
               animate={{ opacity: 1, x: 0, transition: { duration: duration.slow, ease: ease.out, delay: 0.3 } }}
               className="space-y-6 lg:col-span-4 lg:border-l lg:border-line lg:pl-8"
             >

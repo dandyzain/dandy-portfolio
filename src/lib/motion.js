@@ -47,6 +47,13 @@ export const dialogMotion = {
     animate: { opacity: 1, y: 0, scale: 1, transition: { duration: duration.slow, ease: ease.out } },
     exit: { opacity: 0, y: 12, scale: 0.98, transition: { duration: duration.fast, ease: ease.inOut } },
   },
+  // Reduced motion: fade only. A transform here would sit at its start value for a
+  // frame or two and then snap into place.
+  panelFade: {
+    initial: { opacity: 0 },
+    animate: { opacity: 1, transition: { duration: duration.base } },
+    exit: { opacity: 0, transition: { duration: duration.fast } },
+  },
 };
 
 // Word-by-word masked rise for headings (see ui/SplitText).

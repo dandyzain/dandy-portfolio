@@ -18,7 +18,7 @@ import Section from './ui/Section';
 import Chip from './ui/Chip';
 import Button from './ui/Button';
 import Card from './ui/Card';
-import ProjectCover from './ProjectCover';
+import ProjectCover, { coverLayoutId } from './ProjectCover';
 import CaseStudyDialog from './CaseStudyDialog';
 
 const ARCHIVE_PREVIEW = 6;
@@ -69,7 +69,12 @@ function FeaturedProject({ project, index, flip, ui, language }) {
         tabIndex={-1}
       >
         <motion.div style={{ y: drift, scale: reduce ? 1 : 1.08 }}>
-          <ProjectCover project={project} className="aspect-[16/10]" sizes="(min-width: 1024px) 40rem, 100vw" />
+          <ProjectCover
+            project={project}
+            className="aspect-[16/10]"
+            sizes="(min-width: 1024px) 40rem, 100vw"
+            layoutId={coverLayoutId(project.slug)}
+          />
         </motion.div>
       </motion.a>
       <motion.div variants={stagger(0.06, 0.15)} className={cn('lg:col-span-5', flip && 'lg:order-1')}>
@@ -167,6 +172,7 @@ function ProjectCard({ project, ui, language, index = 0, shape }) {
           project={project}
           className={COVER[shape] ?? COVER_DEFAULT}
           showLabel={false}
+          layoutId={coverLayoutId(project.slug)}
           sizes={wide ? '(min-width: 1024px) 58vw, 100vw' : '(min-width: 1024px) 24rem, (min-width: 640px) 50vw, 100vw'}
         />
         <div className={cn('flex flex-1 flex-col p-5', shape === 'tall' && 'lg:flex-none', wide && 'lg:p-8')}>
@@ -226,6 +232,16 @@ export default function Projects() {
   }, [skill]);
 
   const active = slug ? ordered.find((p) => p.slug === slug) || null : null;
+
+  // The dialog's cover morphs out of the card that opened it. Only the first
+  // case study of each open session does: deep links and prev/next don't morph.
+  // (State is adjusted during render so the dialog mounts with the id already set.)
+  const [wasOpen, setWasOpen] = useState(Boolean(active));
+  const [morphSlug, setMorphSlug] = useState(null);
+  if (Boolean(active) !== wasOpen) {
+    setWasOpen(Boolean(active));
+    if (active) setMorphSlug(active.slug);
+  }
 
   // Keep the tab title in sync and record which case studies get read.
   useEffect(() => {
@@ -362,7 +378,13 @@ export default function Projects() {
         </div>
       )}
 
-      <CaseStudyDialog project={active} list={navList} onClose={closeProject} onNavigate={navigate} />
+      <CaseStudyDialog
+        project={active}
+        list={navList}
+        morphSlug={morphSlug}
+        onClose={closeProject}
+        onNavigate={navigate}
+      />
     </Section>
   );
 }
