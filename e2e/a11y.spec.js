@@ -47,4 +47,16 @@ test.describe('accessibility (axe, WCAG 2.2 AA)', () => {
     });
     await expectNoAxeViolations(page);
   });
+
+  // Phone layout: some footer labels only render from sm up, so their buttons need a name below it.
+  test('case study dialog on a phone (390 wide)', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/work/fintrack-ai/');
+    await expect(page.getByRole('dialog')).toBeVisible();
+    await page.waitForFunction(() => {
+      const d = document.querySelector('[role="dialog"]');
+      return d && getComputedStyle(d).opacity === '1';
+    });
+    await expectNoAxeViolations(page);
+  });
 });

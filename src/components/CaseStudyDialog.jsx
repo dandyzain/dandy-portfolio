@@ -147,7 +147,8 @@ export default function CaseStudyDialog({ project, list, onClose, onNavigate, mo
             </Button>
             <Button variant="ghost" size="sm" onClick={copyLink}>
               <Link2 size={15} aria-hidden="true" />
-              <span className="hidden sm:inline">{p.copyLink}</span>
+              {/* Visible from sm up; below that the label stays available to screen readers. */}
+              <span className="sr-only sm:not-sr-only sm:inline">{p.copyLink}</span>
             </Button>
             <Button
               variant="ghost"
