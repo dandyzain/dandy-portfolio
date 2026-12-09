@@ -52,7 +52,12 @@ export default function Contact({ onOpenCVModal }) {
   const toast = useToast();
   const uid = useId();
 
-  const [form, setForm] = useState({ name: '', email: '', service: tc.topicOptions[2]?.value || tc.topicOptions[0].value, message: '' });
+  const [form, setForm] = useState({
+    name: '',
+    email: '',
+    service: tc.topicOptions[2]?.value || tc.topicOptions[0].value,
+    message: '',
+  });
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState('idle'); // idle | opening | done | fallback
   const [website, setWebsite] = useState(''); // honeypot — humans never see it
@@ -95,7 +100,12 @@ export default function Contact({ onOpenCVModal }) {
     const celebrate = async () => {
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       const { default: confetti } = await import('canvas-confetti');
-      confetti({ particleCount: 70, spread: 70, origin: { y: 0.7 }, colors: ['#14B8A6', '#F59E0B', '#0E1220', '#5EEAD4'] });
+      confetti({
+        particleCount: 70,
+        spread: 70,
+        origin: { y: 0.7 },
+        colors: ['#14B8A6', '#F59E0B', '#0E1220', '#5EEAD4'],
+      });
     };
 
     // 1) Send through /api/contact (Resend).
@@ -136,7 +146,8 @@ export default function Contact({ onOpenCVModal }) {
     setTimeout(() => setStatus('fallback'), 600);
   };
 
-  const waText = language === 'id' ? 'Halo Dandy, saya tertarik bekerja sama dengan Anda.' : 'Hi Dandy, I’d like to work with you.';
+  const waText =
+    language === 'id' ? 'Halo Dandy, saya tertarik bekerja sama dengan Anda.' : 'Hi Dandy, I’d like to work with you.';
 
   const channels = [
     { label: c.email, value: personal.email, href: `mailto:${personal.email}`, icon: Mail, copy: true },
@@ -170,7 +181,11 @@ export default function Contact({ onOpenCVModal }) {
                   <span className="block font-mono text-[0.68rem] uppercase tracking-wider text-muted">{label}</span>
                   <span className="flex items-center gap-1 truncate font-medium text-ink">
                     <span className="link-underline truncate">{value}</span>
-                    <ArrowUpRight size={14} aria-hidden="true" className="shrink-0 text-muted transition-transform duration-fast group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                    <ArrowUpRight
+                      size={14}
+                      aria-hidden="true"
+                      className="shrink-0 text-muted transition-transform duration-fast group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                    />
                   </span>
                 </a>
                 {copy && (
@@ -233,14 +248,19 @@ export default function Contact({ onOpenCVModal }) {
                         strokeLinecap="round"
                         strokeLinejoin="round"
                         initial={{ pathLength: 0 }}
-                        animate={{ pathLength: 1, transition: { duration: duration.slow, ease: ease.out, delay: 0.15 } }}
+                        animate={{
+                          pathLength: 1,
+                          transition: { duration: duration.slow, ease: ease.out, delay: 0.15 },
+                        }}
                       />
                     </svg>
                   </motion.span>
                   <h3 className="mt-5 text-2xl font-semibold">{status === 'done' ? c.doneTitle : c.fallbackTitle}</h3>
                   <p className="mt-2 text-ink-2">{status === 'done' ? c.doneBody : c.fallbackBody}</p>
                   <div className="mt-4 flex flex-wrap items-center gap-2">
-                    <code className="rounded-lg bg-surface-2 px-3 py-2 font-mono text-sm text-ink">{personal.email}</code>
+                    <code className="rounded-lg bg-surface-2 px-3 py-2 font-mono text-sm text-ink">
+                      {personal.email}
+                    </code>
                     <Button variant="secondary" size="sm" onClick={copyEmail}>
                       <Copy size={14} aria-hidden="true" />
                       {ui.common.copyEmail}
@@ -295,14 +315,23 @@ export default function Contact({ onOpenCVModal }) {
                   </div>
                   <Field id={`${uid}-service`} label={tc.topicLabel}>
                     <div className="relative">
-                      <select id={`${uid}-service`} value={form.service} onChange={set('service')} className={cn(inputCls(false), 'appearance-none pr-10')}>
+                      <select
+                        id={`${uid}-service`}
+                        value={form.service}
+                        onChange={set('service')}
+                        className={cn(inputCls(false), 'appearance-none pr-10')}
+                      >
                         {tc.topicOptions.map((opt) => (
                           <option key={opt.value} value={opt.value}>
                             {opt.label}
                           </option>
                         ))}
                       </select>
-                      <ChevronDown size={16} aria-hidden="true" className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-muted" />
+                      <ChevronDown
+                        size={16}
+                        aria-hidden="true"
+                        className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-muted"
+                      />
                     </div>
                   </Field>
                   <Field id={`${uid}-message`} label={tc.messageLabel} error={errors.message}>
@@ -321,7 +350,14 @@ export default function Contact({ onOpenCVModal }) {
                   <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
                     <label>
                       Website
-                      <input type="text" name="website" tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} />
+                      <input
+                        type="text"
+                        name="website"
+                        tabIndex={-1}
+                        autoComplete="off"
+                        value={website}
+                        onChange={(e) => setWebsite(e.target.value)}
+                      />
                     </label>
                   </div>
                   <Button type="submit" size="lg" className="w-full sm:w-auto" disabled={status === 'opening'}>

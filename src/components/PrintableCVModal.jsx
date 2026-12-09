@@ -24,7 +24,12 @@ export default function PrintableCVModal({ isOpen, onClose }) {
         bodyClassName="bg-surface-2 p-3 sm:p-6"
         footer={
           <div className="flex flex-wrap items-center justify-end gap-2">
-            <Button variant="secondary" href="/cv-dandy-rahmat-zain.pdf" download="CV-Dandy-Rahmat-Zain.pdf" external={false}>
+            <Button
+              variant="secondary"
+              href="/cv-dandy-rahmat-zain.pdf"
+              download="CV-Dandy-Rahmat-Zain.pdf"
+              external={false}
+            >
               <Download size={16} aria-hidden="true" />
               {cv.downloadOriginal}
             </Button>

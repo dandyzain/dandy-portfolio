@@ -77,7 +77,10 @@ function Portrait({ alt, coords, status }) {
         style={tilt.style}
         className="group relative aspect-[4/5] overflow-hidden rounded-[1.75rem] border border-line bg-surface-2 will-change-transform"
       >
-        <div className="bg-grid absolute inset-0 [mask-image:radial-gradient(ellipse_at_50%_40%,black_30%,transparent_80%)]" aria-hidden="true" />
+        <div
+          className="bg-grid absolute inset-0 [mask-image:radial-gradient(ellipse_at_50%_40%,black_30%,transparent_80%)]"
+          aria-hidden="true"
+        />
 
         {/* The cable: drawn once on load */}
         <svg
@@ -121,7 +124,14 @@ function Portrait({ alt, coords, status }) {
                   ? {
                       strokeDashoffset: [0.08, -1],
                       opacity: [0, 1, 1, 0],
-                      transition: { duration: 2.4, ease: 'easeInOut', delay: 2.3, repeat: Infinity, repeatDelay: 3.2, times: [0, 0.1, 0.85, 1] },
+                      transition: {
+                        duration: 2.4,
+                        ease: 'easeInOut',
+                        delay: 2.3,
+                        repeat: Infinity,
+                        repeatDelay: 3.2,
+                        times: [0, 0.1, 0.85, 1],
+                      },
                     }
                   : { opacity: 0 }
               }
@@ -144,8 +154,16 @@ function Portrait({ alt, coords, status }) {
         </svg>
 
         <picture>
-          <source type="image/avif" srcSet="/images/portrait-640.avif 640w, /images/portrait-960.avif 960w" sizes="(min-width: 1024px) 420px, 80vw" />
-          <source type="image/webp" srcSet="/images/portrait-640.webp 640w, /images/portrait-960.webp 960w" sizes="(min-width: 1024px) 420px, 80vw" />
+          <source
+            type="image/avif"
+            srcSet="/images/portrait-640.avif 640w, /images/portrait-960.avif 960w"
+            sizes="(min-width: 1024px) 420px, 80vw"
+          />
+          <source
+            type="image/webp"
+            srcSet="/images/portrait-640.webp 640w, /images/portrait-960.webp 960w"
+            sizes="(min-width: 1024px) 420px, 80vw"
+          />
           <img
             src="/images/portrait-640.webp"
             alt={alt}
@@ -157,7 +175,10 @@ function Portrait({ alt, coords, status }) {
           />
         </picture>
 
-        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-surface-2 to-transparent" aria-hidden="true" />
+        <div
+          className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-surface-2 to-transparent"
+          aria-hidden="true"
+        />
         <div className="spotlight" aria-hidden="true" />
       </motion.div>
 
@@ -188,7 +209,11 @@ export default function Hero({ onOpenCVModal }) {
   ];
 
   return (
-    <section id="hero" aria-labelledby="hero-heading" className="relative overflow-hidden pb-16 pt-[calc(var(--nav-h)+3rem)] sm:pb-24 sm:pt-[calc(var(--nav-h)+5rem)]">
+    <section
+      id="hero"
+      aria-labelledby="hero-heading"
+      className="relative overflow-hidden pb-16 pt-[calc(var(--nav-h)+3rem)] sm:pb-24 sm:pt-[calc(var(--nav-h)+5rem)]"
+    >
       <div
         className="bg-grid pointer-events-none absolute inset-0 -z-10 [mask-image:linear-gradient(to_bottom,black,transparent_85%)]"
         aria-hidden="true"
@@ -233,7 +258,15 @@ export default function Hero({ onOpenCVModal }) {
             </h1>
 
             <motion.p {...seq(3)} className="mt-7 max-w-prose text-base leading-relaxed text-ink-2 sm:text-lg">
-              <MarkedText text={h.lead} marks={h.leadTerms} variant="underline" delay={1.9} step={0.09} duration={0.45} markClassName="font-medium text-ink" />
+              <MarkedText
+                text={h.lead}
+                marks={h.leadTerms}
+                variant="underline"
+                delay={1.9}
+                step={0.09}
+                duration={0.45}
+                markClassName="font-medium text-ink"
+              />
             </motion.p>
 
             <motion.div {...seq(4)} className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -250,7 +283,10 @@ export default function Hero({ onOpenCVModal }) {
                   <motion.span
                     aria-hidden="true"
                     className="inline-flex"
-                    animate={{ y: [0, 4, 0], transition: { duration: 0.9, ease: 'easeInOut', delay: 2.6, repeat: Infinity, repeatDelay: 2.8 } }}
+                    animate={{
+                      y: [0, 4, 0],
+                      transition: { duration: 0.9, ease: 'easeInOut', delay: 2.6, repeat: Infinity, repeatDelay: 2.8 },
+                    }}
                   >
                     <ArrowDown size={17} />
                   </motion.span>
@@ -262,13 +298,24 @@ export default function Hero({ onOpenCVModal }) {
                   {h.ctaCV}
                 </Button>
               </Magnetic>
-              <motion.div initial="hidden" animate="visible" variants={stagger(0.08, 0.9)} className="flex items-center gap-1 sm:ml-2">
+              <motion.div
+                initial="hidden"
+                animate="visible"
+                variants={stagger(0.08, 0.9)}
+                className="flex items-center gap-1 sm:ml-2"
+              >
                 {[
                   { label: 'LinkedIn', href: personal.linkedin, Icon: Linkedin },
                   { label: 'GitHub', href: personal.github, Icon: Github },
                   { label: 'Email', href: `mailto:${personal.email}`, Icon: Mail },
                 ].map(({ label, href, Icon }) => (
-                  <motion.span key={label} variants={pop} whileHover={{ y: -3, rotate: -8 }} whileTap={{ scale: 0.9 }} className="inline-flex">
+                  <motion.span
+                    key={label}
+                    variants={pop}
+                    whileHover={{ y: -3, rotate: -8 }}
+                    whileTap={{ scale: 0.9 }}
+                    className="inline-flex"
+                  >
                     <IconButton label={label} href={href} variant="ghost">
                       <Icon size={18} />
                     </IconButton>
@@ -292,9 +339,15 @@ export default function Hero({ onOpenCVModal }) {
           className="mt-16 grid grid-cols-2 border-y border-line sm:mt-20 lg:grid-cols-4"
         >
           {proof.map((p, i) => (
-            <motion.div key={p.label} variants={rowRise} className={`flex flex-col gap-1 border-line py-5 sm:py-6 ${PROOF_CELL[i]}`}>
+            <motion.div
+              key={p.label}
+              variants={rowRise}
+              className={`flex flex-col gap-1 border-line py-5 sm:py-6 ${PROOF_CELL[i]}`}
+            >
               <dt className="order-2 text-sm text-muted">{p.label}</dt>
-              <dd className={`order-1 font-display font-semibold tracking-tight ${p.count ? 'text-3xl sm:text-4xl' : 'text-xl leading-[2.25rem] sm:text-2xl sm:leading-[2.5rem]'}`}>
+              <dd
+                className={`order-1 font-display font-semibold tracking-tight ${p.count ? 'text-3xl sm:text-4xl' : 'text-xl leading-[2.25rem] sm:text-2xl sm:leading-[2.5rem]'}`}
+              >
                 {p.count ? <Counter value={p.value} /> : p.value}
               </dd>
             </motion.div>

@@ -34,10 +34,16 @@ export default function CVDocument({ language, t, id }) {
       <header className="mb-6 flex flex-col justify-between gap-4 border-b-2 border-[#0E1220] pb-6 sm:flex-row sm:items-end">
         <div className="flex items-center gap-4">
           <div className="h-24 w-20 shrink-0 overflow-hidden rounded-lg border border-[#DDDAD1] bg-[#EFEDE7]">
-            <img src="/images/portrait-320.webp" alt={personal.fullName} className="h-full w-full object-cover object-top" />
+            <img
+              src="/images/portrait-320.webp"
+              alt={personal.fullName}
+              className="h-full w-full object-cover object-top"
+            />
           </div>
           <div>
-            <h1 className="font-display text-[26px] font-semibold leading-tight tracking-tight text-[#0E1220]">{personal.fullName}</h1>
+            <h1 className="font-display text-[26px] font-semibold leading-tight tracking-tight text-[#0E1220]">
+              {personal.fullName}
+            </h1>
             <p className="mt-0.5 text-sm font-semibold text-[#0F766E]">{personal.role[language]}</p>
             <p className="mt-1 max-w-md text-xs italic text-[#585F72]">“{personal.tagline}”</p>
           </div>
@@ -92,7 +98,9 @@ export default function CVDocument({ language, t, id }) {
       </section>
 
       <section className="cv-avoid-break mb-6">
-        <H>{language === 'en' ? 'Key Enterprise Projects (Telkominfra)' : 'Proyek Unggulan Enterprise (Telkominfra)'}</H>
+        <H>
+          {language === 'en' ? 'Key Enterprise Projects (Telkominfra)' : 'Proyek Unggulan Enterprise (Telkominfra)'}
+        </H>
         <div className="grid grid-cols-1 gap-2 text-xs sm:grid-cols-2">
           {KEY_PROJECTS.map(([title, desc], i) => (
             <div key={title}>

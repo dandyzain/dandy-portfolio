@@ -95,7 +95,11 @@ export default function CertificateModal({ isOpen, onClose, certificate }) {
     >
       <div className="flex min-h-[50vh] flex-col items-center justify-center p-2 sm:p-4">
         {isImage ? (
-          <img src={fileUrl} alt={cert.title} className="max-h-[68vh] w-auto max-w-full rounded-lg object-contain shadow-lift" />
+          <img
+            src={fileUrl}
+            alt={cert.title}
+            className="max-h-[68vh] w-auto max-w-full rounded-lg object-contain shadow-lift"
+          />
         ) : (
           <Suspense fallback={<ViewerFallback label={c.loading} />}>
             <PdfViewer fileUrl={fileUrl} title={cert.title} language={language} />

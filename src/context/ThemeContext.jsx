@@ -27,7 +27,11 @@ export function ThemeProvider({ children }) {
   // Follow system changes until the user picks a theme explicitly.
   useEffect(() => {
     let stored = null;
-    try { stored = localStorage.getItem(STORAGE_KEY); } catch { /* ignore */ }
+    try {
+      stored = localStorage.getItem(STORAGE_KEY);
+    } catch {
+      /* ignore */
+    }
     if (stored) return undefined;
     const mq = window.matchMedia('(prefers-color-scheme: dark)');
     const onChange = (e) => setTheme(e.matches ? 'dark' : 'light');
@@ -51,9 +55,7 @@ export function ThemeProvider({ children }) {
   }, [theme]);
 
   return (
-    <ThemeContext.Provider value={{ theme, isDark: theme === 'dark', toggleTheme }}>
-      {children}
-    </ThemeContext.Provider>
+    <ThemeContext.Provider value={{ theme, isDark: theme === 'dark', toggleTheme }}>{children}</ThemeContext.Provider>
   );
 }
 

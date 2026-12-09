@@ -20,7 +20,13 @@ export default function Footer() {
       <div className="container-page">
         <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-6">
-            <SplitText as="p" trigger="view" text={personal.fullName} step={0.08} className="font-display text-display-md font-semibold" />
+            <SplitText
+              as="p"
+              trigger="view"
+              text={personal.fullName}
+              step={0.08}
+              className="font-display text-display-md font-semibold"
+            />
             <p className="mt-3 max-w-md text-sm leading-relaxed text-ink-2">{t.footer.tagline}</p>
           </div>
 
@@ -73,7 +79,11 @@ export default function Footer() {
             className="group inline-flex items-center gap-1.5 self-start font-mono uppercase tracking-wider text-ink-2 hover:text-ink sm:self-auto"
           >
             {ui.footer.backToTop}
-            <ArrowUp size={14} aria-hidden="true" className="transition-transform duration-fast group-hover:-translate-y-0.5" />
+            <ArrowUp
+              size={14}
+              aria-hidden="true"
+              className="transition-transform duration-fast group-hover:-translate-y-0.5"
+            />
           </button>
         </div>
       </div>

@@ -24,41 +24,51 @@ function ExperienceDetail({ exp, related, language, ui, compact = false }) {
           {exp.location}
         </p>
       ) : (
-      <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
-        <div>
-          <p className="eyebrow mb-2 flex items-center gap-2">
-            {exp.type}
-            {isCurrent(exp) && (
-              <Chip tone="signal" className="!py-0.5 font-sans normal-case tracking-normal">
-                {ui.current}
-              </Chip>
-            )}
-          </p>
-          <h3 className="text-2xl font-semibold sm:text-3xl">{exp.role}</h3>
-          <p className="mt-1 font-medium text-ink-2">{exp.company}</p>
+        <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
+          <div>
+            <p className="eyebrow mb-2 flex items-center gap-2">
+              {exp.type}
+              {isCurrent(exp) && (
+                <Chip tone="signal" className="!py-0.5 font-sans normal-case tracking-normal">
+                  {ui.current}
+                </Chip>
+              )}
+            </p>
+            <h3 className="text-2xl font-semibold sm:text-3xl">{exp.role}</h3>
+            <p className="mt-1 font-medium text-ink-2">{exp.company}</p>
+          </div>
+          <dl className="space-y-1 text-sm text-muted sm:text-right">
+            <div className="flex items-center gap-2 sm:justify-end">
+              <dt className="sr-only">{ui.period}</dt>
+              <CalendarDays size={14} aria-hidden="true" />
+              <dd>{exp.period[language]}</dd>
+            </div>
+            <div className="flex items-center gap-2 sm:justify-end">
+              <dt className="sr-only">{ui.location}</dt>
+              <MapPin size={14} aria-hidden="true" />
+              <dd>{exp.location}</dd>
+            </div>
+          </dl>
         </div>
-        <dl className="space-y-1 text-sm text-muted sm:text-right">
-          <div className="flex items-center gap-2 sm:justify-end">
-            <dt className="sr-only">{ui.period}</dt>
-            <CalendarDays size={14} aria-hidden="true" />
-            <dd>{exp.period[language]}</dd>
-          </div>
-          <div className="flex items-center gap-2 sm:justify-end">
-            <dt className="sr-only">{ui.location}</dt>
-            <MapPin size={14} aria-hidden="true" />
-            <dd>{exp.location}</dd>
-          </div>
-        </dl>
-      </div>
       )}
 
-      <p className={cn('max-w-prose leading-relaxed text-ink-2', compact ? 'mt-4' : 'mt-6')}>{exp.description[language]}</p>
+      <p className={cn('max-w-prose leading-relaxed text-ink-2', compact ? 'mt-4' : 'mt-6')}>
+        {exp.description[language]}
+      </p>
 
       <h4 className="eyebrow mb-3 mt-8">{ui.contributions}</h4>
       <motion.ul key={language} initial="hidden" animate="visible" variants={stagger(0.07, 0.1)} className="space-y-3">
         {exp.highlights[language].map((h) => (
-          <motion.li key={h} variants={rowRise} className="grid grid-cols-[1rem_1fr] gap-3 text-[0.95rem] leading-relaxed text-ink">
-            <motion.span variants={drawLine} className="mt-[0.6rem] h-px w-3 origin-left bg-signal" aria-hidden="true" />
+          <motion.li
+            key={h}
+            variants={rowRise}
+            className="grid grid-cols-[1rem_1fr] gap-3 text-[0.95rem] leading-relaxed text-ink"
+          >
+            <motion.span
+              variants={drawLine}
+              className="mt-[0.6rem] h-px w-3 origin-left bg-signal"
+              aria-hidden="true"
+            />
             {h}
           </motion.li>
         ))}
@@ -88,7 +98,11 @@ function ExperienceDetail({ exp, related, language, ui, compact = false }) {
                   className="group inline-flex items-center gap-1 text-sm font-semibold text-signal-ink"
                 >
                   <span className="link-underline">{shortTitle(p.title)}</span>
-                  <ArrowUpRight size={14} aria-hidden="true" className="transition-transform duration-fast group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  <ArrowUpRight
+                    size={14}
+                    aria-hidden="true"
+                    className="transition-transform duration-fast group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                  />
                 </a>
               </li>
             ))}
@@ -134,7 +148,12 @@ export default function Experience() {
     >
       {/* Desktop: vertical tabs */}
       <div className="hidden gap-12 lg:grid lg:grid-cols-12">
-        <div role="tablist" aria-orientation="vertical" aria-label={ui.experience.listLabel} className="relative col-span-4 border-l border-line">
+        <div
+          role="tablist"
+          aria-orientation="vertical"
+          aria-label={ui.experience.listLabel}
+          className="relative col-span-4 border-l border-line"
+        >
           {experiences.map((exp, i) => {
             const isSel = exp.id === selected;
             return (
@@ -151,10 +170,22 @@ export default function Experience() {
                 className="group relative block w-full py-4 pl-6 pr-2 text-left"
               >
                 {isSel && (
-                  <motion.span layoutId="exp-active" transition={spring} className="absolute -left-px bottom-2 top-2 w-0.5 rounded-full bg-signal" aria-hidden="true" />
+                  <motion.span
+                    layoutId="exp-active"
+                    transition={spring}
+                    className="absolute -left-px bottom-2 top-2 w-0.5 rounded-full bg-signal"
+                    aria-hidden="true"
+                  />
                 )}
-                <span className="block font-mono text-[0.7rem] uppercase tracking-wider text-muted">{exp.period[language]}</span>
-                <span className={cn('mt-1 block font-display text-lg font-semibold leading-snug transition-colors', isSel ? 'text-ink' : 'text-ink-2 group-hover:text-ink')}>
+                <span className="block font-mono text-[0.7rem] uppercase tracking-wider text-muted">
+                  {exp.period[language]}
+                </span>
+                <span
+                  className={cn(
+                    'mt-1 block font-display text-lg font-semibold leading-snug transition-colors',
+                    isSel ? 'text-ink' : 'text-ink-2 group-hover:text-ink'
+                  )}
+                >
                   {exp.company}
                 </span>
                 <span className="mt-0.5 block text-sm text-muted">{exp.role}</span>
@@ -198,11 +229,17 @@ export default function Experience() {
                   className="flex w-full items-start justify-between gap-4 py-5 text-left"
                 >
                   <span>
-                    <span className="block font-mono text-[0.7rem] uppercase tracking-wider text-muted">{exp.period[language]}</span>
+                    <span className="block font-mono text-[0.7rem] uppercase tracking-wider text-muted">
+                      {exp.period[language]}
+                    </span>
                     <span className="mt-1 block font-display text-lg font-semibold leading-snug">{exp.company}</span>
                     <span className="mt-0.5 block text-sm text-muted">{exp.role}</span>
                   </span>
-                  <ChevronDown size={20} aria-hidden="true" className={cn('mt-5 shrink-0 text-muted transition-transform duration-base', open && 'rotate-180')} />
+                  <ChevronDown
+                    size={20}
+                    aria-hidden="true"
+                    className={cn('mt-5 shrink-0 text-muted transition-transform duration-base', open && 'rotate-180')}
+                  />
                 </button>
               </h3>
               <AnimatePresence initial={false}>
@@ -215,7 +252,13 @@ export default function Experience() {
                     className="overflow-hidden"
                   >
                     <div className="pb-8">
-                      <ExperienceDetail exp={exp} related={relatedFor(exp)} language={language} ui={ui.experience} compact />
+                      <ExperienceDetail
+                        exp={exp}
+                        related={relatedFor(exp)}
+                        language={language}
+                        ui={ui.experience}
+                        compact
+                      />
                     </div>
                   </motion.div>
                 )}

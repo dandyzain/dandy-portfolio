@@ -18,7 +18,10 @@ export const caseStudies = {
     },
     decisions: [
       {
-        title: { en: 'Tiered buffer zones instead of a single alarm radius', id: 'Zona buffer bertingkat, bukan satu radius alarm' },
+        title: {
+          en: 'Tiered buffer zones instead of a single alarm radius',
+          id: 'Zona buffer bertingkat, bukan satu radius alarm',
+        },
         body: {
           en: 'Proximity is evaluated against three radii (2 km, 1 km, 100 m) so operators get an early heads-up, an escalation, and a critical alert, rather than one alarm that is either too noisy or too late.',
           id: 'Kedekatan kapal dievaluasi terhadap tiga radius (2 km, 1 km, 100 m) sehingga operator mendapat peringatan dini, eskalasi, dan alert kritis — bukan satu alarm yang terlalu bising atau terlambat.',
@@ -102,8 +105,14 @@ export const caseStudies = {
       },
     ],
     outcomes: [
-      { value: 'HTTP 202', label: { en: 'webhook acknowledged in <10 ms, work queued', id: 'webhook dibalas <10 ms, proses diantrekan' } },
-      { value: 'Live', label: { en: 'public demo on Vercel, source on GitHub', id: 'demo publik di Vercel, kode di GitHub' } },
+      {
+        value: 'HTTP 202',
+        label: { en: 'webhook acknowledged in <10 ms, work queued', id: 'webhook dibalas <10 ms, proses diantrekan' },
+      },
+      {
+        value: 'Live',
+        label: { en: 'public demo on Vercel, source on GitHub', id: 'demo publik di Vercel, kode di GitHub' },
+      },
     ],
   },
 
@@ -114,7 +123,10 @@ export const caseStudies = {
     },
     decisions: [
       {
-        title: { en: 'Hybrid retrieval with Reciprocal Rank Fusion', id: 'Pencarian hybrid dengan Reciprocal Rank Fusion' },
+        title: {
+          en: 'Hybrid retrieval with Reciprocal Rank Fusion',
+          id: 'Pencarian hybrid dengan Reciprocal Rank Fusion',
+        },
         body: {
           en: 'Dense vectors miss exact codes like policy IDs; BM25 misses paraphrases. Running both and merging with RRF (k=60) keeps the strengths of each without tuning score weights.',
           id: 'Vektor dense sering melewatkan kode persis seperti ID kebijakan; BM25 melewatkan parafrase. Menjalankan keduanya dan menggabungkannya dengan RRF (k=60) mempertahankan kelebihan masing-masing tanpa perlu menyetel bobot skor.',
@@ -136,7 +148,13 @@ export const caseStudies = {
       },
     ],
     outcomes: [
-      { value: 'Live', label: { en: 'public demo with bring-your-own-key, source on GitHub', id: 'demo publik dengan bring-your-own-key, kode di GitHub' } },
+      {
+        value: 'Live',
+        label: {
+          en: 'public demo with bring-your-own-key, source on GitHub',
+          id: 'demo publik dengan bring-your-own-key, kode di GitHub',
+        },
+      },
     ],
   },
 };

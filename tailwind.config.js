@@ -5,10 +5,7 @@
 const token = (name) => `rgb(var(--c-${name}) / <alpha-value>)`;
 
 export default {
-  content: [
-    "./index.html",
-    "./src/**/*.{js,ts,jsx,tsx}",
-  ],
+  content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   darkMode: 'class',
   theme: {
     extend: {
@@ -62,4 +59,4 @@ export default {
     },
   },
   plugins: [],
-}
+};

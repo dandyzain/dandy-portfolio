@@ -83,7 +83,12 @@ export default function CaseStudyDialog({ project, list, onClose, onNavigate }) 
       footer={
         project && (
           <div className="flex items-center justify-between gap-2">
-            <Button variant="ghost" size="sm" onClick={() => onNavigate(prev)} aria-label={`${p.prev}: ${shortTitle(prev.title)}`}>
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => onNavigate(prev)}
+              aria-label={`${p.prev}: ${shortTitle(prev.title)}`}
+            >
               <ArrowLeft size={15} aria-hidden="true" />
               <span className="hidden max-w-[12rem] truncate sm:inline">{shortTitle(prev.title)}</span>
             </Button>
@@ -91,7 +96,12 @@ export default function CaseStudyDialog({ project, list, onClose, onNavigate }) 
               <Link2 size={15} aria-hidden="true" />
               <span className="hidden sm:inline">{p.copyLink}</span>
             </Button>
-            <Button variant="ghost" size="sm" onClick={() => onNavigate(next)} aria-label={`${p.next}: ${shortTitle(next.title)}`}>
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => onNavigate(next)}
+              aria-label={`${p.next}: ${shortTitle(next.title)}`}
+            >
               <span className="hidden max-w-[12rem] truncate sm:inline">{shortTitle(next.title)}</span>
               <ArrowRight size={15} aria-hidden="true" />
             </Button>
@@ -108,7 +118,12 @@ export default function CaseStudyDialog({ project, list, onClose, onNavigate }) 
                 animate={{ opacity: 1, scale: 1, transition: { duration: duration.story, ease: ease.out, delay: 0.1 } }}
                 className="aspect-[16/10] max-h-[28rem] w-full overflow-hidden"
               >
-                <Screenshot shot={heroShot} alt={heroShot.alt[language]} sizes="(min-width: 1024px) 64rem, 100vw" eager />
+                <Screenshot
+                  shot={heroShot}
+                  alt={heroShot.alt[language]}
+                  sizes="(min-width: 1024px) 64rem, 100vw"
+                  eager
+                />
               </motion.div>
             </figure>
           ) : (
@@ -124,7 +139,10 @@ export default function CaseStudyDialog({ project, list, onClose, onNavigate }) 
               )}
 
               {study?.outcomes?.length > 0 && (
-                <motion.dl variants={stagger(0.08)} className="mb-10 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2">
+                <motion.dl
+                  variants={stagger(0.08)}
+                  className="mb-10 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2"
+                >
                   {study.outcomes.map((o) => (
                     <motion.div key={o.label.en} variants={pop} className="flex flex-col bg-surface p-5">
                       <dt className="order-2 mt-1 text-sm text-ink-2">{o.label[language]}</dt>
@@ -135,7 +153,9 @@ export default function CaseStudyDialog({ project, list, onClose, onNavigate }) 
               )}
 
               <Block title={study ? p.problem : p.context}>
-                <p className="leading-relaxed text-ink-2">{study ? study.problem[language] : project.description[language]}</p>
+                <p className="leading-relaxed text-ink-2">
+                  {study ? study.problem[language] : project.description[language]}
+                </p>
               </Block>
 
               <Block title={p.features}>
@@ -143,7 +163,9 @@ export default function CaseStudyDialog({ project, list, onClose, onNavigate }) 
                 <ol className="space-y-4">
                   {project.features[language].map((f, i) => (
                     <li key={f} className="grid grid-cols-[2rem_1fr] gap-2 leading-relaxed text-ink">
-                      <span className="font-mono text-xs leading-7 text-signal-ink">{String(i + 1).padStart(2, '0')}</span>
+                      <span className="font-mono text-xs leading-7 text-signal-ink">
+                        {String(i + 1).padStart(2, '0')}
+                      </span>
                       {f}
                     </li>
                   ))}
@@ -176,7 +198,6 @@ export default function CaseStudyDialog({ project, list, onClose, onNavigate }) 
                   </div>
                 </Block>
               )}
-
             </motion.div>
 
             <motion.aside

@@ -24,13 +24,23 @@ function Brand() {
       }}
       className="group flex items-center gap-3"
     >
-      <span aria-hidden="true" className="relative grid h-9 w-9 place-items-center rounded-lg bg-ink font-mono text-[0.8rem] font-semibold tracking-tight text-bg transition-transform duration-fast ease-out group-hover:-rotate-3">
+      <span
+        aria-hidden="true"
+        className="relative grid h-9 w-9 place-items-center rounded-lg bg-ink font-mono text-[0.8rem] font-semibold tracking-tight text-bg transition-transform duration-fast ease-out group-hover:-rotate-3"
+      >
         DZ
-        <span className="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full bg-signal ring-2 ring-bg" aria-hidden="true" />
+        <span
+          className="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full bg-signal ring-2 ring-bg"
+          aria-hidden="true"
+        />
       </span>
       <span className="leading-tight">
-        <span className="block font-display text-[0.95rem] font-semibold text-ink">{portfolioData.personal.preferredName}</span>
-        <span className="hidden font-mono text-[0.68rem] uppercase tracking-wider text-muted sm:block">Full Stack · Mobile</span>
+        <span className="block font-display text-[0.95rem] font-semibold text-ink">
+          {portfolioData.personal.preferredName}
+        </span>
+        <span className="hidden font-mono text-[0.68rem] uppercase tracking-wider text-muted sm:block">
+          Full Stack · Mobile
+        </span>
       </span>
     </a>
   );
@@ -123,7 +133,9 @@ export default function Navbar({ onOpenCVModal }) {
             title={ui.common.languageSwitch}
           >
             <span className={language === 'en' ? 'text-ink' : 'text-muted'}>EN</span>
-            <span className="mx-1 text-line" aria-hidden="true">/</span>
+            <span className="mx-1 text-line" aria-hidden="true">
+              /
+            </span>
             <span className={language === 'id' ? 'text-ink' : 'text-muted'}>ID</span>
           </button>
           <IconButton label={themeLabel} onClick={toggleTheme} variant="ghost" size="sm">
@@ -144,7 +156,11 @@ export default function Navbar({ onOpenCVModal }) {
           <Magnetic className="hidden md:inline-flex" max={5}>
             <Button size="sm" href="#contact" onClick={(e) => go(e, 'contact')}>
               {ui.nav.cta}
-              <ArrowUpRight size={15} aria-hidden="true" className="transition-transform duration-fast group-hover/btn:-translate-y-0.5 group-hover/btn:translate-x-0.5" />
+              <ArrowUpRight
+                size={15}
+                aria-hidden="true"
+                className="transition-transform duration-fast group-hover/btn:-translate-y-0.5 group-hover/btn:translate-x-0.5"
+              />
             </Button>
           </Magnetic>
           <IconButton

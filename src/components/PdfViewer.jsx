@@ -1,15 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import * as pdfjsLib from 'pdfjs-dist';
 import pdfWorker from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
-import {
-  ChevronLeft,
-  ChevronRight,
-  ZoomIn,
-  ZoomOut,
-  Loader2,
-  ExternalLink,
-  AlertCircle
-} from 'lucide-react';
+import { ChevronLeft, ChevronRight, ZoomIn, ZoomOut, Loader2, ExternalLink, AlertCircle } from 'lucide-react';
 
 // Configure the worker via Vite asset URL or fallback
 if (typeof window !== 'undefined') {
@@ -81,7 +73,7 @@ export default function PdfViewer({ fileUrl, language = 'id' }) {
 
       const containerWidth = containerRef.current.clientWidth || 340;
       const unscaledViewport = page.getViewport({ scale: 1.0 });
-      
+
       // Calculate responsive base scale to fit container width with some padding
       const targetWidth = Math.min(containerWidth - 24, 850);
       const baseScale = targetWidth / unscaledViewport.width;
@@ -150,8 +142,8 @@ export default function PdfViewer({ fileUrl, language = 'id' }) {
   };
 
   return (
-    <div 
-      ref={containerRef} 
+    <div
+      ref={containerRef}
       className="w-full flex flex-col items-center justify-center relative min-h-[50vh] sm:min-h-[60vh] select-none"
     >
       {/* Loading Spinner */}
@@ -172,8 +164,8 @@ export default function PdfViewer({ fileUrl, language = 'id' }) {
             {language === 'en' ? 'Direct PDF Preview' : 'Pratinjau PDF Langsung'}
           </h4>
           <p className="text-xs text-slate-400 mb-4 leading-relaxed">
-            {language === 'en' 
-              ? 'Your device can open this verified official document directly via browser engine.' 
+            {language === 'en'
+              ? 'Your device can open this verified official document directly via browser engine.'
               : 'Perangkat Anda dapat membuka dokumen resmi terverifikasi ini secara langsung.'}
           </p>
           <a
@@ -235,8 +227,8 @@ export default function PdfViewer({ fileUrl, language = 'id' }) {
                 disabled={scaleMultiplier <= 0.6}
                 className="p-1 rounded hover:bg-slate-800 disabled:opacity-30 transition-colors"
                 title="Zoom Out"
-                    aria-label="Zoom Out"
-                    type="button"
+                aria-label="Zoom Out"
+                type="button"
               >
                 <ZoomOut size={15} />
               </button>
@@ -244,8 +236,8 @@ export default function PdfViewer({ fileUrl, language = 'id' }) {
                 onClick={handleResetZoom}
                 className="px-1.5 py-0.5 rounded text-[10px] font-mono hover:bg-slate-800 transition-colors"
                 title="Reset Zoom"
-                    aria-label="Reset Zoom"
-                    type="button"
+                aria-label="Reset Zoom"
+                type="button"
               >
                 {Math.round(scaleMultiplier * 100)}%
               </button>
@@ -254,8 +246,8 @@ export default function PdfViewer({ fileUrl, language = 'id' }) {
                 disabled={scaleMultiplier >= 2.5}
                 className="p-1 rounded hover:bg-slate-800 disabled:opacity-30 transition-colors"
                 title="Zoom In"
-                    aria-label="Zoom In"
-                    type="button"
+                aria-label="Zoom In"
+                type="button"
               >
                 <ZoomIn size={15} />
               </button>
@@ -264,8 +256,8 @@ export default function PdfViewer({ fileUrl, language = 'id' }) {
 
           {/* Canvas Scrollable Wrapper */}
           <div className="w-full flex items-center justify-center overflow-x-auto p-1 scrollbar-thin">
-            <canvas 
-              ref={canvasRef} 
+            <canvas
+              ref={canvasRef}
               className="rounded-lg shadow-2xl bg-white max-w-full transition-shadow duration-200"
             />
           </div>

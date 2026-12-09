@@ -59,7 +59,10 @@ function FeaturedProject({ project, index, flip, ui, language }) {
       <motion.a
         variants={coverIn(flip)}
         {...caseLink(project)}
-        className={cn('block overflow-hidden rounded-3xl border border-line shadow-card transition-shadow duration-base hover:shadow-lift lg:col-span-7', flip && 'lg:order-2')}
+        className={cn(
+          'block overflow-hidden rounded-3xl border border-line shadow-card transition-shadow duration-base hover:shadow-lift lg:col-span-7',
+          flip && 'lg:order-2'
+        )}
         aria-label={`${ui.projects.readCase}: ${shortTitle(project.title)}`}
         tabIndex={-1}
       >
@@ -99,7 +102,11 @@ function FeaturedProject({ project, index, flip, ui, language }) {
         <motion.div variants={rowRise} className="mt-7 flex flex-wrap items-center gap-3">
           <Button {...caseLink(project)}>
             {ui.projects.readCase}
-            <ArrowUpRight size={16} aria-hidden="true" className="transition-transform duration-fast group-hover/btn:-translate-y-0.5 group-hover/btn:translate-x-0.5" />
+            <ArrowUpRight
+              size={16}
+              aria-hidden="true"
+              className="transition-transform duration-fast group-hover/btn:-translate-y-0.5 group-hover/btn:translate-x-0.5"
+            />
           </Button>
           {project.liveUrl && (
             <Button href={project.liveUrl} variant="secondary">
@@ -120,7 +127,11 @@ function ProjectCard({ project, ui, language, index = 0 }) {
     <motion.li
       layout="position"
       initial={{ opacity: 0, y: 18 }}
-      whileInView={{ opacity: 1, y: 0, transition: { duration: duration.slow, ease: ease.out, delay: (index % 3) * 0.07 } }}
+      whileInView={{
+        opacity: 1,
+        y: 0,
+        transition: { duration: duration.slow, ease: ease.out, delay: (index % 3) * 0.07 },
+      }}
       viewport={viewportOnce}
       exit={{ opacity: 0, transition: { duration: duration.fast } }}
       className="list-none"
@@ -131,7 +142,12 @@ function ProjectCard({ project, ui, language, index = 0 }) {
         className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface transition-[transform,box-shadow,border-color] duration-base ease-out hover:-translate-y-1 hover:border-ink/25 hover:shadow-lift"
       >
         <span className="spotlight z-10" aria-hidden="true" />
-        <ProjectCover project={project} className="aspect-[16/8] border-b border-line" showLabel={false} sizes="(min-width: 1024px) 24rem, (min-width: 640px) 50vw, 100vw" />
+        <ProjectCover
+          project={project}
+          className="aspect-[16/8] border-b border-line"
+          showLabel={false}
+          sizes="(min-width: 1024px) 24rem, (min-width: 640px) 50vw, 100vw"
+        />
         <div className="flex flex-1 flex-col p-5">
           <p className="font-mono text-[0.68rem] uppercase tracking-wider text-muted">{project.category}</p>
           <h3 className="mt-1.5 text-lg font-semibold leading-snug">{shortTitle(project.title)}</h3>
@@ -140,7 +156,11 @@ function ProjectCard({ project, ui, language, index = 0 }) {
             <span className="truncate text-xs text-muted">{clientLabel(project, language)}</span>
             <span className="inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-signal-ink">
               <span className="sr-only">{ui.projects.readCase}</span>
-              <ArrowUpRight size={16} aria-hidden="true" className="transition-transform duration-fast group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              <ArrowUpRight
+                size={16}
+                aria-hidden="true"
+                className="transition-transform duration-fast group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+              />
             </span>
           </div>
         </div>
@@ -160,7 +180,10 @@ export default function Projects() {
 
   useEffect(() => onProjectChange(setSlug), []);
 
-  const featured = useMemo(() => projects.filter((p) => p.featured).sort((a, b) => a.featured - b.featured), [projects]);
+  const featured = useMemo(
+    () => projects.filter((p) => p.featured).sort((a, b) => a.featured - b.featured),
+    [projects]
+  );
   // Professional & personal work first; coursework/exam/concept projects are
   // grouped separately below so they don't dilute the main archive.
   const archive = useMemo(() => projects.filter((p) => !p.featured && !p.academic), [projects]);
@@ -212,7 +235,13 @@ export default function Projects() {
       <div className="mb-12 flex flex-col gap-4 border-y border-line py-4 sm:flex-row sm:items-center sm:justify-between">
         <div role="group" aria-label={ui.projects.filterLabel} className="flex flex-wrap gap-2">
           {t.projects.categories.map((label, i) => (
-            <Chip key={label} as="button" pillId="project-filter" selected={category === i} onClick={() => setCategory(i)}>
+            <Chip
+              key={label}
+              as="button"
+              pillId="project-filter"
+              selected={category === i}
+              onClick={() => setCategory(i)}
+            >
               {i === 0 ? ui.projects.all : label}
             </Chip>
           ))}

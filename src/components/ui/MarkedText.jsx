@@ -7,9 +7,17 @@ const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 const STYLES = {
   // Highlighter stroke behind the lower half of the phrase
-  marker: { image: 'linear-gradient(rgb(var(--c-signal) / 0.22), rgb(var(--c-signal) / 0.22))', size: '100% 42%', position: '0 92%' },
+  marker: {
+    image: 'linear-gradient(rgb(var(--c-signal) / 0.22), rgb(var(--c-signal) / 0.22))',
+    size: '100% 42%',
+    position: '0 92%',
+  },
   // Thin underline
-  underline: { image: 'linear-gradient(rgb(var(--c-signal)), rgb(var(--c-signal)))', size: '100% 2px', position: '0 100%' },
+  underline: {
+    image: 'linear-gradient(rgb(var(--c-signal)), rgb(var(--c-signal)))',
+    size: '100% 2px',
+    position: '0 100%',
+  },
 };
 
 /**
@@ -17,7 +25,15 @@ const STYLES = {
  * (left → right, wrapping across lines). Longer phrases win over shorter
  * overlapping ones ("React Native" before "React").
  */
-export default function MarkedText({ text, marks = [], variant = 'marker', delay = 0.8, step = 0.18, duration = 0.6, markClassName }) {
+export default function MarkedText({
+  text,
+  marks = [],
+  variant = 'marker',
+  delay = 0.8,
+  step = 0.18,
+  duration = 0.6,
+  markClassName,
+}) {
   const reduce = useReducedMotion();
   if (!marks.length) return text;
 
@@ -38,7 +54,10 @@ export default function MarkedText({ text, marks = [], variant = 'marker', delay
         className={cn('[box-decoration-break:clone] [-webkit-box-decoration-break:clone]', markClassName)}
         style={{ backgroundImage: style.image, backgroundRepeat: 'no-repeat', backgroundPosition: style.position }}
         initial={{ backgroundSize: reduce ? `${w} ${hgt}` : `0% ${hgt}` }}
-        animate={{ backgroundSize: `${w} ${hgt}`, transition: { duration: reduce ? 0 : duration, ease: ease.out, delay: reduce ? 0 : delay + order * step } }}
+        animate={{
+          backgroundSize: `${w} ${hgt}`,
+          transition: { duration: reduce ? 0 : duration, ease: ease.out, delay: reduce ? 0 : delay + order * step },
+        }}
       >
         {part}
       </motion.span>

@@ -37,8 +37,10 @@ export default function ScrambleText({ lines, hold = 2600, charMs = 28, startDel
         let out = '';
         for (let i = 0; i < len; i += 1) {
           const ch = target[i];
-          if (i < resolved) out += ch ?? ''; // settled (extra old letters vanish)
-          else if (ch === ' ') out += ' '; // keep word gaps readable
+          if (i < resolved)
+            out += ch ?? ''; // settled (extra old letters vanish)
+          else if (ch === ' ')
+            out += ' '; // keep word gaps readable
           else out += GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
         }
         setText(out);

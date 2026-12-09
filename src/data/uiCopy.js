@@ -37,8 +37,7 @@ export const uiCopy = {
       status: 'Open to roles & collaborations',
       titleA: 'I build mission-critical systems',
       titleB: 'from submarine cable monitoring to mobile apps.',
-      lead:
-        'Full Stack Developer at Telkominfra (Telkom Group). I engineer GIS, real-time telemetry and workforce platforms with Laravel, Vue and React, and ship cross-platform apps with React Native, Flutter and Kotlin.',
+      lead: 'Full Stack Developer at Telkominfra (Telkom Group). I engineer GIS, real-time telemetry and workforce platforms with Laravel, Vue and React, and ship cross-platform apps with React Native, Flutter and Kotlin.',
       ctaWork: 'View selected work',
       ctaCV: 'View CV',
       proofYears: 'years building software',
@@ -50,7 +49,12 @@ export const uiCopy = {
       // Animated hero text: eyebrow lines decode in turn; accent words get the
       // teal gradient; the underline word gets a drawn stroke; marks/terms get
       // a highlighter sweep.
-      roles: ['Full Stack & Mobile Developer', 'Web GIS & Real-time Telemetry', 'RAG Search & AI Integration', 'Laravel · Vue · React · Flutter'],
+      roles: [
+        'Full Stack & Mobile Developer',
+        'Web GIS & Real-time Telemetry',
+        'RAG Search & AI Integration',
+        'Laravel · Vue · React · Flutter',
+      ],
       titleAccent: ['mission-critical'],
       titleUnderline: 'systems',
       titleBMarks: ['submarine cable monitoring', 'mobile apps'],
@@ -119,7 +123,8 @@ export const uiCopy = {
       academicBadge: 'Academic',
       internalNote: 'Built for Telkominfra. The code is internal and not publicly available.',
       academicGroup: 'Academic & practice projects',
-      academicIntro: 'Coursework, exam and concept projects from university and vocational school. Organisation names describe the case study, not a client.',
+      academicIntro:
+        'Coursework, exam and concept projects from university and vocational school. Organisation names describe the case study, not a client.',
       showAcademic: 'Show {n} academic projects',
       hideAcademic: 'Hide academic projects',
     },
@@ -160,7 +165,8 @@ export const uiCopy = {
       doneTitle: 'Message sent — thank you!',
       doneBody: 'I’ll reply to the email address you gave. If it’s urgent, you can also reach me directly:',
       fallbackTitle: 'Your email draft is ready',
-      fallbackBody: 'The form couldn’t send right now, so I opened a draft in your email app instead. If nothing opened, copy my address and write directly:',
+      fallbackBody:
+        'The form couldn’t send right now, so I opened a draft in your email app instead. If nothing opened, copy my address and write directly:',
       required: 'Please fill in this field.',
       invalidEmail: 'Please enter a valid email address.',
       tooShort: 'Please write at least 10 characters.',
@@ -214,8 +220,7 @@ export const uiCopy = {
       status: 'Terbuka untuk peluang kerja & kolaborasi',
       titleA: 'Saya membangun sistem misi-kritis',
       titleB: 'dari pemantauan kabel bawah laut hingga aplikasi mobile.',
-      lead:
-        'Full Stack Developer di Telkominfra (Telkom Group). Saya merancang platform GIS, telemetri real-time, dan manajemen tenaga kerja dengan Laravel, Vue, dan React, serta aplikasi lintas platform dengan React Native, Flutter, dan Kotlin.',
+      lead: 'Full Stack Developer di Telkominfra (Telkom Group). Saya merancang platform GIS, telemetri real-time, dan manajemen tenaga kerja dengan Laravel, Vue, dan React, serta aplikasi lintas platform dengan React Native, Flutter, dan Kotlin.',
       ctaWork: 'Lihat karya pilihan',
       ctaCV: 'Lihat CV',
       proofYears: 'tahun membangun software',
@@ -224,7 +229,12 @@ export const uiCopy = {
       proofEmployer: 'saat ini di Telkom Group',
       coords: 'JAKARTA · 6.12°LS 106.88°BT',
       portraitAlt: 'Foto Dandy Rahmat Zain',
-      roles: ['Full Stack & Mobile Developer', 'Web GIS & Telemetri Real-time', 'Pencarian RAG & Integrasi AI', 'Laravel · Vue · React · Flutter'],
+      roles: [
+        'Full Stack & Mobile Developer',
+        'Web GIS & Telemetri Real-time',
+        'Pencarian RAG & Integrasi AI',
+        'Laravel · Vue · React · Flutter',
+      ],
       titleAccent: ['misi-kritis'],
       titleUnderline: 'sistem',
       titleBMarks: ['pemantauan kabel bawah laut', 'aplikasi mobile'],
@@ -293,7 +303,8 @@ export const uiCopy = {
       academicBadge: 'Akademik',
       internalNote: 'Dibangun untuk Telkominfra. Kodenya internal dan tidak tersedia untuk publik.',
       academicGroup: 'Proyek akademik & latihan',
-      academicIntro: 'Proyek tugas kuliah, ujian kompetensi, dan konsep dari masa kuliah dan SMK. Nama organisasi menjelaskan studi kasusnya, bukan klien.',
+      academicIntro:
+        'Proyek tugas kuliah, ujian kompetensi, dan konsep dari masa kuliah dan SMK. Nama organisasi menjelaskan studi kasusnya, bukan klien.',
       showAcademic: 'Tampilkan {n} proyek akademik',
       hideAcademic: 'Sembunyikan proyek akademik',
     },
@@ -334,7 +345,8 @@ export const uiCopy = {
       doneTitle: 'Pesan terkirim — terima kasih!',
       doneBody: 'Saya akan membalas ke email yang Anda isi. Jika mendesak, Anda juga bisa menghubungi saya langsung:',
       fallbackTitle: 'Draf email Anda sudah siap',
-      fallbackBody: 'Form sedang tidak bisa mengirim, jadi saya membuka draf di aplikasi email Anda. Jika tidak ada yang terbuka, salin alamat saya dan kirim langsung:',
+      fallbackBody:
+        'Form sedang tidak bisa mengirim, jadi saya membuka draf di aplikasi email Anda. Jika tidak ada yang terbuka, salin alamat saya dan kirim langsung:',
       required: 'Kolom ini wajib diisi.',
       invalidEmail: 'Masukkan alamat email yang valid.',
       tooShort: 'Tulis minimal 10 karakter.',

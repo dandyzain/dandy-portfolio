@@ -40,7 +40,11 @@ export default function About() {
               className="grid gap-x-6 gap-y-3 sm:grid-cols-2"
             >
               {t.about.principles.map((item) => (
-                <motion.li key={item} variants={rowRise} className="flex items-start gap-2.5 text-sm font-medium text-ink">
+                <motion.li
+                  key={item}
+                  variants={rowRise}
+                  className="flex items-start gap-2.5 text-sm font-medium text-ink"
+                >
                   <motion.span variants={pop} className="mt-0.5 shrink-0">
                     <Check size={16} className="text-signal-ink" aria-hidden="true" />
                   </motion.span>

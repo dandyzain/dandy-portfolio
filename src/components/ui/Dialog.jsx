@@ -28,7 +28,20 @@ function unlockScroll() {
 const FOCUSABLE =
   'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
-function DialogPanel({ onClose, closeLabel = 'Close', fullscreenMobile = false, title, hideTitle, size, className, bodyClassName, header, footer, children, initialFocusRef }) {
+function DialogPanel({
+  onClose,
+  closeLabel = 'Close',
+  fullscreenMobile = false,
+  title,
+  hideTitle,
+  size,
+  className,
+  bodyClassName,
+  header,
+  footer,
+  children,
+  initialFocusRef,
+}) {
   const panelRef = useRef(null);
   const titleId = useId();
   const restoreRef = useRef(null);
@@ -102,7 +115,10 @@ function DialogPanel({ onClose, closeLabel = 'Close', fullscreenMobile = false, 
         <div className="flex items-start justify-between gap-4 border-b border-line px-5 py-4 sm:px-7">
           <div className="min-w-0 flex-1">
             {header}
-            <h2 id={titleId} className={cn('font-display text-lg font-semibold leading-tight sm:text-xl', hideTitle && 'sr-only')}>
+            <h2
+              id={titleId}
+              className={cn('font-display text-lg font-semibold leading-tight sm:text-xl', hideTitle && 'sr-only')}
+            >
               {title}
             </h2>
           </div>
@@ -129,5 +145,8 @@ function DialogPanel({ onClose, closeLabel = 'Close', fullscreenMobile = false, 
  */
 export default function Dialog({ open, ...props }) {
   if (typeof document === 'undefined') return null;
-  return createPortal(<AnimatePresence>{open && <DialogPanel key="dialog" {...props} />}</AnimatePresence>, document.body);
+  return createPortal(
+    <AnimatePresence>{open && <DialogPanel key="dialog" {...props} />}</AnimatePresence>,
+    document.body
+  );
 }

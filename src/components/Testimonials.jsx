@@ -21,14 +21,22 @@ export default function Testimonials() {
         className="grid gap-5 md:grid-cols-2"
       >
         {testimonials.map((t) => (
-          <motion.li key={t.name} variants={reveal} className="flex flex-col rounded-3xl border border-line bg-surface p-6 shadow-card sm:p-8">
+          <motion.li
+            key={t.name}
+            variants={reveal}
+            className="flex flex-col rounded-3xl border border-line bg-surface p-6 shadow-card sm:p-8"
+          >
             <Quote size={22} aria-hidden="true" className="text-signal-ink" />
             <blockquote className="mt-4 flex-1 text-lg leading-relaxed text-ink">“{t.quote[language]}”</blockquote>
             <footer className="mt-6 flex items-end justify-between gap-4 border-t border-line pt-5">
               <div>
                 <p className="font-semibold">{t.name}</p>
                 <p className="text-sm text-ink-2">{t.role[language]}</p>
-                {t.relation && <p className="mt-0.5 font-mono text-[0.68rem] uppercase tracking-wider text-muted">{t.relation[language]}</p>}
+                {t.relation && (
+                  <p className="mt-0.5 font-mono text-[0.68rem] uppercase tracking-wider text-muted">
+                    {t.relation[language]}
+                  </p>
+                )}
               </div>
               {t.source && (
                 <a
