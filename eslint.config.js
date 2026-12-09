@@ -35,11 +35,20 @@ export default [
     },
   },
   {
-    files: ['api/**/*.js', 'scripts/**/*.{js,mjs}', '*.config.js', 'e2e/**/*.js'],
+    files: ['api/**/*.js', 'scripts/**/*.{js,mjs}', '*.config.js'],
     languageOptions: {
       ecmaVersion: 2022,
       sourceType: 'module',
       globals: globals.node,
+    },
+  },
+  {
+    // Playwright specs run in Node but also evaluate code in the page (page.evaluate).
+    files: ['e2e/**/*.js'],
+    languageOptions: {
+      ecmaVersion: 2022,
+      sourceType: 'module',
+      globals: { ...globals.node, ...globals.browser },
     },
   },
 ];
