@@ -37,6 +37,7 @@ function DialogPanel({
   size,
   className,
   bodyClassName,
+  bodyRef,
   header,
   footer,
   children,
@@ -134,7 +135,9 @@ function DialogPanel({
             <X size={18} />
           </button>
         </div>
-        <div className={cn('flex-1 overflow-y-auto overscroll-contain', bodyClassName)}>{children}</div>
+        <div ref={bodyRef} className={cn('flex-1 overflow-y-auto overscroll-contain', bodyClassName)}>
+          {children}
+        </div>
         {footer && <div className="border-t border-line px-5 py-3.5 sm:px-7">{footer}</div>}
       </motion.div>
     </div>

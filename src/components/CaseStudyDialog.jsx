@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { duration, ease, pop, rowRise, stagger } from '../lib/motion';
 import { ArrowLeft, ArrowRight, ExternalLink, Github, Gitlab, Link2, Lock } from 'lucide-react';
@@ -13,12 +14,39 @@ import Button from './ui/Button';
 import ProjectCover, { Screenshot, coverLayoutId } from './ProjectCover';
 import { useToast } from './ui/Toast';
 
-function Block({ title, children }) {
+function Block({ title, children, sectionRef }) {
   return (
-    <motion.section variants={rowRise} className="mt-10 first:mt-0">
-      <h3 className="eyebrow mb-3">{title}</h3>
+    <motion.section ref={sectionRef} variants={rowRise} className="mt-10 first:mt-0">
+      <h3 tabIndex={-1} className="eyebrow mb-3">
+        {title}
+      </h3>
       {children}
     </motion.section>
+  );
+}
+
+// Thin bar pinned to the top of the scrolling body: how far through the case study the reader is.
+// Written straight to the DOM on scroll (no animation, so it needs no motion library).
+function ReadingProgress({ containerRef }) {
+  const barRef = useRef(null);
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return undefined;
+    const update = () => {
+      const max = el.scrollHeight - el.clientHeight;
+      if (barRef.current) barRef.current.style.transform = `scaleX(${max > 0 ? el.scrollTop / max : 0})`;
+    };
+    update();
+    el.addEventListener('scroll', update, { passive: true });
+    return () => el.removeEventListener('scroll', update);
+  }, [containerRef]);
+  return (
+    <div
+      ref={barRef}
+      aria-hidden="true"
+      style={{ transform: 'scaleX(0)' }}
+      className="sticky top-0 z-raised h-0.5 origin-left bg-signal"
+    />
   );
 }
 
@@ -35,6 +63,11 @@ export default function CaseStudyDialog({ project, list, onClose, onNavigate, mo
   const morphId = project && morphSlug === project.slug ? coverLayoutId(project.slug) : undefined;
   // Reduced motion: the text and sidebar are in their final state from the first frame.
   const reduce = useReducedMotion();
+  const bodyRef = useRef(null);
+  const sectionRefs = useRef({});
+  const registerSection = (key) => (el) => {
+    sectionRefs.current[key] = el;
+  };
 
   const index = project ? list.findIndex((x) => x.id === project.id) : -1;
   const prev = index > 0 ? list[index - 1] : list[list.length - 1];
@@ -60,10 +93,26 @@ export default function CaseStudyDialog({ project, list, onClose, onNavigate, mo
 
   const [heroShot, ...moreShots] = project?.shots || [];
 
+  // Contents: one jump per section that exists for this case study.
+  const sections = [
+    { key: 'problem', label: study ? p.problem : p.context },
+    { key: 'features', label: p.features },
+    study?.decisions?.length > 0 && { key: 'decisions', label: p.decisions },
+    moreShots.length > 0 && { key: 'screens', label: p.screens },
+  ].filter(Boolean);
+
+  const jumpTo = (key) => {
+    const el = sectionRefs.current[key];
+    if (!el) return;
+    el.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' });
+    el.querySelector('h3')?.focus({ preventScroll: true });
+  };
+
   return (
     <Dialog
       open={!!project}
       onClose={onClose}
+      bodyRef={bodyRef}
       size="xl"
       closeLabel={ui.common.close}
       title={project ? shortTitle(project.title) : ''}
@@ -115,6 +164,7 @@ export default function CaseStudyDialog({ project, list, onClose, onNavigate, mo
     >
       {project && (
         <article key={project.id}>
+          <ReadingProgress containerRef={bodyRef} />
           {heroShot ? (
             <figure className="border-b border-line bg-surface-2">
               {/* The frame is the shared element; the image inside fades in only when it isn't morphing. */}
@@ -151,6 +201,21 @@ export default function CaseStudyDialog({ project, list, onClose, onNavigate, mo
             />
           )}
 
+          {sections.length > 1 && (
+            <nav aria-label={p.onThisPage} className="flex flex-wrap gap-2 border-b border-line px-5 py-4 sm:px-8">
+              {sections.map((s) => (
+                <button
+                  key={s.key}
+                  type="button"
+                  onClick={() => jumpTo(s.key)}
+                  className="min-h-9 rounded-control border border-line px-3.5 text-sm text-ink-2 transition-colors hover:border-ink/25 hover:text-ink coarse:min-h-11"
+                >
+                  {s.label}
+                </button>
+              ))}
+            </nav>
+          )}
+
           <div className="grid gap-10 px-5 py-8 sm:px-8 lg:grid-cols-12">
             <motion.div
               initial={reduce ? false : 'hidden'}
@@ -178,13 +243,13 @@ export default function CaseStudyDialog({ project, list, onClose, onNavigate, mo
                 </motion.dl>
               )}
 
-              <Block title={study ? p.problem : p.context}>
+              <Block title={study ? p.problem : p.context} sectionRef={registerSection('problem')}>
                 <p className="leading-relaxed text-ink-2">
                   {study ? study.problem[language] : project.description[language]}
                 </p>
               </Block>
 
-              <Block title={p.features}>
+              <Block title={p.features} sectionRef={registerSection('features')}>
                 {study && <p className="mb-4 leading-relaxed text-ink-2">{project.description[language]}</p>}
                 <ol className="space-y-4">
                   {project.features[language].map((f, i) => (
@@ -199,7 +264,7 @@ export default function CaseStudyDialog({ project, list, onClose, onNavigate, mo
               </Block>
 
               {study?.decisions?.length > 0 && (
-                <Block title={p.decisions}>
+                <Block title={p.decisions} sectionRef={registerSection('decisions')}>
                   <ul className="space-y-6">
                     {study.decisions.map((d) => (
                       <li key={d.title.en} className="border-l-2 border-signal/40 pl-4">
@@ -211,7 +276,7 @@ export default function CaseStudyDialog({ project, list, onClose, onNavigate, mo
                 </Block>
               )}
               {moreShots.length > 0 && (
-                <Block title={p.screens}>
+                <Block title={p.screens} sectionRef={registerSection('screens')}>
                   <div className="space-y-5">
                     {moreShots.map((s) => (
                       <figure key={s.src}>

@@ -89,3 +89,37 @@ test.describe('case study cover under reduced motion', () => {
     expect(boxDistance(samples[0], samples[samples.length - 1])).toBeLessThan(2);
   });
 });
+
+test.describe('case study contents and reading bar', () => {
+  test('a contents jump lands on its section and focuses its heading; the reading bar fills at the end', async ({
+    page,
+  }) => {
+    await page.goto('/work/fintrack-ai/');
+    const dialog = page.getByRole('dialog');
+    await expect(dialog).toBeVisible();
+    const toc = dialog.getByRole('navigation', { name: 'On this page' });
+    await expect(toc).toBeVisible();
+
+    // Second entry ("What I built"): a section near the end of the body cannot scroll to the top.
+    const jump = toc.getByRole('button').nth(1);
+    const label = (await jump.textContent()).trim();
+    await jump.click();
+
+    const heading = dialog.getByRole('heading', { name: label, level: 3 });
+    await expect(heading).toBeFocused();
+    // In view inside the scrolling body (it may stop short of the top when it is near the end).
+    const place = await heading.evaluate((h) => {
+      const body = h.closest('.overflow-y-auto');
+      const b = body.getBoundingClientRect();
+      return { top: h.getBoundingClientRect().top - b.top, height: b.height, scrolled: body.scrollTop };
+    });
+    expect(place.top).toBeGreaterThanOrEqual(0);
+    expect(place.top).toBeLessThan(place.height);
+    expect(place.scrolled).toBeGreaterThan(0);
+
+    const body = dialog.locator('.overflow-y-auto').first();
+    await body.evaluate((el) => el.scrollTo({ top: el.scrollHeight }));
+    const bar = dialog.locator('div.sticky[aria-hidden="true"]').first();
+    await expect.poll(() => bar.evaluate((el) => getComputedStyle(el).transform)).toMatch(/^matrix\(1, 0, 0, 1,/);
+  });
+});
