@@ -190,6 +190,22 @@ test.describe('projects archive bento', () => {
   });
 });
 
+test.describe('credential previews', () => {
+  test('the first certificate rows show previews that load', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/');
+    const thumbs = page.locator('#education img[src*="/certificate/thumbs/"]');
+    const count = await thumbs.count();
+    expect(count).toBeGreaterThan(0);
+    for (let i = 0; i < Math.min(count, 3); i++) {
+      await thumbs.nth(i).scrollIntoViewIfNeeded();
+      await expect
+        .poll(() => thumbs.nth(i).evaluate((img) => (img.complete ? img.naturalWidth : 0)))
+        .toBeGreaterThan(0);
+    }
+  });
+});
+
 test('no horizontal scroll from 320 to 1920 wide', async ({ page }) => {
   for (const width of [320, 390, 768, 834, 1024, 1280, 1920]) {
     await page.setViewportSize({ width, height: 900 });

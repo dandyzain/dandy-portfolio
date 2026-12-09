@@ -5,6 +5,8 @@ import { portfolioData } from '../data/portfolioData';
 import { sectionIndex } from '../data/sections';
 import { fmt } from '../data/uiCopy';
 import { useCopy } from '../hooks/useCopy';
+import { certThumb } from '../lib/certThumb';
+import { cn } from '../lib/cn';
 import { reveal, rowRise, stagger, viewportOnce } from '../lib/motion';
 import Section from './ui/Section';
 import Card from './ui/Card';
@@ -14,6 +16,32 @@ import CertificateModal from './CertificateModal';
 
 const PREVIEW = 10;
 const CATEGORY_IDS = ['all', 'ai', 'python', 'hki', 'industry'];
+
+// First page of the certificate. The fixed 4:3 frame reserves its space, so rows
+// do not shift as previews load. A missing preview falls back to an icon.
+function CertThumb({ cert, className }) {
+  const [failed, setFailed] = useState(false);
+  return (
+    <div
+      className={cn('relative aspect-[4/3] overflow-hidden rounded-control border border-line bg-surface-2', className)}
+    >
+      {failed ? (
+        <span className="grid h-full place-items-center text-muted">
+          <Award size={18} aria-hidden="true" />
+        </span>
+      ) : (
+        <img
+          src={encodeURI(certThumb(cert))}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          onError={() => setFailed(true)}
+          className="h-full w-full object-contain"
+        />
+      )}
+    </div>
+  );
+}
 
 export default function EducationCerts() {
   const { t, ui, language } = useCopy();
@@ -153,9 +181,10 @@ export default function EducationCerts() {
             <motion.li
               key={cert.id}
               variants={rowRise}
-              className="group grid gap-3 px-5 py-4 transition-colors hover:bg-surface-2/60 sm:grid-cols-12 sm:items-center sm:gap-6"
+              className="group grid grid-cols-[4.5rem_minmax(0,1fr)] items-center gap-x-4 gap-y-3 px-5 py-4 transition-colors hover:bg-surface-2/60 sm:grid-cols-12 sm:gap-6"
             >
-              <div className="min-w-0 sm:col-span-7">
+              <CertThumb cert={cert} className="row-span-2 sm:col-span-2 sm:row-span-1" />
+              <div className="min-w-0 sm:col-span-5">
                 <div className="flex flex-wrap items-center gap-2">
                   <h4 className="font-sans text-[0.95rem] font-semibold leading-snug">{cert.title}</h4>
                   {cert.isSpecialization && (
