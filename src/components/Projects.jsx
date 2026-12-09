@@ -246,7 +246,7 @@ export default function Projects() {
             </Chip>
           ))}
           {skill && (
-            <Chip tone="signal" className="h-9 coarse:h-11 gap-2 pl-3.5 pr-1.5 text-sm">
+            <Chip tone="signal" className="h-9 coarse:h-11 gap-2 pl-3.5 pr-1.5">
               {fmt(ui.projects.skillFilter, { skill: skill.label })}
               <button
                 type="button"

@@ -29,7 +29,7 @@ function ExperienceDetail({ exp, related, language, ui, compact = false }) {
             <p className="eyebrow mb-2 flex items-center gap-2">
               {exp.type}
               {isCurrent(exp) && (
-                <Chip tone="signal" className="!py-0.5 font-sans normal-case tracking-normal">
+                <Chip tone="signal" className="py-0.5 font-sans normal-case tracking-normal">
                   {ui.current}
                 </Chip>
               )}

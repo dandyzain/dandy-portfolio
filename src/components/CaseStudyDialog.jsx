@@ -66,11 +66,11 @@ export default function CaseStudyDialog({ project, list, onClose, onNavigate }) 
       header={
         project && (
           <div className="mb-1.5 flex flex-wrap items-center gap-2">
-            <Chip tone="signal" mono className="!py-0.5">
+            <Chip tone="signal" mono className="py-0.5">
               {project.category}
             </Chip>
             {project.academic && (
-              <Chip mono className="!py-0.5">
+              <Chip mono className="py-0.5">
                 {p.academicBadge}
               </Chip>
             )}

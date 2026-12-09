@@ -79,11 +79,11 @@ export default function CertificateModal({ isOpen, onClose, certificate, items =
       bodyClassName="bg-[#090D18]"
       header={
         <div className="mb-1.5 flex flex-wrap items-center gap-2">
-          <Chip tone="signal" className="!py-0.5">
+          <Chip tone="signal" className="py-0.5">
             {cert.categoryLabel ? cert.categoryLabel[language] : cert.category}
           </Chip>
           {cert.isSpecialization && (
-            <Chip tone="amber" className="!py-0.5">
+            <Chip tone="amber" className="py-0.5">
               <Award size={12} aria-hidden="true" />
               {c.specialization}
             </Chip>

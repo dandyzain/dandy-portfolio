@@ -157,7 +157,7 @@ export default function EducationCerts() {
                 <div className="flex flex-wrap items-center gap-2">
                   <h4 className="font-sans text-[0.95rem] font-semibold leading-snug">{cert.title}</h4>
                   {cert.isSpecialization && (
-                    <Chip tone="amber" className="!py-0 !text-[0.75rem]">
+                    <Chip tone="amber" className="py-0">
                       <Award size={11} aria-hidden="true" />
                       {c.specialization}
                     </Chip>
