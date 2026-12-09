@@ -3,6 +3,7 @@ dist
 node_modules
 coverage
 playwright-report
+.lighthouseci
 test-results
 package-lock.json
 

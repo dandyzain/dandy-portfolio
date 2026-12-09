@@ -28,3 +28,6 @@ test-results
 
 # Vercel CLI project link
 .vercel
+
+# Lighthouse CI reports (generated)
+.lighthouseci
