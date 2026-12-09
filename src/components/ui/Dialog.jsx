@@ -1,5 +1,5 @@
-import { useEffect, useId, useRef } from 'react';
-import { createPortal } from 'react-dom';
+import { useEffect, useId, useRef, useState } from 'react';
+import { createPortal, flushSync } from 'react-dom';
 import { AnimatePresence, motion, useAnimate, useDragControls, useReducedMotion } from 'framer-motion';
 import { X } from 'lucide-react';
 import { cn } from '../../lib/cn';
@@ -59,6 +59,14 @@ function DialogPanel({
   const sheetDrag = mobile === 'sheet' && dragCapable;
   const dragControls = useDragControls();
   const [, animate] = useAnimate();
+  // The drag feature is armed on the first touch of the grab handle, not on mount: enabling it measures
+  // the page (a forced layout). On a phone deep link that measure ran before the case-study image was
+  // painted, so the first touch pays for it instead.
+  const [dragArmed, setDragArmed] = useState(false);
+  const startSheetDrag = (e) => {
+    if (!dragArmed) flushSync(() => setDragArmed(true));
+    dragControls.start(e);
+  };
 
   const onDragEnd = (_, info) => {
     if (info.offset.y <= DISMISS_DISTANCE && info.velocity.y <= DISMISS_VELOCITY) return;
@@ -133,9 +141,9 @@ function DialogPanel({
         aria-modal="true"
         aria-labelledby={titleId}
         tabIndex={-1}
-        drag={sheetDrag ? 'y' : false}
+        drag={sheetDrag && dragArmed ? 'y' : false}
         dragListener={false}
-        dragControls={dragControls}
+        dragControls={dragArmed ? dragControls : undefined}
         dragConstraints={{ top: 0, bottom: 0 }}
         dragElastic={{ top: 0, bottom: 1 }}
         dragMomentum={false}
@@ -151,7 +159,7 @@ function DialogPanel({
           <div
             data-sheet-handle
             aria-hidden="true"
-            onPointerDown={(e) => dragControls.start(e)}
+            onPointerDown={startSheetDrag}
             className="flex h-7 shrink-0 touch-none cursor-grab items-center justify-center active:cursor-grabbing"
           >
             <span className="h-1 w-10 rounded-full bg-muted/50" />

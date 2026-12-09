@@ -168,28 +168,21 @@ export default function CaseStudyDialog({ project, list, onClose, onNavigate, mo
           <ReadingProgress containerRef={bodyRef} />
           {heroShot ? (
             <figure className="border-b border-line bg-surface-2">
-              {/* The frame is the shared element; the image inside fades in only when it isn't morphing. */}
+              {/* The frame is the shared element. The image inside is not faded in: Lighthouse (mobile, throttled)
+                  measured a slightly later LCP with the fade. */}
               <motion.div
                 layoutId={morphId}
                 data-case-cover
                 className="aspect-[16/10] max-h-[28rem] w-full overflow-hidden"
               >
-                <motion.div
-                  initial={morphId ? false : { opacity: 0, scale: 1.04 }}
-                  animate={{
-                    opacity: 1,
-                    scale: 1,
-                    transition: { duration: duration.story, ease: ease.out, delay: 0.1 },
-                  }}
-                  className="h-full w-full"
-                >
+                <div className="h-full w-full">
                   <Screenshot
                     shot={heroShot}
                     alt={heroShot.alt[language]}
                     sizes="(min-width: 1024px) 64rem, 100vw"
                     eager
                   />
-                </motion.div>
+                </div>
               </motion.div>
             </figure>
           ) : (

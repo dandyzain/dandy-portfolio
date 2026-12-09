@@ -108,6 +108,8 @@ function pagesFor(lang) {
     const summary = clip(study ? study.problem[lang] : p.description[lang]);
     const caseLabel = lang === 'id' ? 'Studi kasus' : 'Case study';
     return {
+      // The case study's first screenshot is its LCP image on a deep link; the head asks for it early.
+      heroShot: p.shots?.[0]?.src ?? null,
       path: `${prefix(lang)}/work/${p.slug}`,
       alt: { en: `/work/${p.slug}`, id: `/id/work/${p.slug}` },
       title: `${name}${sub ? ` — ${sub}` : ''} | ${caseLabel} · Dandy Rahmat Zain`,
@@ -163,6 +165,12 @@ function headFor(page, lang) {
     `<meta name="twitter:description" content="${esc(page.ogDescription)}" />`,
     `<meta name="twitter:image" content="${esc(page.image)}" />`,
     `<script type="application/ld+json">${JSON.stringify(page.jsonld).replace(/</g, '\\u003c')}</script>`,
+    // Same URLs and sizes as the case-study cover image (CaseStudyDialog), so the browser reuses this fetch.
+    ...(page.heroShot
+      ? [
+          `<link rel="preload" as="image" href="${esc(`${page.heroShot}-960.webp`)}" imagesrcset="${esc(`${page.heroShot}-960.webp 960w, ${page.heroShot}-1600.webp 1600w`)}" imagesizes="(min-width: 1024px) 64rem, 100vw" fetchpriority="high" />`,
+        ]
+      : []),
   ];
   return tags.map((t) => `    ${t}`).join('\n');
 }
