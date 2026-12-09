@@ -294,3 +294,30 @@
     display: none !important;
   }
 }
+
+/* Theme change: the new theme opens as a circle from the control that was pressed
+   (ThemeContext sets --vt-x / --vt-y / --vt-r). Under reduced motion the theme
+   changes at once and no transition is started. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) {
+  animation: none;
+}
+::view-transition-new(root) {
+  animation: theme-reveal 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes theme-reveal {
+  from {
+    clip-path: circle(0px at var(--vt-x, 100%) var(--vt-y, 0px));
+  }
+  to {
+    clip-path: circle(var(--vt-r, 150vmax) at var(--vt-x, 100%) var(--vt-y, 0px));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-new(root) {
+    animation: none;
+  }
+}
