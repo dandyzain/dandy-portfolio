@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Menu, Moon, Sun, FileText, ArrowUpRight } from 'lucide-react';
+import { Menu, Moon, Sun, FileText, ArrowUpRight, Search } from 'lucide-react';
 import { motion, useScroll, useSpring } from 'framer-motion';
 import { portfolioData } from '../data/portfolioData';
 import { SECTIONS, SECTION_IDS } from '../data/sections';
@@ -46,7 +46,7 @@ function Brand() {
   );
 }
 
-export default function Navbar({ onOpenCVModal }) {
+export default function Navbar({ onOpenCVModal, onOpenPalette }) {
   const { language, toggleLanguage } = useLanguage();
   const { isDark, toggleTheme } = useTheme();
   const { ui } = useCopy();
@@ -138,6 +138,16 @@ export default function Navbar({ onOpenCVModal }) {
             </span>
             <span className={language === 'id' ? 'text-ink' : 'text-muted'}>ID</span>
           </button>
+          <IconButton
+            label={ui.palette.open}
+            onClick={onOpenPalette}
+            variant="ghost"
+            size="sm"
+            className="hidden lg:inline-flex"
+            aria-keyshortcuts="Control+K Meta+K"
+          >
+            <Search size={17} />
+          </IconButton>
           <IconButton label={themeLabel} onClick={toggleTheme} variant="ghost" size="sm">
             <motion.span
               key={isDark ? 'sun' : 'moon'}
