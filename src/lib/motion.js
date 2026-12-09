@@ -2,8 +2,10 @@
 // Rules:
 // - animate transform/opacity only (plus SVG stroke offsets for the "cable");
 // - scroll reveals play once;
-// - the only repeating motion is the hero's ambient signal pulse and the
-//   status dot, both paused off-screen and disabled for reduced motion;
+// - the only repeating motion is two ambient loops, the hero's signal pulse and
+//   status dot. Both stop off-screen, when the reader pauses ambient motion in the
+//   footer (MotionContext), and for reduced motion. The headline decode runs two
+//   passes and settles; nothing else repeats;
 // - pointer effects (tilt, magnetic, spotlight) only on fine pointers.
 
 export const duration = {

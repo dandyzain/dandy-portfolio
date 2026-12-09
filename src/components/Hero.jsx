@@ -14,6 +14,7 @@ import MarkedText from './ui/MarkedText';
 import Magnetic from './ui/Magnetic';
 import { useTilt } from '../hooks/usePointerFx';
 import { allProjects } from '../hooks/useProjects';
+import { useAmbientMotion } from '../context/MotionContext';
 
 // Entrance choreography: one sequence (~1.2s), never repeated.
 const seq = (i) => ({
@@ -59,6 +60,8 @@ function Portrait({ alt, coords, status }) {
   const reduce = useReducedMotion();
   const inView = useInView(figRef);
   const tilt = useTilt(5);
+  const { ambient } = useAmbientMotion();
+  const live = inView && ambient;
   // Gentle parallax: the portrait drifts up a little as the page scrolls.
   const { scrollY } = useScroll();
   const drift = useTransform(scrollY, [0, 700], [0, reduce ? 0 : -48]);
@@ -108,7 +111,7 @@ function Portrait({ alt, coords, status }) {
             animate={{ pathLength: 1, transition: { duration: 1.6, ease: ease.inOut, delay: 0.8 } }}
           />
           {/* Ambient signal pulse: a short bright segment that travels the
-              cable every few seconds once it has been drawn. Paused off-screen. */}
+              cable every few seconds once it has been drawn. Paused off-screen and while ambient motion is paused. */}
           {!reduce && (
             <motion.path
               d={CABLE}
@@ -120,7 +123,7 @@ function Portrait({ alt, coords, status }) {
               style={{ filter: 'drop-shadow(0 0 6px rgb(var(--c-signal) / 0.8))' }}
               initial={{ strokeDashoffset: 0.08, opacity: 0 }}
               animate={
-                inView
+                live
                   ? {
                       strokeDashoffset: [0.08, -1],
                       opacity: [0, 1, 1, 0],
@@ -285,7 +288,7 @@ export default function Hero({ onOpenCVModal }) {
                     className="inline-flex"
                     animate={{
                       y: [0, 4, 0],
-                      transition: { duration: 0.9, ease: 'easeInOut', delay: 2.6, repeat: Infinity, repeatDelay: 2.8 },
+                      transition: { duration: 0.9, ease: 'easeInOut', delay: 2.6 },
                     }}
                   >
                     <ArrowDown size={17} />

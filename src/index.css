@@ -156,9 +156,14 @@
   .status-ping {
     animation: status-ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
   }
+  /* Ambient motion paused by the reader (MotionContext): keep the dot, drop the ring. */
+  html[data-ambient='paused'] .status-ping {
+    animation: none;
+    opacity: 0;
+  }
 
   /* Teal gradient accent for headline words, with a glint that sweeps across
-     every few seconds (static gradient for reduced motion). */
+     once on load (static gradient for reduced motion). */
   .text-accent {
     background-image: linear-gradient(
       105deg,
@@ -189,8 +194,20 @@
   }
   @media (prefers-reduced-motion: no-preference) {
     .text-accent {
-      animation: accent-glint 5.5s ease-in-out 1.6s infinite;
+      animation: accent-glint 1.4s ease-in-out 1.6s 1;
     }
+  }
+  /* Forced colors drop background-clip text, so use the system text color. */
+  @media (forced-colors: active) {
+    .text-accent {
+      background: none;
+      color: CanvasText;
+      -webkit-text-fill-color: CanvasText;
+      animation: none;
+    }
+  }
+  html[data-ambient='paused'] .text-accent {
+    animation: none;
   }
 }
 

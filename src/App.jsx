@@ -17,6 +17,7 @@ import PrintableCVModal from './components/PrintableCVModal';
 import NotFound from './components/NotFound';
 import { LanguageProvider } from './context/LanguageContext';
 import { ThemeProvider } from './context/ThemeContext';
+import { MotionProvider } from './context/MotionContext';
 import { ProjectFilterProvider } from './context/ProjectFilterContext';
 import { ToastProvider } from './components/ui/Toast';
 import { useCopy } from './hooks/useCopy';
@@ -73,14 +74,16 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <ThemeProvider>
-        <LanguageProvider>
-          <ToastProvider>
-            <ProjectFilterProvider>
-              <PortfolioContent />
-              <Analytics />
-            </ProjectFilterProvider>
-          </ToastProvider>
-        </LanguageProvider>
+        <MotionProvider>
+          <LanguageProvider>
+            <ToastProvider>
+              <ProjectFilterProvider>
+                <PortfolioContent />
+                <Analytics />
+              </ProjectFilterProvider>
+            </ToastProvider>
+          </LanguageProvider>
+        </MotionProvider>
       </ThemeProvider>
     </MotionConfig>
   );

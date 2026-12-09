@@ -1,13 +1,15 @@
-import { Linkedin, Github, Mail, ArrowUp } from 'lucide-react';
+import { Linkedin, Github, Mail, ArrowUp, Pause, Play } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
 import { SECTIONS } from '../data/sections';
 import { useCopy } from '../hooks/useCopy';
 import { scrollToSection } from '../hooks/useActiveSection';
+import { useAmbientMotion } from '../context/MotionContext';
 import SplitText from './ui/SplitText';
 
 export default function Footer() {
   const { ui, t } = useCopy();
   const { personal } = portfolioData;
+  const { ambient, toggleAmbient } = useAmbientMotion();
 
   const social = [
     { href: personal.linkedin, label: 'LinkedIn', icon: Linkedin },
@@ -73,18 +75,33 @@ export default function Footer() {
           <p>
             © {new Date().getFullYear()} {personal.fullName}. {ui.footer.built}
           </p>
-          <button
-            type="button"
-            onClick={() => scrollToSection('hero')}
-            className="group inline-flex items-center gap-1.5 self-start font-mono uppercase tracking-wider text-ink-2 hover:text-ink sm:self-auto"
-          >
-            {ui.footer.backToTop}
-            <ArrowUp
-              size={14}
-              aria-hidden="true"
-              className="transition-transform duration-fast group-hover:-translate-y-0.5"
-            />
-          </button>
+          <div className="flex items-center gap-6 self-start sm:self-auto">
+            <button
+              type="button"
+              onClick={toggleAmbient}
+              aria-pressed={ambient}
+              title={ui.common.ambientHint}
+              className="group inline-flex items-center gap-1.5 font-mono uppercase tracking-wider text-ink-2 hover:text-ink"
+            >
+              {ambient ? <Pause size={14} aria-hidden="true" /> : <Play size={14} aria-hidden="true" />}
+              <span>{ui.common.ambientMotion}</span>
+              <span aria-hidden="true" className="text-muted">
+                {ambient ? ui.common.ambientOn : ui.common.ambientOff}
+              </span>
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollToSection('hero')}
+              className="group inline-flex items-center gap-1.5 font-mono uppercase tracking-wider text-ink-2 hover:text-ink"
+            >
+              {ui.footer.backToTop}
+              <ArrowUp
+                size={14}
+                aria-hidden="true"
+                className="transition-transform duration-fast group-hover:-translate-y-0.5"
+              />
+            </button>
+          </div>
         </div>
       </div>
     </footer>

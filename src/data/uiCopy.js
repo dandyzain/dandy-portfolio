@@ -9,6 +9,10 @@ export const uiCopy = {
     common: {
       close: 'Close',
       skipToContent: 'Skip to content',
+      ambientMotion: 'Ambient motion',
+      ambientOn: 'On',
+      ambientOff: 'Paused',
+      ambientHint: 'Pauses the signal pulse and status dot in the hero',
       themeToLight: 'Switch to light mode',
       themeToDark: 'Switch to dark mode',
       languageSwitch: 'Ganti ke Bahasa Indonesia',
@@ -192,6 +196,10 @@ export const uiCopy = {
     common: {
       close: 'Tutup',
       skipToContent: 'Langsung ke konten',
+      ambientMotion: 'Animasi latar',
+      ambientOn: 'Aktif',
+      ambientOff: 'Dijeda',
+      ambientHint: 'Menjeda denyut sinyal dan titik status di bagian atas',
       themeToLight: 'Ganti ke mode terang',
       themeToDark: 'Ganti ke mode gelap',
       languageSwitch: 'Switch to English',

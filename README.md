@@ -35,9 +35,10 @@ Struktur editorial (tipografi besar, banyak ruang, studi kasus) dengan aksen "si
 
 - **Token warna** ada di `src/index.css` (CSS variables, channel RGB) dan dipetakan ke Tailwind di `tailwind.config.js`.
 - **Font** (self-hosted via Fontsource): Space Grotesk (heading), Plus Jakarta Sans (body), JetBrains Mono (metadata).
-- **Motion** ada di `src/lib/motion.js`: durasi `instant 100ms · fast 180ms · base 280ms · slow 450ms · story 800ms`, easing `out` untuk masuk. Aturannya: hanya `transform`/`opacity` (plus stroke SVG untuk "kabel"), reveal sekali, satu-satunya animasi berulang adalah denyut sinyal di hero dan titik status (berhenti saat di luar layar), efek kursor hanya untuk mouse/trackpad, dan `MotionConfig reducedMotion="user"`.
+- **Motion** ada di `src/lib/motion.js`: durasi `instant 100ms · fast 180ms · base 280ms · slow 450ms · story 800ms`, easing `out` untuk masuk. Aturannya: hanya `transform`/`opacity` (plus stroke SVG untuk "kabel"), reveal sekali, hanya dua animasi berulang, yaitu denyut sinyal di hero dan titik status (keduanya berhenti saat di luar layar, saat pembaca menjeda *Animasi latar* di footer, dan untuk reduced motion); dekode peran di hero berjalan dua putaran lalu berhenti di peran pertama, efek kursor hanya untuk mouse/trackpad, dan `MotionConfig reducedMotion="user"`.
   - Primitif: `SplitText` (judul muncul per kata), `Magnetic` (tombol tertarik ke kursor), `useTilt` & `useSpotlight` di `src/hooks/usePointerFx.js`, `Chip pillId` (latar filter yang bergeser).
 - **Komponen dasar** ada di `src/components/ui/`: `Button`, `IconButton`, `Chip`, `Section`, `Reveal`, `Counter`, `Dialog` (aksesibel: focus trap, Esc, focus restore, scroll lock), `Toast`.
+- **Aksesibilitas visual**: teks minimal 12 px (kecuali CV cetak); target sentuh 44 px pada pointer kasar lewat varian `coarse:` di `tailwind.config.js`; input 16 px di layar kecil agar peramban seluler tidak memperbesar halaman saat fokus.
 - **Konten** tetap di `src/data/portfolioData.js`. Teks antarmuka baru ada di `src/data/uiCopy.js`, dan metadata proyek (slug, unggulan, logo) di `src/data/projectMeta.js`.
 
 ---

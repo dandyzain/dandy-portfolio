@@ -49,6 +49,8 @@
             t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
           }
           if (t === 'dark') document.documentElement.classList.add('dark');
+          document.documentElement.dataset.ambient =
+            localStorage.getItem('dandy_portfolio_motion') === 'paused' ? 'paused' : 'on';
           var l = /^\/id(\/|$)/.test(location.pathname) ? 'id' : localStorage.getItem('dandy_portfolio_lang');
           document.documentElement.lang = l === 'id' ? 'id' : 'en';
         } catch (e) {}
