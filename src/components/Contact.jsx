@@ -1,4 +1,4 @@
-import React, { useId, useRef, useState } from 'react';
+import { useId, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, ChevronDown, Copy, FileText, Linkedin, Mail, MapPin, MessageCircle, Send } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';

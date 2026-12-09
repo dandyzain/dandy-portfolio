@@ -1,4 +1,3 @@
-import React from 'react';
 import { Mail, Phone, MapPin, Linkedin } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
 

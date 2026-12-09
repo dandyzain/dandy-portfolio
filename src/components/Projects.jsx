@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, LayoutGroup, motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { ArrowUpRight, ExternalLink, X } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';

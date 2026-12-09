@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import { useMemo } from 'react';
 import { cn } from '../lib/cn';
 
 // Deterministic pseudo-random generator so each project always gets the same art.
@@ -147,6 +147,16 @@ export function Screenshot({ shot, alt, sizes = '(min-width: 1024px) 60vw, 100vw
  */
 export default function ProjectCover({ project, className, showLabel = true, sizes }) {
   const shot = project.shots?.[0];
+  // Hooks run unconditionally (before the screenshot early return) so the
+  // call order stays the same for every project.
+  const motif = motifFor(project);
+  const hasShot = Boolean(shot);
+  const art = useMemo(() => {
+    if (hasShot) return null;
+    const Motif = MOTIFS[motif];
+    return <Motif r={rng(project.id + 7)} />;
+  }, [hasShot, motif, project.id]);
+
   if (shot) {
     return (
       <div className={cn('relative overflow-hidden bg-surface-2', className)} aria-hidden="true">
@@ -155,10 +165,6 @@ export default function ProjectCover({ project, className, showLabel = true, siz
       </div>
     );
   }
-
-  const motif = motifFor(project);
-  const Motif = MOTIFS[motif];
-  const art = useMemo(() => <Motif r={rng(project.id + 7)} />, [Motif, project.id]);
 
   return (
     <div className={cn('relative overflow-hidden bg-surface-2', className)} aria-hidden="true">

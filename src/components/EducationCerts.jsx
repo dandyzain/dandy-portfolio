@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Award, Eye, Search, ShieldCheck, X } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';

@@ -1,4 +1,3 @@
-import React from 'react';
 import { createPortal } from 'react-dom';
 import { Printer, Download } from 'lucide-react';
 import { useCopy } from '../hooks/useCopy';

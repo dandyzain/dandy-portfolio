@@ -1,4 +1,4 @@
-import React, { Suspense, lazy, useRef } from 'react';
+import { Suspense, lazy, useRef } from 'react';
 import { Award, Building2, CalendarDays, Download, ExternalLink, ShieldCheck, Loader2 } from 'lucide-react';
 import { useCopy } from '../hooks/useCopy';
 import Dialog from './ui/Dialog';

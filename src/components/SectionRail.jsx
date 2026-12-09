@@ -1,4 +1,3 @@
-import React from 'react';
 import { motion, useScroll, useSpring } from 'framer-motion';
 import { SECTIONS, SECTION_IDS } from '../data/sections';
 import { useActiveSection, scrollToSection } from '../hooks/useActiveSection';

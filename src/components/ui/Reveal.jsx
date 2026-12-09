@@ -1,4 +1,3 @@
-import React from 'react';
 import { motion } from 'framer-motion';
 import { duration, ease, viewportOnce } from '../../lib/motion';
 

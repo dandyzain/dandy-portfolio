@@ -1,4 +1,3 @@
-import React from 'react';
 import { Linkedin, Github, Mail, ArrowUp } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
 import { SECTIONS } from '../data/sections';

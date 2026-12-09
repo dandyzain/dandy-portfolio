@@ -1,4 +1,3 @@
-import React from 'react';
 import { motion } from 'framer-motion';
 import { cn } from '../../lib/cn';
 import { drawLine, reveal, viewportOnce } from '../../lib/motion';

@@ -1,4 +1,3 @@
-import React from 'react';
 import { motion } from 'framer-motion';
 import { ArrowUpRight, Quote } from 'lucide-react';
 import { testimonials } from '../data/testimonials';

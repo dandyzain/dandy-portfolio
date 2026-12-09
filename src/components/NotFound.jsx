@@ -1,4 +1,3 @@
-import React from 'react';
 import { ArrowLeft } from 'lucide-react';
 import { useCopy } from '../hooks/useCopy';
 import Button from './ui/Button';
