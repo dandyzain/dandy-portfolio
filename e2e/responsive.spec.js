@@ -146,6 +146,50 @@ test.describe('about: paragraphs 3–4 fold below 768px', () => {
   });
 });
 
+test.describe('projects archive bento', () => {
+  // Archive cards settle with a short entrance; wait for it before reading positions.
+  async function settle(cards, count) {
+    for (let i = 0; i < count; i++) await expect(cards.nth(i)).toHaveCSS('opacity', '1');
+  }
+
+  test('on a desktop: a tall card, two short ones beside it, then a full-width card', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto('/');
+    const grid = page.getByRole('list', { name: /more projects|proyek lainnya/i });
+    await grid.scrollIntoViewIfNeeded();
+    const cards = grid.locator(':scope > li');
+    expect(await cards.count()).toBeGreaterThanOrEqual(4);
+    await settle(cards, 4);
+    const g = await box(grid);
+    const [t, s1, s2, w] = await Promise.all([0, 1, 2, 3].map((i) => box(cards.nth(i))));
+    expect(t.width / g.width).toBeCloseTo(7 / 12, 1);
+    expect(s1.width / g.width).toBeCloseTo(5 / 12, 1);
+    expect(w.width / g.width).toBeCloseTo(1, 1);
+    expect(s1.x).toBeGreaterThan(t.x + t.width - 1);
+    expect(s2.y).toBeGreaterThan(s1.y + s1.height - 1);
+    expect(t.height, 'the tall card spans both rows').toBeGreaterThan(s1.height * 1.5);
+    expect(w.y).toBeGreaterThan(s2.y + s2.height - 1);
+  });
+
+  test('on a phone one column, and from 640px two columns', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/');
+    const grid = page.getByRole('list', { name: /more projects|proyek lainnya/i });
+    await grid.scrollIntoViewIfNeeded();
+    const cards = grid.locator(':scope > li');
+    await settle(cards, 2);
+    const [a, b] = [await box(cards.nth(0)), await box(cards.nth(1))];
+    expect(Math.abs(a.x - b.x), 'one column: same left edge').toBeLessThan(2);
+    expect(b.y).toBeGreaterThan(a.y + a.height - 1);
+
+    await page.setViewportSize({ width: 834, height: 1000 });
+    await settle(cards, 2);
+    const [c, d] = [await box(cards.nth(0)), await box(cards.nth(1))];
+    expect(Math.abs(c.y - d.y), 'two columns: first row shared').toBeLessThan(2);
+    expect(d.x).toBeGreaterThan(c.x + c.width - 1);
+  });
+});
+
 test('no horizontal scroll from 320 to 1920 wide', async ({ page }) => {
   for (const width of [320, 390, 768, 834, 1024, 1280, 1920]) {
     await page.setViewportSize({ width, height: 900 });

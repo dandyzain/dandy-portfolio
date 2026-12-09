@@ -11,6 +11,7 @@ import { useProjectFilter } from '../context/ProjectFilterContext';
 import { closeProject, getProjectSlug, onProjectChange, openProject, projectPath } from '../lib/projectUrl';
 import { track } from '../lib/analytics';
 import { cn } from '../lib/cn';
+import { bentoShape } from '../lib/bento';
 import { drawLine, duration, ease, pop, rowRise, stagger, viewportOnce } from '../lib/motion';
 import { useSpotlight } from '../hooks/usePointerFx';
 import Section from './ui/Section';
@@ -122,8 +123,23 @@ function FeaturedProject({ project, index, flip, ui, language }) {
   );
 }
 
-function ProjectCard({ project, ui, language, index = 0 }) {
+// Archive bento on lg+ (see lib/bento.js). Tall and wide cards fill their cell
+// instead of holding the 2:1 cover.
+const SPAN = {
+  tall: 'lg:col-span-7 lg:row-span-2',
+  short: 'lg:col-span-7',
+  side: 'lg:col-span-5',
+  wide: 'lg:col-span-12',
+};
+const COVER = {
+  tall: 'aspect-[16/8] border-b border-line lg:aspect-auto lg:min-h-64 lg:flex-1',
+  wide: 'aspect-[16/8] border-b border-line lg:aspect-auto lg:min-h-72 lg:w-7/12 lg:shrink-0 lg:border-b-0 lg:border-r',
+};
+const COVER_DEFAULT = 'aspect-[16/8] border-b border-line';
+
+function ProjectCard({ project, ui, language, index = 0, shape }) {
   const spotlight = useSpotlight();
+  const wide = shape === 'wide';
   return (
     <motion.li
       layout="position"
@@ -135,22 +151,25 @@ function ProjectCard({ project, ui, language, index = 0 }) {
       }}
       viewport={viewportOnce}
       exit={{ opacity: 0, transition: { duration: duration.fast } }}
-      className="list-none"
+      className={cn('list-none', shape && SPAN[shape])}
     >
       <Card
         as="a"
         {...caseLink(project)}
         {...spotlight}
-        className="group relative flex h-full flex-col overflow-hidden transition-[transform,box-shadow,border-color] duration-base ease-out hover:-translate-y-1 hover:border-ink/25 hover:shadow-lift"
+        className={cn(
+          'group relative flex h-full flex-col overflow-hidden transition-[transform,box-shadow,border-color] duration-base ease-out hover:-translate-y-1 hover:border-ink/25 hover:shadow-lift',
+          wide && 'lg:flex-row'
+        )}
       >
         <span className="spotlight z-raised" aria-hidden="true" />
         <ProjectCover
           project={project}
-          className="aspect-[16/8] border-b border-line"
+          className={COVER[shape] ?? COVER_DEFAULT}
           showLabel={false}
-          sizes="(min-width: 1024px) 24rem, (min-width: 640px) 50vw, 100vw"
+          sizes={wide ? '(min-width: 1024px) 58vw, 100vw' : '(min-width: 1024px) 24rem, (min-width: 640px) 50vw, 100vw'}
         />
-        <div className="flex flex-1 flex-col p-5">
+        <div className={cn('flex flex-1 flex-col p-5', shape === 'tall' && 'lg:flex-none', wide && 'lg:p-8')}>
           <p className="font-mono text-[0.75rem] uppercase tracking-wider text-muted">{project.category}</p>
           <h3 className="mt-1.5 text-lg font-semibold leading-snug">{shortTitle(project.title)}</h3>
           <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-ink-2">{project.description[language]}</p>
@@ -288,10 +307,17 @@ export default function Projects() {
         </p>
       ) : (
         <LayoutGroup>
-          <motion.ul layout className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <motion.ul layout aria-label={ui.projects.archive} className="grid gap-5 sm:grid-cols-2 lg:grid-cols-12">
             <AnimatePresence initial={false} mode="popLayout">
               {gridItems.map((p, i) => (
-                <ProjectCard key={p.id} project={p} ui={ui} language={language} index={i} />
+                <ProjectCard
+                  key={p.id}
+                  project={p}
+                  ui={ui}
+                  language={language}
+                  index={i}
+                  shape={bentoShape(i, gridItems.length)}
+                />
               ))}
             </AnimatePresence>
           </motion.ul>
