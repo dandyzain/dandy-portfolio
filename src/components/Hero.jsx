@@ -215,16 +215,16 @@ export default function Hero({ onOpenCVModal }) {
     <section
       id="hero"
       aria-labelledby="hero-heading"
-      className="relative overflow-hidden pb-16 pt-[calc(var(--nav-h)+3rem)] sm:pb-24 sm:pt-[calc(var(--nav-h)+5rem)]"
+      className="relative overflow-hidden pb-16 pt-[calc(var(--nav-h)+1.25rem)] sm:pb-24 sm:pt-[calc(var(--nav-h)+5rem)]"
     >
       <div
         className="bg-grid pointer-events-none absolute inset-0 -z-10 [mask-image:linear-gradient(to_bottom,black,transparent_85%)]"
         aria-hidden="true"
       />
       <div className="container-page">
-        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
-          <div className="lg:col-span-7">
-            <motion.p {...seq(0)} className="eyebrow mb-6 flex flex-wrap items-center gap-x-3 gap-y-2">
+        <div className="flex flex-col gap-6 sm:gap-12 lg:grid lg:grid-cols-12 lg:items-center lg:gap-x-10 lg:gap-y-20">
+          <div className="order-1 lg:col-span-7">
+            <motion.p {...seq(0)} className="eyebrow mb-4 flex flex-wrap items-center gap-x-3 gap-y-2 sm:mb-6">
               <span className="inline-flex items-center gap-2 rounded-full border border-signal/30 bg-signal/10 px-2.5 py-1 normal-case tracking-normal text-signal-ink">
                 <span className="relative flex h-1.5 w-1.5" aria-hidden="true">
                   <span className="status-ping absolute inset-0 rounded-full bg-signal motion-reduce:hidden" />
@@ -235,7 +235,11 @@ export default function Hero({ onOpenCVModal }) {
               <ScrambleText lines={h.roles} />
             </motion.p>
 
-            <h1 id="hero-heading" className="text-display-xl font-semibold" key={language}>
+            <h1
+              id="hero-heading"
+              className="text-[2.125rem] font-semibold leading-[1.02] tracking-[-0.035em] sm:text-display-xl"
+              key={language}
+            >
               <SplitText
                 text={h.titleA}
                 trigger="mount"
@@ -247,7 +251,10 @@ export default function Hero({ onOpenCVModal }) {
                   after: word === h.titleUnderline ? <HeadlineUnderline /> : null,
                 })}
               />
-              <motion.span {...seq(2)} className="mt-4 block max-w-[30ch] text-display-md font-medium text-muted">
+              <motion.span
+                {...seq(2)}
+                className="mt-3 block max-w-[30ch] text-display-md font-medium text-muted sm:mt-4"
+              >
                 <motion.span
                   aria-hidden="true"
                   initial={{ scaleX: 0 }}
@@ -260,7 +267,10 @@ export default function Hero({ onOpenCVModal }) {
               </motion.span>
             </h1>
 
-            <motion.p {...seq(3)} className="mt-7 max-w-prose text-base leading-relaxed text-ink-2 sm:text-lg">
+            <motion.p
+              {...seq(3)}
+              className="mt-6 max-w-prose text-[0.95rem] leading-[1.6] text-ink-2 sm:mt-7 sm:text-lg sm:leading-relaxed"
+            >
               <MarkedText
                 text={h.lead}
                 marks={h.leadTerms}
@@ -272,7 +282,7 @@ export default function Hero({ onOpenCVModal }) {
               />
             </motion.p>
 
-            <motion.div {...seq(4)} className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <motion.div {...seq(4)} className="mt-6 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:items-center">
               <Magnetic className="flex sm:inline-flex [&>*]:flex-1">
                 <Button
                   size="lg"
@@ -295,67 +305,70 @@ export default function Hero({ onOpenCVModal }) {
                   </motion.span>
                 </Button>
               </Magnetic>
-              <Magnetic className="flex sm:inline-flex [&>*]:flex-1">
-                <Button size="lg" variant="secondary" onClick={onOpenCVModal}>
-                  <FileText size={17} aria-hidden="true" />
-                  {h.ctaCV}
-                </Button>
-              </Magnetic>
-              <motion.div
-                initial="hidden"
-                animate="visible"
-                variants={stagger(0.08, 0.9)}
-                className="flex items-center gap-1 sm:ml-2"
-              >
-                {[
-                  { label: 'LinkedIn', href: personal.linkedin, Icon: Linkedin },
-                  { label: 'GitHub', href: personal.github, Icon: Github },
-                  { label: 'Email', href: `mailto:${personal.email}`, Icon: Mail },
-                ].map(({ label, href, Icon }) => (
-                  <motion.span
-                    key={label}
-                    variants={pop}
-                    whileHover={{ y: -3, rotate: -8 }}
-                    whileTap={{ scale: 0.9 }}
-                    className="inline-flex"
-                  >
-                    <IconButton label={label} href={href} variant="ghost">
-                      <Icon size={18} />
-                    </IconButton>
-                  </motion.span>
-                ))}
-              </motion.div>
+              {/* Phones: the CV button and the social links share one row. From sm up this wrapper is display: contents, so they sit in the row above. */}
+              <div className="flex items-center gap-3 sm:contents">
+                <Magnetic className="flex flex-1 sm:inline-flex sm:flex-none [&>*]:flex-1">
+                  <Button size="lg" variant="secondary" onClick={onOpenCVModal}>
+                    <FileText size={17} aria-hidden="true" />
+                    {h.ctaCV}
+                  </Button>
+                </Magnetic>
+                <motion.div
+                  initial="hidden"
+                  animate="visible"
+                  variants={stagger(0.08, 0.9)}
+                  className="flex shrink-0 items-center gap-1 sm:ml-2"
+                >
+                  {[
+                    { label: 'LinkedIn', href: personal.linkedin, Icon: Linkedin },
+                    { label: 'GitHub', href: personal.github, Icon: Github },
+                    { label: 'Email', href: `mailto:${personal.email}`, Icon: Mail },
+                  ].map(({ label, href, Icon }) => (
+                    <motion.span
+                      key={label}
+                      variants={pop}
+                      whileHover={{ y: -3, rotate: -8 }}
+                      whileTap={{ scale: 0.9 }}
+                      className="inline-flex"
+                    >
+                      <IconButton label={label} href={href} variant="ghost">
+                        <Icon size={18} />
+                      </IconButton>
+                    </motion.span>
+                  ))}
+                </motion.div>
+              </div>
             </motion.div>
           </div>
 
-          <div className="lg:col-span-5">
+          {/* Proof strip: second on phones; a full-width row under the text and portrait on desktop */}
+          <motion.dl
+            key={language}
+            initial="hidden"
+            animate="visible"
+            variants={stagger(0.09, 0.6)}
+            className="order-2 grid grid-cols-2 border-y border-line lg:order-3 lg:col-span-12 lg:grid-cols-4"
+          >
+            {proof.map((p, i) => (
+              <motion.div
+                key={p.label}
+                variants={rowRise}
+                className={`flex flex-col gap-1 border-line py-2 sm:py-6 ${PROOF_CELL[i]}`}
+              >
+                <dt className="order-2 text-sm text-muted">{p.label}</dt>
+                <dd
+                  className={`order-1 font-display font-semibold tracking-tight ${p.count ? 'text-2xl sm:text-4xl' : 'text-xl leading-[2.25rem] sm:text-2xl sm:leading-[2.5rem]'}`}
+                >
+                  {p.count ? <Counter value={p.value} /> : p.value}
+                </dd>
+              </motion.div>
+            ))}
+          </motion.dl>
+
+          <div className="order-3 lg:order-2 lg:col-span-5">
             <Portrait alt={h.portraitAlt} coords={h.coords} status="WIB · UTC+7" />
           </div>
         </div>
-
-        {/* Proof strip */}
-        <motion.dl
-          key={language}
-          initial="hidden"
-          animate="visible"
-          variants={stagger(0.09, 0.6)}
-          className="mt-16 grid grid-cols-2 border-y border-line sm:mt-20 lg:grid-cols-4"
-        >
-          {proof.map((p, i) => (
-            <motion.div
-              key={p.label}
-              variants={rowRise}
-              className={`flex flex-col gap-1 border-line py-5 sm:py-6 ${PROOF_CELL[i]}`}
-            >
-              <dt className="order-2 text-sm text-muted">{p.label}</dt>
-              <dd
-                className={`order-1 font-display font-semibold tracking-tight ${p.count ? 'text-3xl sm:text-4xl' : 'text-xl leading-[2.25rem] sm:text-2xl sm:leading-[2.5rem]'}`}
-              >
-                {p.count ? <Counter value={p.value} /> : p.value}
-              </dd>
-            </motion.div>
-          ))}
-        </motion.dl>
       </div>
     </section>
   );

@@ -181,7 +181,7 @@ export default function Navbar({ onOpenCVModal }) {
       <motion.div
         aria-hidden="true"
         style={{ scaleX: progress }}
-        className="absolute inset-x-0 bottom-0 h-px origin-left bg-signal"
+        className="absolute inset-x-0 bottom-0 h-px origin-left bg-signal max-xl:h-0.5 max-xl:shadow-[0_0_10px_rgb(var(--c-signal)/0.6)]"
       />
 
       <Dialog

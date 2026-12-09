@@ -3,6 +3,7 @@ import { MotionConfig } from 'framer-motion';
 import { Analytics } from '@vercel/analytics/react';
 import Navbar from './components/Navbar';
 import SectionRail from './components/SectionRail';
+import SectionPills from './components/SectionPills';
 import MobileContactBar from './components/MobileContactBar';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -50,6 +51,7 @@ function PortfolioContent() {
 
       <Navbar onOpenCVModal={openCV} />
       <SectionRail />
+      <SectionPills />
 
       <main id="main" tabIndex={-1} className="outline-none">
         <Hero onOpenCVModal={openCV} />

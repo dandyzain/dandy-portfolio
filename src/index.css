@@ -62,6 +62,13 @@
     }
   }
 
+  /* Tablet: the section pill bar sits under the navbar, so anchored sections need room for it. */
+  @media (min-width: 768px) and (max-width: 1023.98px) {
+    html {
+      scroll-padding-top: calc(var(--nav-h) + 4rem);
+    }
+  }
+
   body {
     @apply bg-bg text-ink font-sans antialiased;
     text-rendering: optimizeLegibility;

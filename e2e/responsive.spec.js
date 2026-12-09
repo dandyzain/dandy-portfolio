@@ -1,0 +1,100 @@
+import { test, expect } from '@playwright/test';
+
+// Phase 3 acceptance: the phone hero order, tablet section navigation, and horizontal overflow.
+
+async function box(locator) {
+  const b = await locator.boundingBox();
+  if (!b) throw new Error('element has no layout box');
+  return b;
+}
+
+test.describe('hero on a phone (390×844)', () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+
+  for (const [label, path] of [
+    ['English', '/'],
+    ['Indonesian', '/id/'],
+  ]) {
+    test(`${label}: headline, CTAs and proof strip are visible without scrolling`, async ({ page }) => {
+      await page.goto(path);
+      await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+      const pieces = {
+        headline: await box(page.locator('#hero-heading')),
+        workCta: await box(page.locator('#hero a[href="#projects"]')),
+        cvCta: await box(page.locator('#hero button').first()),
+        proof: await box(page.locator('#hero dl')),
+      };
+      for (const [name, b] of Object.entries(pieces)) {
+        expect(b.y, `${name} top edge`).toBeGreaterThanOrEqual(0);
+        expect(b.y + b.height, `${name} bottom edge`).toBeLessThanOrEqual(844);
+      }
+    });
+  }
+
+  test('the proof strip comes before the portrait on a phone', async ({ page }) => {
+    await page.goto('/');
+    const proof = await box(page.locator('#hero dl'));
+    const portrait = await box(page.locator('#hero figure'));
+    expect(proof.y).toBeLessThan(portrait.y);
+  });
+});
+
+test.describe('hero on a desktop (1280×800)', () => {
+  test.use({ viewport: { width: 1280, height: 800 } });
+
+  test('the portrait sits beside the text, with the proof strip below both', async ({ page }) => {
+    await page.goto('/');
+    const text = await box(page.locator('#hero-heading'));
+    const portrait = await box(page.locator('#hero figure'));
+    const proof = await box(page.locator('#hero dl'));
+    expect(portrait.x).toBeGreaterThan(text.x + text.width - 1);
+    expect(proof.y).toBeGreaterThan(portrait.y + portrait.height - 1);
+  });
+});
+
+test.describe('section navigation on tablets', () => {
+  test('the pill bar reaches a section in one tap at 834 wide', async ({ page }) => {
+    await page.setViewportSize({ width: 834, height: 900 });
+    await page.goto('/');
+    const pills = page.locator('#section-pills');
+    await expect(pills).toBeVisible();
+    await pills.locator('a[href="#projects"]').click();
+    await expect(page.locator('#projects')).toBeInViewport();
+    // Anchored sections land below the pill bar, not under it.
+    const section = await box(page.locator('#projects'));
+    expect(section.y).toBeGreaterThanOrEqual(60);
+    expect(section.y).toBeLessThanOrEqual(160);
+  });
+
+  test('at 1024 the navbar carries the links, and the pill bar stays hidden', async ({ page }) => {
+    await page.setViewportSize({ width: 1024, height: 768 });
+    await page.goto('/');
+    await expect(page.locator('#section-pills')).toBeHidden();
+    const link = page.locator('header nav a[href="#projects"]');
+    await expect(link).toBeVisible();
+    await link.click();
+    await expect(page.locator('#projects')).toBeInViewport();
+  });
+
+  test('the pill bar slides away on scroll down and returns on the way up', async ({ page }) => {
+    await page.setViewportSize({ width: 834, height: 900 });
+    await page.goto('/');
+    const pills = page.locator('#section-pills');
+    await expect(pills).not.toHaveAttribute('inert', '');
+    await page.evaluate(() => window.scrollTo({ top: 1200, behavior: 'instant' }));
+    await expect(pills).toHaveAttribute('inert', '');
+    await page.evaluate(() => window.scrollTo({ top: 900, behavior: 'instant' }));
+    await expect(pills).not.toHaveAttribute('inert', '');
+  });
+});
+
+test('no horizontal scroll from 320 to 1920 wide', async ({ page }) => {
+  for (const width of [320, 390, 768, 834, 1024, 1280, 1920]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/');
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth
+    );
+    expect(overflow, `horizontal overflow at ${width}px`).toBeLessThanOrEqual(0);
+  }
+});
