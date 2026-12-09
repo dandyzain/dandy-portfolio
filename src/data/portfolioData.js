@@ -1580,7 +1580,7 @@ export const portfolioData = {
       platform: 'Leadership Seminar',
       issueDate: 'March 2021',
       credentialId: '124/SERT-WEBINAR/UCIC/III/2021',
-      file: '/certificate/[Make Change With Public Speaking] - Dandy Rahmat Zain.jpg',
+      file: '/certificate/[Make Change With Public Speaking] - Dandy Rahmat Zain.webp',
       fileType: 'image',
       category: 'hki',
       categoryLabel: { en: 'Soft Skills & Leadership', id: 'Soft Skills & Kepemimpinan' },

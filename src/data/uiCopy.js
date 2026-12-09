@@ -152,6 +152,10 @@ export const uiCopy = {
       issuer: 'Issuer',
       date: 'Issued',
       credentialId: 'Credential ID',
+      certNavLabel: 'Certificate navigation',
+      prevCert: 'Previous certificate',
+      nextCert: 'Next certificate',
+      certPosition: '{i} of {n}',
     },
     contact: {
       eyebrow: 'Contact',
@@ -336,6 +340,10 @@ export const uiCopy = {
       issuer: 'Penerbit',
       date: 'Diterbitkan',
       credentialId: 'ID kredensial',
+      certNavLabel: 'Navigasi sertifikat',
+      prevCert: 'Sertifikat sebelumnya',
+      nextCert: 'Sertifikat berikutnya',
+      certPosition: '{i} dari {n}',
     },
     contact: {
       eyebrow: 'Kontak',

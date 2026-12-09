@@ -207,7 +207,13 @@ export default function EducationCerts() {
         </div>
       )}
 
-      <CertificateModal isOpen={open} onClose={() => setOpen(false)} certificate={selected} />
+      <CertificateModal
+        isOpen={open}
+        onClose={() => setOpen(false)}
+        certificate={selected}
+        items={filtered}
+        onNavigate={setSelected}
+      />
     </Section>
   );
 }

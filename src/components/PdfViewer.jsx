@@ -8,7 +8,7 @@ if (typeof window !== 'undefined') {
   pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorker;
 }
 
-export default function PdfViewer({ fileUrl, language = 'id' }) {
+export default function PdfViewer({ fileUrl, label, language = 'id' }) {
   const canvasRef = useRef(null);
   const containerRef = useRef(null);
   const renderTaskRef = useRef(null);
@@ -19,6 +19,18 @@ export default function PdfViewer({ fileUrl, language = 'id' }) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [scaleMultiplier, setScaleMultiplier] = useState(1);
+
+  // Control names follow the page language.
+  const labels =
+    language === 'en'
+      ? { prev: 'Previous page', next: 'Next page', zoomOut: 'Zoom out', reset: 'Reset zoom', zoomIn: 'Zoom in' }
+      : {
+          prev: 'Halaman sebelumnya',
+          next: 'Halaman berikutnya',
+          zoomOut: 'Perkecil',
+          reset: 'Atur ulang zoom',
+          zoomIn: 'Perbesar',
+        };
 
   // Load PDF Document
   useEffect(() => {
@@ -144,6 +156,8 @@ export default function PdfViewer({ fileUrl, language = 'id' }) {
   return (
     <div
       ref={containerRef}
+      role="group"
+      aria-label={label}
       className="w-full flex flex-col items-center justify-center relative min-h-[50vh] sm:min-h-[60vh] select-none"
     >
       {/* Loading Spinner */}
@@ -193,28 +207,28 @@ export default function PdfViewer({ fileUrl, language = 'id' }) {
                     onClick={handlePrevPage}
                     disabled={currentPage <= 1}
                     className="p-1 rounded hover:bg-slate-800 disabled:opacity-30 disabled:hover:bg-transparent transition-colors"
-                    title="Previous page"
-                    aria-label="Previous page"
+                    title={labels.prev}
+                    aria-label={labels.prev}
                     type="button"
                   >
                     <ChevronLeft size={16} />
                   </button>
-                  <span className="font-mono text-[11px] px-1">
+                  <span className="font-mono text-[0.75rem] px-1">
                     {currentPage} / {numPages}
                   </span>
                   <button
                     onClick={handleNextPage}
                     disabled={currentPage >= numPages}
                     className="p-1 rounded hover:bg-slate-800 disabled:opacity-30 disabled:hover:bg-transparent transition-colors"
-                    title="Next page"
-                    aria-label="Next page"
+                    title={labels.next}
+                    aria-label={labels.next}
                     type="button"
                   >
                     <ChevronRight size={16} />
                   </button>
                 </>
               ) : (
-                <span className="font-mono text-[11px] text-slate-400">
+                <span className="font-mono text-[0.75rem] text-slate-400">
                   {language === 'en' ? 'Page 1 of 1' : 'Halaman 1'}
                 </span>
               )}
@@ -226,17 +240,17 @@ export default function PdfViewer({ fileUrl, language = 'id' }) {
                 onClick={handleZoomOut}
                 disabled={scaleMultiplier <= 0.6}
                 className="p-1 rounded hover:bg-slate-800 disabled:opacity-30 transition-colors"
-                title="Zoom Out"
-                aria-label="Zoom Out"
+                title={labels.zoomOut}
+                aria-label={labels.zoomOut}
                 type="button"
               >
                 <ZoomOut size={15} />
               </button>
               <button
                 onClick={handleResetZoom}
-                className="px-1.5 py-0.5 rounded text-[10px] font-mono hover:bg-slate-800 transition-colors"
-                title="Reset Zoom"
-                aria-label="Reset Zoom"
+                className="px-1.5 py-0.5 rounded text-[0.75rem] font-mono hover:bg-slate-800 transition-colors"
+                title={labels.reset}
+                aria-label={labels.reset}
                 type="button"
               >
                 {Math.round(scaleMultiplier * 100)}%
@@ -245,8 +259,8 @@ export default function PdfViewer({ fileUrl, language = 'id' }) {
                 onClick={handleZoomIn}
                 disabled={scaleMultiplier >= 2.5}
                 className="p-1 rounded hover:bg-slate-800 disabled:opacity-30 transition-colors"
-                title="Zoom In"
-                aria-label="Zoom In"
+                title={labels.zoomIn}
+                aria-label={labels.zoomIn}
                 type="button"
               >
                 <ZoomIn size={15} />
