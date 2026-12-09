@@ -30,12 +30,14 @@
     />
     <meta name="twitter:image" content="https://dandy-portfolio.vercel.app/og-image.jpg" />
     <!-- seo:end -->
+    <!-- Desktop only: on phones the portrait sits below the fold and would compete with the first paint. -->
     <link
       rel="preload"
       as="image"
       type="image/avif"
       imagesrcset="/images/portrait-640.avif 640w, /images/portrait-960.avif 960w"
       imagesizes="(min-width: 1024px) 420px, 80vw"
+      media="(min-width: 1024px)"
     />
     <meta name="theme-color" content="#F7F6F2" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#090D18" media="(prefers-color-scheme: dark)" />

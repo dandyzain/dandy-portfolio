@@ -4,6 +4,7 @@ import { ArrowDown, FileText, Github, Linkedin, Mail } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
 import { useCopy } from '../hooks/useCopy';
 import { scrollToSection } from '../hooks/useActiveSection';
+import { useMediaQuery } from '../hooks/useMediaQuery';
 import { duration, ease, pop, rowRise, stagger } from '../lib/motion';
 import Button from './ui/Button';
 import IconButton from './ui/IconButton';
@@ -17,9 +18,9 @@ import { allProjects } from '../hooks/useProjects';
 import { useAmbientMotion } from '../context/MotionContext';
 
 // Entrance choreography: one sequence (~1.2s), never repeated.
-const seq = (i) => ({
+const seq = (i, delay = 0.08 + i * 0.09) => ({
   initial: { opacity: 0, y: 16 },
-  animate: { opacity: 1, y: 0, transition: { duration: duration.slow + 0.1, ease: ease.out, delay: 0.08 + i * 0.09 } },
+  animate: { opacity: 1, y: 0, transition: { duration: duration.slow + 0.1, ease: ease.out, delay } },
 });
 
 // Borders for a 2-col grid on mobile that becomes 4-col on desktop.
@@ -173,6 +174,7 @@ function Portrait({ alt, coords, status }) {
             width="640"
             height="640"
             fetchpriority="high"
+            loading="lazy"
             decoding="async"
             className="absolute bottom-0 left-1/2 w-[98%] max-w-none -translate-x-1/2 select-none object-contain"
           />
@@ -202,6 +204,8 @@ export default function Hero({ onOpenCVModal }) {
   // Headline count excludes coursework/exam/concept projects.
   const projectCount = allProjects.filter((p) => !p.academic).length;
   const h = ui.hero;
+  // Phones get a shorter entrance. The lead is the LCP element there, so it starts almost at once.
+  const compact = !useMediaQuery('(min-width: 768px)');
 
   const years = personal.stats.find((s) => /year/i.test(s.label.en))?.value || '4+';
   const proof = [
@@ -263,20 +267,26 @@ export default function Hero({ onOpenCVModal }) {
                 >
                   —
                 </motion.span>{' '}
-                <MarkedText text={h.titleB} marks={h.titleBMarks} delay={1.25} step={0.35} markClassName="text-ink-2" />
+                <MarkedText
+                  text={h.titleB}
+                  marks={h.titleBMarks}
+                  delay={compact ? 0.2 : 1.25}
+                  step={compact ? 0.2 : 0.35}
+                  markClassName="text-ink-2"
+                />
               </motion.span>
             </h1>
 
             <motion.p
-              {...seq(3)}
+              {...seq(3, compact ? 0.12 : undefined)}
               className="mt-6 max-w-prose text-[0.95rem] leading-[1.6] text-ink-2 sm:mt-7 sm:text-lg sm:leading-relaxed"
             >
               <MarkedText
                 text={h.lead}
                 marks={h.leadTerms}
                 variant="underline"
-                delay={1.9}
-                step={0.09}
+                delay={compact ? 0.2 : 1.9}
+                step={compact ? 0.06 : 0.09}
                 duration={0.45}
                 markClassName="font-medium text-ink"
               />
