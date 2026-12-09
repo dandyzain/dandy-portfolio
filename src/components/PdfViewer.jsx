@@ -42,7 +42,7 @@ export default function PdfViewer({ fileUrl, label, language = 'id' }) {
 
     const loadingTask = pdfjsLib.getDocument({
       url: fileUrl,
-      cMapUrl: 'https://cdn.jsdelivr.net/npm/pdfjs-dist@6.3.289/cmaps/',
+      cMapUrl: '/pdfjs/cmaps/',
       cMapPacked: true,
     });
 
