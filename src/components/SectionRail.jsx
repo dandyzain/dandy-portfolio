@@ -17,7 +17,7 @@ export default function SectionRail() {
   return (
     <nav
       aria-label={ui.common.sectionNav}
-      className="no-print pointer-events-none fixed left-[max(1rem,calc(50vw-38rem-3.25rem))] top-1/2 z-40 hidden -translate-y-1/2 xl:block"
+      className="no-print pointer-events-none fixed left-[max(1rem,calc(50vw-38rem-3.25rem))] top-1/2 z-sticky hidden -translate-y-1/2 xl:block"
     >
       <div className="relative py-2">
         <div className="absolute bottom-0 left-[5px] top-0 w-px bg-line" aria-hidden="true" />

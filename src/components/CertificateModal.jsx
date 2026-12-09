@@ -20,7 +20,7 @@ import Button from './ui/Button';
 const PdfViewer = lazy(() => import('./PdfViewer'));
 
 const NAV_BUTTON =
-  'inline-flex h-9 w-9 items-center justify-center rounded-xl text-[#c4c9d6] transition-colors hover:bg-white/5 hover:text-white coarse:h-11 coarse:w-11 aria-disabled:pointer-events-none aria-disabled:opacity-30';
+  'inline-flex h-9 w-9 items-center justify-center rounded-control text-[#c4c9d6] transition-colors hover:bg-white/5 hover:text-white coarse:h-11 coarse:w-11 aria-disabled:pointer-events-none aria-disabled:opacity-30';
 
 function ViewerFallback({ label }) {
   return (

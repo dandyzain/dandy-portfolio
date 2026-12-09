@@ -41,8 +41,21 @@ export default {
         content: '76rem',
         prose: '42rem',
       },
+      // Semantic radii. Values match the Tailwind classes they replace (xl, 2xl, 3xl).
       borderRadius: {
         '4xl': '2rem',
+        control: '0.75rem',
+        card: '1rem',
+        panel: '1.5rem',
+      },
+      // Named stacking layers, lowest first. Values match the classes they replace.
+      zIndex: {
+        raised: 10,
+        sticky: 40,
+        nav: 50,
+        dialog: 9999,
+        skip: 10000,
+        toast: 10001,
       },
       boxShadow: {
         card: '0 1px 2px rgb(var(--c-shadow) / 0.06), 0 8px 24px -12px rgb(var(--c-shadow) / 0.18)',

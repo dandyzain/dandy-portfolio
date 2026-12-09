@@ -40,7 +40,7 @@ export default function PrintableCVModal({ isOpen, onClose }) {
           </div>
         }
       >
-        <div className="mx-auto max-w-[210mm] overflow-hidden rounded-xl shadow-card ring-1 ring-line">
+        <div className="mx-auto max-w-[210mm] overflow-hidden rounded-control shadow-card ring-1 ring-line">
           <CVDocument language={language} t={cv} />
         </div>
       </Dialog>

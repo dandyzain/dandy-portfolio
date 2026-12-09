@@ -5,8 +5,12 @@ import { extendTailwindMerge } from 'tailwind-merge';
 // tailwind.config.js.
 const twMerge = extendTailwindMerge({
   extend: {
+    theme: {
+      borderRadius: ['control', 'card', 'panel'],
+    },
     classGroups: {
       'font-size': [{ text: ['display-xl', 'display-lg', 'display-md', 'eyebrow'] }],
+      z: [{ z: ['raised', 'sticky', 'nav', 'dialog', 'skip', 'toast'] }],
     },
   },
   override: {

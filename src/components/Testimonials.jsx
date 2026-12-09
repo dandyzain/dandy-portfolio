@@ -24,7 +24,7 @@ export default function Testimonials() {
           <motion.li
             key={t.name}
             variants={reveal}
-            className="flex flex-col rounded-3xl border border-line bg-surface p-6 shadow-card sm:p-8"
+            className="flex flex-col rounded-panel border border-line bg-surface p-6 shadow-card sm:p-8"
           >
             <Quote size={22} aria-hidden="true" className="text-signal-ink" />
             <blockquote className="mt-4 flex-1 text-lg leading-relaxed text-ink">“{t.quote[language]}”</blockquote>

@@ -91,7 +91,7 @@ function DialogPanel({
   const widths = { md: 'max-w-2xl', lg: 'max-w-4xl', xl: 'max-w-5xl' };
 
   return (
-    <div className="fixed inset-0 z-[9999] flex items-end justify-center sm:items-center sm:p-6">
+    <div className="fixed inset-0 z-dialog flex items-end justify-center sm:items-center sm:p-6">
       <motion.div
         {...dialogMotion.backdrop}
         className="absolute inset-0 bg-[#05070d]/70 backdrop-blur-[2px]"
@@ -106,8 +106,8 @@ function DialogPanel({
         aria-labelledby={titleId}
         tabIndex={-1}
         className={cn(
-          'relative flex w-full flex-col overflow-hidden border border-line bg-surface shadow-lift outline-none sm:max-h-[92dvh] sm:rounded-3xl',
-          fullscreenMobile ? 'h-[100dvh] max-sm:border-0 sm:h-auto' : 'max-h-[92dvh] rounded-t-3xl',
+          'relative flex w-full flex-col overflow-hidden border border-line bg-surface shadow-lift outline-none sm:max-h-[92dvh] sm:rounded-panel',
+          fullscreenMobile ? 'h-[100dvh] max-sm:border-0 sm:h-auto' : 'max-h-[92dvh] rounded-t-panel',
           widths[size] || widths.md,
           className
         )}
@@ -125,7 +125,7 @@ function DialogPanel({
           <button
             type="button"
             onClick={onClose}
-            className="-mr-1 inline-flex h-10 w-10 coarse:h-11 coarse:w-11 shrink-0 items-center justify-center rounded-xl text-muted transition-colors hover:bg-surface-2 hover:text-ink"
+            className="-mr-1 inline-flex h-10 w-10 coarse:h-11 coarse:w-11 shrink-0 items-center justify-center rounded-control text-muted transition-colors hover:bg-surface-2 hover:text-ink"
             aria-label={closeLabel}
             title={closeLabel}
           >

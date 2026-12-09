@@ -36,4 +36,9 @@ describe('cn', () => {
   it('lets a later font family win', () => {
     expect(cn('font-mono', 'font-sans')).toBe('font-sans');
   });
+
+  it('merges the semantic radius and stacking tokens like any other utility', () => {
+    expect(cn('rounded-control', 'rounded-card')).toBe('rounded-card');
+    expect(cn('z-raised', 'z-dialog')).toBe('z-dialog');
+  });
 });

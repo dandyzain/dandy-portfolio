@@ -172,7 +172,7 @@ export default function PdfViewer({ fileUrl, label, language = 'id' }) {
 
       {/* Error Fallback */}
       {error && !loading && (
-        <div className="flex flex-col items-center justify-center p-6 text-center max-w-md bg-slate-900/80 rounded-2xl border border-slate-800">
+        <div className="flex flex-col items-center justify-center p-6 text-center max-w-md bg-slate-900/80 rounded-card border border-slate-800">
           <AlertCircle size={36} className="text-amber-400 mb-3" />
           <h4 className="text-sm font-bold text-white mb-1">
             {language === 'en' ? 'Direct PDF Preview' : 'Pratinjau PDF Langsung'}
@@ -186,7 +186,7 @@ export default function PdfViewer({ fileUrl, label, language = 'id' }) {
             href={fileUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#2dd4bf] hover:brightness-105 text-[#04201d] text-xs font-bold transition-colors shadow-md"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-control bg-[#2dd4bf] hover:brightness-105 text-[#04201d] text-xs font-bold transition-colors shadow-md"
           >
             <ExternalLink size={14} />
             <span>{language === 'en' ? 'Open Official PDF' : 'Buka PDF Resmi'}</span>
@@ -198,7 +198,7 @@ export default function PdfViewer({ fileUrl, label, language = 'id' }) {
       {!loading && !error && (
         <div className="w-full flex flex-col items-center">
           {/* Controls Bar */}
-          <div className="w-full max-w-2xl px-3 py-1.5 mb-2 rounded-xl bg-slate-900/90 border border-slate-800 backdrop-blur-md flex items-center justify-between gap-2 text-xs text-slate-300">
+          <div className="w-full max-w-2xl px-3 py-1.5 mb-2 rounded-control bg-slate-900/90 border border-slate-800 backdrop-blur-md flex items-center justify-between gap-2 text-xs text-slate-300">
             {/* Page navigation */}
             <div className="flex items-center gap-1">
               {numPages > 1 ? (

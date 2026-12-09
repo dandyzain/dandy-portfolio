@@ -50,7 +50,7 @@ export default function Skills() {
         whileInView="visible"
         viewport={viewportOnce}
         variants={stagger(0.08)}
-        className="grid gap-px overflow-hidden rounded-3xl border border-line bg-line md:grid-cols-2"
+        className="grid gap-px overflow-hidden rounded-panel border border-line bg-line md:grid-cols-2"
       >
         {groups.map((g, gi) => (
           <motion.article
@@ -85,7 +85,7 @@ export default function Skills() {
                         onClick={() => showProjects(s)}
                         aria-label={fmt(ui.skills.showProjects, { n, skill: s.name })}
                         title={n === 1 ? ui.skills.usedInOne : fmt(ui.skills.usedIn, { n })}
-                        className="group/count relative z-10 inline-flex h-8 coarse:h-11 shrink-0 items-center gap-1 rounded-full border border-line px-2.5 font-mono text-xs font-semibold text-ink-2 transition-colors duration-fast hover:border-signal hover:bg-signal/10 hover:text-signal-ink"
+                        className="group/count relative z-raised inline-flex h-8 coarse:h-11 shrink-0 items-center gap-1 rounded-full border border-line px-2.5 font-mono text-xs font-semibold text-ink-2 transition-colors duration-fast hover:border-signal hover:bg-signal/10 hover:text-signal-ink"
                       >
                         {n}
                         <ArrowUpRight

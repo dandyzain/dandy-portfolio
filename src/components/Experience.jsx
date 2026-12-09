@@ -205,7 +205,7 @@ export default function Experience() {
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0, transition: { duration: duration.base, ease: ease.out } }}
               exit={{ opacity: 0, y: -6, transition: { duration: duration.fast } }}
-              className="rounded-3xl border border-line bg-surface p-8 shadow-card outline-none xl:p-10"
+              className="rounded-panel border border-line bg-surface p-8 shadow-card outline-none xl:p-10"
             >
               <ExperienceDetail exp={active} related={relatedFor(active)} language={language} ui={ui.experience} />
             </motion.div>

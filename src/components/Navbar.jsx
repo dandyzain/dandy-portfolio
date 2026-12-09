@@ -86,7 +86,7 @@ export default function Navbar({ onOpenCVModal }) {
   return (
     <header
       className={cn(
-        'no-print fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-base',
+        'no-print fixed inset-x-0 top-0 z-nav transition-[background-color,border-color,backdrop-filter] duration-base',
         scrolled ? 'border-b border-line bg-bg/80 backdrop-blur-md' : 'border-b border-transparent'
       )}
     >

@@ -141,7 +141,7 @@ export default function CaseStudyDialog({ project, list, onClose, onNavigate }) 
               {study?.outcomes?.length > 0 && (
                 <motion.dl
                   variants={stagger(0.08)}
-                  className="mb-10 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2"
+                  className="mb-10 grid gap-px overflow-hidden rounded-card border border-line bg-line sm:grid-cols-2"
                 >
                   {study.outcomes.map((o) => (
                     <motion.div key={o.label.en} variants={pop} className="flex flex-col bg-surface p-5">
@@ -189,7 +189,7 @@ export default function CaseStudyDialog({ project, list, onClose, onNavigate }) 
                   <div className="space-y-5">
                     {moreShots.map((s) => (
                       <figure key={s.src}>
-                        <div className="aspect-[16/10] overflow-hidden rounded-2xl border border-line bg-surface-2">
+                        <div className="aspect-[16/10] overflow-hidden rounded-card border border-line bg-surface-2">
                           <Screenshot shot={s} alt={s.alt[language]} sizes="(min-width: 1024px) 40rem, 100vw" />
                         </div>
                         <figcaption className="mt-2 text-sm text-muted">{s.alt[language]}</figcaption>
@@ -242,7 +242,7 @@ export default function CaseStudyDialog({ project, list, onClose, onNavigate }) 
                       </Button>
                     ))}
                     {project.internal && (
-                      <p className="flex items-start gap-2 rounded-xl border border-dashed border-line px-3.5 py-3 text-sm text-ink-2">
+                      <p className="flex items-start gap-2 rounded-control border border-dashed border-line px-3.5 py-3 text-sm text-ink-2">
                         <Lock size={15} aria-hidden="true" className="mt-0.5 shrink-0 text-muted" />
                         {p.internalNote}
                       </p>

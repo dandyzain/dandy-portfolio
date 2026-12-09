@@ -25,7 +25,7 @@ export function ToastProvider({ children }) {
           <div
             aria-live="polite"
             role="status"
-            className="pointer-events-none fixed inset-x-0 bottom-24 z-[10001] flex justify-center px-4 sm:bottom-8"
+            className="pointer-events-none fixed inset-x-0 bottom-24 z-toast flex justify-center px-4 sm:bottom-8"
           >
             <AnimatePresence>
               {toast && (

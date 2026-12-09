@@ -117,7 +117,7 @@ export default function EducationCerts() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={t.education.searchPlaceholder}
-            className="h-11 w-full rounded-xl border border-line bg-surface pl-10 pr-10 text-base text-ink placeholder:text-muted sm:text-sm focus:border-signal-ink focus:outline-none focus:ring-2 focus:ring-signal/30"
+            className="h-11 w-full rounded-control border border-line bg-surface pl-10 pr-10 text-base text-ink placeholder:text-muted sm:text-sm focus:border-signal-ink focus:outline-none focus:ring-2 focus:ring-signal/30"
           />
           {query && (
             <button
@@ -138,14 +138,14 @@ export default function EducationCerts() {
       </p>
 
       {filtered.length === 0 ? (
-        <p className="rounded-2xl border border-dashed border-line py-14 text-center text-muted">{c.noResults}</p>
+        <p className="rounded-card border border-dashed border-line py-14 text-center text-muted">{c.noResults}</p>
       ) : (
         <motion.ul
           initial="hidden"
           whileInView="visible"
           viewport={viewportOnce}
           variants={stagger(0.035)}
-          className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface"
+          className="divide-y divide-line overflow-hidden rounded-card border border-line bg-surface"
         >
           {visible.map((cert) => (
             <motion.li

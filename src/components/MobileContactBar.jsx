@@ -37,7 +37,7 @@ export default function MobileContactBar({ onOpenCVModal }) {
   const waText = language === 'id' ? 'Halo Dandy, saya melihat portofolio Anda.' : 'Hi Dandy, I saw your portfolio.';
 
   const item =
-    'flex flex-1 flex-col items-center justify-center gap-1 rounded-xl py-2 text-[0.75rem] font-semibold text-ink-2 transition-colors active:bg-surface-2';
+    'flex flex-1 flex-col items-center justify-center gap-1 rounded-control py-2 text-[0.75rem] font-semibold text-ink-2 transition-colors active:bg-surface-2';
 
   return (
     <AnimatePresence>
@@ -47,7 +47,7 @@ export default function MobileContactBar({ onOpenCVModal }) {
           initial={{ y: 80, opacity: 0 }}
           animate={{ y: 0, opacity: 1, transition: { duration: duration.base, ease: ease.out } }}
           exit={{ y: 80, opacity: 0, transition: { duration: duration.fast } }}
-          className="no-print fixed inset-x-3 bottom-3 z-40 flex gap-1 rounded-2xl border border-line bg-surface/95 p-1.5 shadow-lift backdrop-blur-md md:hidden"
+          className="no-print fixed inset-x-3 bottom-3 z-sticky flex gap-1 rounded-card border border-line bg-surface/95 p-1.5 shadow-lift backdrop-blur-md md:hidden"
           style={{ paddingBottom: 'max(0.375rem, env(safe-area-inset-bottom))' }}
         >
           <a href={whatsappLink(personal.rawPhone, waText)} target="_blank" rel="noopener noreferrer" className={item}>

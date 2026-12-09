@@ -60,7 +60,7 @@ function FeaturedProject({ project, index, flip, ui, language }) {
         variants={coverIn(flip)}
         {...caseLink(project)}
         className={cn(
-          'block overflow-hidden rounded-3xl border border-line shadow-card transition-shadow duration-base hover:shadow-lift lg:col-span-7',
+          'block overflow-hidden rounded-panel border border-line shadow-card transition-shadow duration-base hover:shadow-lift lg:col-span-7',
           flip && 'lg:order-2'
         )}
         aria-label={`${ui.projects.readCase}: ${shortTitle(project.title)}`}
@@ -139,9 +139,9 @@ function ProjectCard({ project, ui, language, index = 0 }) {
       <a
         {...caseLink(project)}
         {...spotlight}
-        className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface transition-[transform,box-shadow,border-color] duration-base ease-out hover:-translate-y-1 hover:border-ink/25 hover:shadow-lift"
+        className="group relative flex h-full flex-col overflow-hidden rounded-card border border-line bg-surface transition-[transform,box-shadow,border-color] duration-base ease-out hover:-translate-y-1 hover:border-ink/25 hover:shadow-lift"
       >
-        <span className="spotlight z-10" aria-hidden="true" />
+        <span className="spotlight z-raised" aria-hidden="true" />
         <ProjectCover
           project={project}
           className="aspect-[16/8] border-b border-line"
@@ -281,7 +281,9 @@ export default function Projects() {
       )}
 
       {gridItems.length === 0 ? (
-        <p className="rounded-2xl border border-dashed border-line py-16 text-center text-muted">{ui.projects.empty}</p>
+        <p className="rounded-card border border-dashed border-line py-16 text-center text-muted">
+          {ui.projects.empty}
+        </p>
       ) : (
         <LayoutGroup>
           <motion.ul layout className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

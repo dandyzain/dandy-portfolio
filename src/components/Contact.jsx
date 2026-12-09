@@ -40,7 +40,7 @@ function Field({ id, label, error, children }) {
 
 const inputCls = (invalid) =>
   cn(
-    'w-full rounded-xl border bg-surface px-4 py-3 text-base text-ink placeholder:text-muted sm:text-[0.95rem] transition-[border-color,box-shadow] duration-fast focus:outline-none focus:ring-2',
+    'w-full rounded-control border bg-surface px-4 py-3 text-base text-ink placeholder:text-muted sm:text-[0.95rem] transition-[border-color,box-shadow] duration-fast focus:outline-none focus:ring-2',
     invalid ? 'border-danger focus:ring-danger/25' : 'border-line focus:border-signal-ink focus:ring-signal/30'
   );
 
@@ -170,7 +170,7 @@ export default function Contact({ onOpenCVModal }) {
           >
             {channels.map(({ label, value, href, icon: Icon, copy }) => (
               <motion.li key={label} variants={rowRise} className="flex items-center gap-3 py-4">
-                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-line bg-surface text-ink-2">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-control border border-line bg-surface text-ink-2">
                   <Icon size={18} aria-hidden="true" />
                 </span>
                 <a
@@ -192,7 +192,7 @@ export default function Contact({ onOpenCVModal }) {
                   <button
                     type="button"
                     onClick={copyEmail}
-                    className="grid h-10 w-10 coarse:h-11 coarse:w-11 shrink-0 place-items-center rounded-xl text-muted transition-colors hover:bg-surface-2 hover:text-ink"
+                    className="grid h-10 w-10 coarse:h-11 coarse:w-11 shrink-0 place-items-center rounded-control text-muted transition-colors hover:bg-surface-2 hover:text-ink"
                     aria-label={ui.common.copyEmail}
                     title={ui.common.copyEmail}
                   >
@@ -202,7 +202,7 @@ export default function Contact({ onOpenCVModal }) {
               </motion.li>
             ))}
             <motion.li variants={rowRise} className="flex items-center gap-3 py-4">
-              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-line bg-surface text-ink-2">
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-control border border-line bg-surface text-ink-2">
                 <MapPin size={18} aria-hidden="true" />
               </span>
               <div>
@@ -212,7 +212,7 @@ export default function Contact({ onOpenCVModal }) {
             </motion.li>
           </motion.ul>
 
-          <div className="mt-8 rounded-2xl border border-line bg-surface p-5">
+          <div className="mt-8 rounded-card border border-line bg-surface p-5">
             <p className="font-display text-lg font-semibold">{c.cvTitle}</p>
             <p className="mt-1 text-sm text-ink-2">{c.cvBody}</p>
             <Button variant="secondary" className="mt-4" onClick={onOpenCVModal}>
@@ -223,7 +223,7 @@ export default function Contact({ onOpenCVModal }) {
         </Reveal>
 
         <Reveal delay={0.08} className="lg:col-span-7">
-          <div className="rounded-3xl border border-line bg-surface p-6 shadow-card sm:p-8">
+          <div className="rounded-panel border border-line bg-surface p-6 shadow-card sm:p-8">
             <AnimatePresence mode="wait" initial={false}>
               {status === 'done' || status === 'fallback' ? (
                 <motion.div

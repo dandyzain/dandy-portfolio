@@ -258,7 +258,7 @@ export default function ProjectCover({ project, className, showLabel = true, siz
         {art}
       </svg>
       {project.logo && (
-        <div className="absolute right-4 top-4 grid h-12 w-12 place-items-center overflow-hidden rounded-xl border border-line bg-white p-1.5 shadow-card">
+        <div className="absolute right-4 top-4 grid h-12 w-12 place-items-center overflow-hidden rounded-control border border-line bg-white p-1.5 shadow-card">
           <img src={project.logo} alt="" loading="lazy" decoding="async" className="h-full w-full object-contain" />
         </div>
       )}
