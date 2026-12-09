@@ -117,13 +117,13 @@ export default function EducationCerts() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={t.education.searchPlaceholder}
-            className="h-11 w-full rounded-xl border border-line bg-surface pl-10 pr-10 text-sm text-ink placeholder:text-muted focus:border-signal-ink focus:outline-none focus:ring-2 focus:ring-signal/30"
+            className="h-11 w-full rounded-xl border border-line bg-surface pl-10 pr-10 text-base text-ink placeholder:text-muted sm:text-sm focus:border-signal-ink focus:outline-none focus:ring-2 focus:ring-signal/30"
           />
           {query && (
             <button
               type="button"
               onClick={() => setQuery('')}
-              className="absolute right-2 top-1/2 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-lg text-muted hover:bg-surface-2 hover:text-ink"
+              className="absolute right-2 top-1/2 grid h-8 w-8 coarse:h-11 coarse:w-11 -translate-y-1/2 place-items-center rounded-lg text-muted hover:bg-surface-2 hover:text-ink"
               aria-label={c.clearSearch}
               title={c.clearSearch}
             >
@@ -157,7 +157,7 @@ export default function EducationCerts() {
                 <div className="flex flex-wrap items-center gap-2">
                   <h4 className="font-sans text-[0.95rem] font-semibold leading-snug">{cert.title}</h4>
                   {cert.isSpecialization && (
-                    <Chip tone="amber" className="!py-0 !text-[0.68rem]">
+                    <Chip tone="amber" className="!py-0 !text-[0.75rem]">
                       <Award size={11} aria-hidden="true" />
                       {c.specialization}
                     </Chip>

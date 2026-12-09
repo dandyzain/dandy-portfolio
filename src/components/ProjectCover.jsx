@@ -263,7 +263,7 @@ export default function ProjectCover({ project, className, showLabel = true, siz
         </div>
       )}
       {showLabel && (
-        <span className="absolute bottom-3 left-4 font-mono text-[0.65rem] uppercase tracking-wider text-muted">
+        <span className="absolute bottom-3 left-4 font-mono text-[0.75rem] uppercase tracking-wider text-muted">
           {project.slug.replace(/-/g, '_')}
         </span>
       )}

@@ -33,7 +33,7 @@ export default function Testimonials() {
                 <p className="font-semibold">{t.name}</p>
                 <p className="text-sm text-ink-2">{t.role[language]}</p>
                 {t.relation && (
-                  <p className="mt-0.5 font-mono text-[0.68rem] uppercase tracking-wider text-muted">
+                  <p className="mt-0.5 font-mono text-[0.75rem] uppercase tracking-wider text-muted">
                     {t.relation[language]}
                   </p>
                 )}

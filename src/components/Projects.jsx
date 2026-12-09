@@ -149,7 +149,7 @@ function ProjectCard({ project, ui, language, index = 0 }) {
           sizes="(min-width: 1024px) 24rem, (min-width: 640px) 50vw, 100vw"
         />
         <div className="flex flex-1 flex-col p-5">
-          <p className="font-mono text-[0.68rem] uppercase tracking-wider text-muted">{project.category}</p>
+          <p className="font-mono text-[0.75rem] uppercase tracking-wider text-muted">{project.category}</p>
           <h3 className="mt-1.5 text-lg font-semibold leading-snug">{shortTitle(project.title)}</h3>
           <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-ink-2">{project.description[language]}</p>
           <div className="mt-auto flex items-center justify-between gap-3 pt-5">
@@ -246,7 +246,7 @@ export default function Projects() {
             </Chip>
           ))}
           {skill && (
-            <Chip tone="signal" className="h-9 gap-2 pl-3.5 pr-1.5 text-sm">
+            <Chip tone="signal" className="h-9 coarse:h-11 gap-2 pl-3.5 pr-1.5 text-sm">
               {fmt(ui.projects.skillFilter, { skill: skill.label })}
               <button
                 type="button"

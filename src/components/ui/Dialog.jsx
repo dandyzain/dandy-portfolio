@@ -125,7 +125,7 @@ function DialogPanel({
           <button
             type="button"
             onClick={onClose}
-            className="-mr-1 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-muted transition-colors hover:bg-surface-2 hover:text-ink"
+            className="-mr-1 inline-flex h-10 w-10 coarse:h-11 coarse:w-11 shrink-0 items-center justify-center rounded-xl text-muted transition-colors hover:bg-surface-2 hover:text-ink"
             aria-label={closeLabel}
             title={closeLabel}
           >

@@ -74,7 +74,7 @@ export default function CaseStudyDialog({ project, list, onClose, onNavigate }) 
                 {p.academicBadge}
               </Chip>
             )}
-            <span className="font-mono text-[0.68rem] uppercase tracking-wider text-muted">
+            <span className="font-mono text-[0.75rem] uppercase tracking-wider text-muted">
               {fmt(p.position, { i: index + 1, total: list.length })}
             </span>
           </div>

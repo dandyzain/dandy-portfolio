@@ -38,7 +38,7 @@ function Brand() {
         <span className="block font-display text-[0.95rem] font-semibold text-ink">
           {portfolioData.personal.preferredName}
         </span>
-        <span className="hidden font-mono text-[0.68rem] uppercase tracking-wider text-muted sm:block">
+        <span className="hidden font-mono text-[0.75rem] uppercase tracking-wider text-muted sm:block">
           Full Stack · Mobile
         </span>
       </span>
@@ -104,7 +104,7 @@ export default function Navbar({ onOpenCVModal }) {
                     onClick={(e) => go(e, s.id)}
                     aria-current={isActive ? 'true' : undefined}
                     className={cn(
-                      'relative inline-flex h-10 items-center px-3 text-sm font-medium transition-colors duration-fast',
+                      'relative inline-flex h-10 coarse:h-11 items-center px-3 text-sm font-medium transition-colors duration-fast',
                       isActive ? 'text-ink' : 'text-muted hover:text-ink'
                     )}
                   >
@@ -128,7 +128,7 @@ export default function Navbar({ onOpenCVModal }) {
           <button
             type="button"
             onClick={toggleLanguage}
-            className="inline-flex h-9 items-center rounded-lg px-2.5 font-mono text-xs font-semibold text-ink-2 transition-colors hover:bg-surface-2 hover:text-ink"
+            className="inline-flex h-9 coarse:h-11 items-center rounded-lg px-2.5 font-mono text-xs font-semibold text-ink-2 transition-colors hover:bg-surface-2 hover:text-ink"
             aria-label={`EN / ID — ${ui.common.languageSwitch}`}
             title={ui.common.languageSwitch}
           >

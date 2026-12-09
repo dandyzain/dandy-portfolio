@@ -182,7 +182,7 @@ function Portrait({ alt, coords, status }) {
         <div className="spotlight" aria-hidden="true" />
       </motion.div>
 
-      <figcaption className="mt-3 flex items-center justify-between gap-3 font-mono text-[0.68rem] uppercase tracking-wider text-muted">
+      <figcaption className="mt-3 flex items-center justify-between gap-3 font-mono text-[0.75rem] uppercase tracking-wider text-muted">
         <span>{coords}</span>
         <span className="inline-flex items-center gap-1.5 text-signal-ink">
           <span className="h-1.5 w-1.5 rounded-full bg-signal" aria-hidden="true" />

@@ -40,7 +40,7 @@ function Field({ id, label, error, children }) {
 
 const inputCls = (invalid) =>
   cn(
-    'w-full rounded-xl border bg-surface px-4 py-3 text-[0.95rem] text-ink placeholder:text-muted transition-[border-color,box-shadow] duration-fast focus:outline-none focus:ring-2',
+    'w-full rounded-xl border bg-surface px-4 py-3 text-base text-ink placeholder:text-muted sm:text-[0.95rem] transition-[border-color,box-shadow] duration-fast focus:outline-none focus:ring-2',
     invalid ? 'border-danger focus:ring-danger/25' : 'border-line focus:border-signal-ink focus:ring-signal/30'
   );
 
@@ -178,7 +178,7 @@ export default function Contact({ onOpenCVModal }) {
                   {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                   className="group min-w-0 flex-1"
                 >
-                  <span className="block font-mono text-[0.68rem] uppercase tracking-wider text-muted">{label}</span>
+                  <span className="block font-mono text-[0.75rem] uppercase tracking-wider text-muted">{label}</span>
                   <span className="flex items-center gap-1 truncate font-medium text-ink">
                     <span className="link-underline truncate">{value}</span>
                     <ArrowUpRight
@@ -192,7 +192,7 @@ export default function Contact({ onOpenCVModal }) {
                   <button
                     type="button"
                     onClick={copyEmail}
-                    className="grid h-10 w-10 shrink-0 place-items-center rounded-xl text-muted transition-colors hover:bg-surface-2 hover:text-ink"
+                    className="grid h-10 w-10 coarse:h-11 coarse:w-11 shrink-0 place-items-center rounded-xl text-muted transition-colors hover:bg-surface-2 hover:text-ink"
                     aria-label={ui.common.copyEmail}
                     title={ui.common.copyEmail}
                   >
@@ -206,7 +206,7 @@ export default function Contact({ onOpenCVModal }) {
                 <MapPin size={18} aria-hidden="true" />
               </span>
               <div>
-                <span className="block font-mono text-[0.68rem] uppercase tracking-wider text-muted">{c.location}</span>
+                <span className="block font-mono text-[0.75rem] uppercase tracking-wider text-muted">{c.location}</span>
                 <span className="font-medium text-ink">{c.timezone}</span>
               </div>
             </motion.li>

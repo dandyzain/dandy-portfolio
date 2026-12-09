@@ -37,7 +37,7 @@ export default function MobileContactBar({ onOpenCVModal }) {
   const waText = language === 'id' ? 'Halo Dandy, saya melihat portofolio Anda.' : 'Hi Dandy, I saw your portfolio.';
 
   const item =
-    'flex flex-1 flex-col items-center justify-center gap-1 rounded-xl py-2 text-[0.72rem] font-semibold text-ink-2 transition-colors active:bg-surface-2';
+    'flex flex-1 flex-col items-center justify-center gap-1 rounded-xl py-2 text-[0.75rem] font-semibold text-ink-2 transition-colors active:bg-surface-2';
 
   return (
     <AnimatePresence>

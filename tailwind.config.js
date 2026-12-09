@@ -1,3 +1,5 @@
+import plugin from 'tailwindcss/plugin';
+
 /** @type {import('tailwindcss').Config} */
 
 // Design tokens live as CSS variables in src/index.css (RGB channels, so
@@ -58,5 +60,11 @@ export default {
       },
     },
   },
-  plugins: [],
+  plugins: [
+    // `coarse:` matches touch-first pointers only, so 44px touch targets apply
+    // there without changing the density of mouse layouts.
+    plugin(({ addVariant }) => {
+      addVariant('coarse', '@media (pointer: coarse)');
+    }),
+  ],
 };

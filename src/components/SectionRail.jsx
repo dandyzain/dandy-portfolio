@@ -49,7 +49,7 @@ export default function SectionRail() {
                   />
                   <span
                     className={cn(
-                      'font-mono text-[0.68rem] uppercase tracking-wider transition-[opacity,transform,color] duration-base ease-out',
+                      'font-mono text-[0.75rem] uppercase tracking-wider transition-[opacity,transform,color] duration-base ease-out',
                       isActive
                         ? 'translate-x-0 text-signal-ink opacity-100'
                         : '-translate-x-1 text-muted opacity-0 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:opacity-100'

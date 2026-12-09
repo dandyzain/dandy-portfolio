@@ -24,12 +24,12 @@ export default function Chip({
       {...(interactive ? { type: 'button', 'aria-pressed': !!selected } : {})}
       className={cn(
         'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium',
-        mono && 'font-mono text-[0.72rem] tracking-wide',
+        mono && 'font-mono text-[0.75rem] tracking-wide',
         tone === 'neutral' && 'border-line bg-surface text-ink-2',
         tone === 'signal' && 'border-signal/30 bg-signal/10 text-signal-ink',
         tone === 'amber' && 'border-amber/30 bg-amber/10 text-amber-ink',
         interactive &&
-          'h-9 px-3.5 text-sm transition-[color,border-color,transform] duration-fast hover:border-ink/40 active:scale-[0.96]',
+          'h-9 coarse:h-11 px-3.5 text-sm transition-[color,border-color,transform] duration-fast hover:border-ink/40 active:scale-[0.96]',
         sliding && 'relative isolate',
         interactive && selected && (sliding ? '!border-ink !text-bg' : '!border-ink !bg-ink !text-bg'),
         className

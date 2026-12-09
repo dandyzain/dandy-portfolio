@@ -14,7 +14,7 @@ const variants = {
 };
 
 const sizes = {
-  sm: 'h-9 px-3.5 text-sm rounded-xl',
+  sm: 'h-9 px-3.5 text-sm rounded-xl coarse:h-11',
   md: 'h-11 px-5 text-sm rounded-xl',
   lg: 'h-12 px-6 text-[0.95rem] rounded-2xl',
 };

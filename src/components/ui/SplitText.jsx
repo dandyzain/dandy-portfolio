@@ -1,4 +1,4 @@
-import React from 'react';
+import { Fragment } from 'react';
 import { motion } from 'framer-motion';
 import { cn } from '../../lib/cn';
 import { stagger, viewportOnce, wordRise } from '../../lib/motion';
@@ -15,8 +15,9 @@ import { stagger, viewportOnce, wordRise } from '../../lib/motion';
  * The root is keyed by `text`, so a language switch remounts it and the
  * words animate in again instead of getting stuck behind the mask.
  *
- * Screen readers get the plain text once (aria-label); the animated word
- * spans are hidden from them.
+ * Screen readers get the plain text once, from a visually hidden copy. The
+ * animated word spans are hidden from them. (`aria-label` is not used here:
+ * it is not permitted on a generic span or paragraph.)
  */
 /**
  * `decorate(word, index)` may return { className, after } for a word:
@@ -45,19 +46,13 @@ export default function SplitText({
         : {};
 
   return (
-    <Comp
-      key={text}
-      aria-label={text}
-      className={className}
-      variants={stagger(step, delay)}
-      {...triggerProps}
-      {...rest}
-    >
+    <Comp key={text} className={className} variants={stagger(step, delay)} {...triggerProps} {...rest}>
+      <span className="sr-only">{text}</span>
       {words.map((word, i) => {
         const deco = decorate?.(word, i) || null;
         const parts = word.split(/(?<=-)/);
         return (
-          <React.Fragment key={`${word}-${i}`}>
+          <Fragment key={`${word}-${i}`}>
             {/* Hyphenated words ("mission-critical") may still break after the hyphen */}
             {parts.map((part, j) => {
               const mask = (
@@ -76,7 +71,7 @@ export default function SplitText({
                 </span>
               );
               return (
-                <React.Fragment key={j}>
+                <Fragment key={j}>
                   {j > 0 && <wbr />}
                   {deco?.after ? (
                     <span className="relative inline-block align-top">
@@ -86,12 +81,12 @@ export default function SplitText({
                   ) : (
                     mask
                   )}
-                </React.Fragment>
+                </Fragment>
               );
             })}
             {/* Real space between masks keeps normal line wrapping */}
             {i < words.length - 1 && ' '}
-          </React.Fragment>
+          </Fragment>
         );
       })}
     </Comp>

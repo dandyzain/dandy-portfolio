@@ -71,7 +71,7 @@ export default function Skills() {
                     <span className="min-w-0">
                       <span className="text-[0.95rem] font-medium text-ink">{s.name}</span>
                       {s.tag && (
-                        <span className="ml-2 hidden font-mono text-[0.68rem] uppercase tracking-wide text-muted sm:inline">
+                        <span className="ml-2 hidden font-mono text-[0.75rem] uppercase tracking-wide text-muted sm:inline">
                           {s.tag}
                         </span>
                       )}
@@ -85,7 +85,7 @@ export default function Skills() {
                         onClick={() => showProjects(s)}
                         aria-label={fmt(ui.skills.showProjects, { n, skill: s.name })}
                         title={n === 1 ? ui.skills.usedInOne : fmt(ui.skills.usedIn, { n })}
-                        className="group/count relative z-10 inline-flex h-8 shrink-0 items-center gap-1 rounded-full border border-line px-2.5 font-mono text-xs font-semibold text-ink-2 transition-colors duration-fast hover:border-signal hover:bg-signal/10 hover:text-signal-ink"
+                        className="group/count relative z-10 inline-flex h-8 coarse:h-11 shrink-0 items-center gap-1 rounded-full border border-line px-2.5 font-mono text-xs font-semibold text-ink-2 transition-colors duration-fast hover:border-signal hover:bg-signal/10 hover:text-signal-ink"
                       >
                         {n}
                         <ArrowUpRight
@@ -95,7 +95,7 @@ export default function Skills() {
                         />
                       </motion.button>
                     ) : (
-                      <span className="shrink-0 font-mono text-[0.68rem] uppercase tracking-wide text-muted">
+                      <span className="shrink-0 font-mono text-[0.75rem] uppercase tracking-wide text-muted">
                         {s.ids === null ? ui.skills.practice : '—'}
                       </span>
                     )}

@@ -177,7 +177,7 @@ export default function Experience() {
                     aria-hidden="true"
                   />
                 )}
-                <span className="block font-mono text-[0.7rem] uppercase tracking-wider text-muted">
+                <span className="block font-mono text-[0.75rem] uppercase tracking-wider text-muted">
                   {exp.period[language]}
                 </span>
                 <span
@@ -229,7 +229,7 @@ export default function Experience() {
                   className="flex w-full items-start justify-between gap-4 py-5 text-left"
                 >
                   <span>
-                    <span className="block font-mono text-[0.7rem] uppercase tracking-wider text-muted">
+                    <span className="block font-mono text-[0.75rem] uppercase tracking-wider text-muted">
                       {exp.period[language]}
                     </span>
                     <span className="mt-1 block font-display text-lg font-semibold leading-snug">{exp.company}</span>
