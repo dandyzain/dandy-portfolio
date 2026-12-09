@@ -16,6 +16,7 @@ import { useSpotlight } from '../hooks/usePointerFx';
 import Section from './ui/Section';
 import Chip from './ui/Chip';
 import Button from './ui/Button';
+import Card from './ui/Card';
 import ProjectCover from './ProjectCover';
 import CaseStudyDialog from './CaseStudyDialog';
 
@@ -136,10 +137,11 @@ function ProjectCard({ project, ui, language, index = 0 }) {
       exit={{ opacity: 0, transition: { duration: duration.fast } }}
       className="list-none"
     >
-      <a
+      <Card
+        as="a"
         {...caseLink(project)}
         {...spotlight}
-        className="group relative flex h-full flex-col overflow-hidden rounded-card border border-line bg-surface transition-[transform,box-shadow,border-color] duration-base ease-out hover:-translate-y-1 hover:border-ink/25 hover:shadow-lift"
+        className="group relative flex h-full flex-col overflow-hidden transition-[transform,box-shadow,border-color] duration-base ease-out hover:-translate-y-1 hover:border-ink/25 hover:shadow-lift"
       >
         <span className="spotlight z-raised" aria-hidden="true" />
         <ProjectCover
@@ -164,7 +166,7 @@ function ProjectCard({ project, ui, language, index = 0 }) {
             </span>
           </div>
         </div>
-      </a>
+      </Card>
     </motion.li>
   );
 }

@@ -10,6 +10,7 @@ import { openProject, projectPath } from '../lib/projectUrl';
 import { cn } from '../lib/cn';
 import { drawLine, duration, ease, pop, rowRise, spring, stagger } from '../lib/motion';
 import Section from './ui/Section';
+import Card from './ui/Card';
 import Chip from './ui/Chip';
 
 const isCurrent = (exp) => /present|sekarang/i.test(exp.period.en);
@@ -196,7 +197,8 @@ export default function Experience() {
 
         <div className="col-span-8">
           <AnimatePresence mode="wait" initial={false}>
-            <motion.div
+            <Card
+              as={motion.div}
               key={active.id + language}
               id={`${baseId}-panel`}
               role="tabpanel"
@@ -205,10 +207,12 @@ export default function Experience() {
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0, transition: { duration: duration.base, ease: ease.out } }}
               exit={{ opacity: 0, y: -6, transition: { duration: duration.fast } }}
-              className="rounded-panel border border-line bg-surface p-8 shadow-card outline-none xl:p-10"
+              radius="panel"
+              elevated
+              className="p-8 outline-none xl:p-10"
             >
               <ExperienceDetail exp={active} related={relatedFor(active)} language={language} ui={ui.experience} />
-            </motion.div>
+            </Card>
           </AnimatePresence>
         </div>
       </div>

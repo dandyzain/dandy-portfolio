@@ -9,40 +9,12 @@ import { cn } from '../lib/cn';
 import Section from './ui/Section';
 import Button from './ui/Button';
 import Reveal from './ui/Reveal';
+import Card from './ui/Card';
+import Field, { inputCls } from './ui/Field';
 import { useToast } from './ui/Toast';
 import { track } from '../lib/analytics';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-
-function Field({ id, label, error, children }) {
-  return (
-    <div>
-      <label htmlFor={id} className="mb-1.5 block text-sm font-medium text-ink">
-        {label}
-      </label>
-      {children}
-      <AnimatePresence initial={false}>
-        {error && (
-          <motion.p
-            id={`${id}-error`}
-            initial={{ opacity: 0, y: -4 }}
-            animate={{ opacity: 1, y: 0, transition: { duration: duration.fast } }}
-            exit={{ opacity: 0 }}
-            className="mt-1.5 text-sm text-danger"
-          >
-            {error}
-          </motion.p>
-        )}
-      </AnimatePresence>
-    </div>
-  );
-}
-
-const inputCls = (invalid) =>
-  cn(
-    'w-full rounded-control border bg-surface px-4 py-3 text-base text-ink placeholder:text-muted sm:text-[0.95rem] transition-[border-color,box-shadow] duration-fast focus:outline-none focus:ring-2',
-    invalid ? 'border-danger focus:ring-danger/25' : 'border-line focus:border-signal-ink focus:ring-signal/30'
-  );
 
 export default function Contact({ onOpenCVModal }) {
   const { t, ui, language } = useCopy();
@@ -212,18 +184,18 @@ export default function Contact({ onOpenCVModal }) {
             </motion.li>
           </motion.ul>
 
-          <div className="mt-8 rounded-card border border-line bg-surface p-5">
+          <Card className="mt-8 p-5">
             <p className="font-display text-lg font-semibold">{c.cvTitle}</p>
             <p className="mt-1 text-sm text-ink-2">{c.cvBody}</p>
             <Button variant="secondary" className="mt-4" onClick={onOpenCVModal}>
               <FileText size={16} aria-hidden="true" />
               {ui.hero.ctaCV}
             </Button>
-          </div>
+          </Card>
         </Reveal>
 
         <Reveal delay={0.08} className="lg:col-span-7">
-          <div className="rounded-panel border border-line bg-surface p-6 shadow-card sm:p-8">
+          <Card radius="panel" elevated className="p-6 sm:p-8">
             <AnimatePresence mode="wait" initial={false}>
               {status === 'done' || status === 'fallback' ? (
                 <motion.div
@@ -367,7 +339,7 @@ export default function Contact({ onOpenCVModal }) {
                 </motion.form>
               )}
             </AnimatePresence>
-          </div>
+          </Card>
         </Reveal>
       </div>
     </Section>

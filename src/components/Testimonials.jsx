@@ -3,6 +3,7 @@ import { ArrowUpRight, Quote } from 'lucide-react';
 import { testimonials } from '../data/testimonials';
 import { useCopy } from '../hooks/useCopy';
 import { reveal, stagger, viewportOnce } from '../lib/motion';
+import Card from './ui/Card';
 import Section from './ui/Section';
 
 /** Social proof. Renders nothing until src/data/testimonials.js has entries. */
@@ -21,10 +22,13 @@ export default function Testimonials() {
         className="grid gap-5 md:grid-cols-2"
       >
         {testimonials.map((t) => (
-          <motion.li
+          <Card
+            as={motion.li}
             key={t.name}
             variants={reveal}
-            className="flex flex-col rounded-panel border border-line bg-surface p-6 shadow-card sm:p-8"
+            radius="panel"
+            elevated
+            className="flex flex-col p-6 sm:p-8"
           >
             <Quote size={22} aria-hidden="true" className="text-signal-ink" />
             <blockquote className="mt-4 flex-1 text-lg leading-relaxed text-ink">“{t.quote[language]}”</blockquote>
@@ -51,7 +55,7 @@ export default function Testimonials() {
                 </a>
               )}
             </footer>
-          </motion.li>
+          </Card>
         ))}
       </motion.ul>
     </Section>

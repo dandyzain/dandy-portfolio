@@ -7,6 +7,7 @@ import { fmt } from '../data/uiCopy';
 import { useCopy } from '../hooks/useCopy';
 import { reveal, rowRise, stagger, viewportOnce } from '../lib/motion';
 import Section from './ui/Section';
+import Card from './ui/Card';
 import Chip from './ui/Chip';
 import Button from './ui/Button';
 import CertificateModal from './CertificateModal';
@@ -140,12 +141,13 @@ export default function EducationCerts() {
       {filtered.length === 0 ? (
         <p className="rounded-card border border-dashed border-line py-14 text-center text-muted">{c.noResults}</p>
       ) : (
-        <motion.ul
+        <Card
+          as={motion.ul}
           initial="hidden"
           whileInView="visible"
           viewport={viewportOnce}
           variants={stagger(0.035)}
-          className="divide-y divide-line overflow-hidden rounded-card border border-line bg-surface"
+          className="divide-y divide-line overflow-hidden"
         >
           {visible.map((cert) => (
             <motion.li
@@ -196,7 +198,7 @@ export default function EducationCerts() {
               </div>
             </motion.li>
           ))}
-        </motion.ul>
+        </Card>
       )}
 
       {!isFiltering && filtered.length > PREVIEW && (
