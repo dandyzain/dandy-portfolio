@@ -233,7 +233,6 @@ export default function CaseStudyDialog({ project, list, onClose, onNavigate }) 
                         href={href}
                         variant={primary ? 'primary' : 'secondary'}
                         size="md"
-                        className="justify-start"
                         onClick={() => track('project_link_click', { project: project.slug, kind })}
                       >
                         <Icon size={16} aria-hidden="true" />
