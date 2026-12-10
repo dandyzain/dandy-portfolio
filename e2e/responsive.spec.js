@@ -204,6 +204,19 @@ test.describe('credential previews', () => {
         .toBeGreaterThan(0);
     }
   });
+
+  test('every certificate row is visible after "Show all" and after a search', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto('/');
+    const rows = page.locator('#education ul.divide-y > li');
+    const hiddenRows = () => rows.evaluateAll((els) => els.filter((el) => getComputedStyle(el).opacity !== '1').length);
+    await page.locator('#education ul.divide-y').first().scrollIntoViewIfNeeded();
+    await page.getByRole('button', { name: /Show all \d+ certifications|Tampilkan semua \d+ sertifikasi/ }).click();
+    await expect.poll(() => rows.count()).toBeGreaterThan(10);
+    await expect.poll(hiddenRows).toBe(0);
+    await page.locator('#cert-search').fill('e');
+    await expect.poll(hiddenRows).toBe(0);
+  });
 });
 
 test('no horizontal scroll from 320 to 1920 wide', async ({ page }) => {

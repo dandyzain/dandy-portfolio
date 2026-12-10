@@ -53,6 +53,10 @@ export default function EducationCerts() {
   const [expanded, setExpanded] = useState(false);
   const [selected, setSelected] = useState(null);
   const [open, setOpen] = useState(false);
+  // The list reveals through this label, not whileInView. Rows added after the reveal
+  // (Show all, or a new search) inherit the label and animate in. With whileInView on
+  // the list, they stayed at their hidden start.
+  const [revealed, setRevealed] = useState(false);
 
   const filtered = useMemo(() => {
     const q = query.toLowerCase().trim();
@@ -172,7 +176,8 @@ export default function EducationCerts() {
         <Card
           as={motion.ul}
           initial="hidden"
-          whileInView="visible"
+          animate={revealed ? 'visible' : 'hidden'}
+          onViewportEnter={() => setRevealed(true)}
           viewport={viewportOnce}
           variants={stagger(0.035)}
           className="divide-y divide-line overflow-hidden"
