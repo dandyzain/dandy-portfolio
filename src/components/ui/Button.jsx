@@ -1,4 +1,4 @@
-import React, { forwardRef } from 'react';
+import { forwardRef } from 'react';
 import { cn } from '../../lib/cn';
 
 const base =
@@ -14,9 +14,9 @@ const variants = {
 };
 
 const sizes = {
-  sm: 'h-9 px-3.5 text-sm rounded-xl',
-  md: 'h-11 px-5 text-sm rounded-xl',
-  lg: 'h-12 px-6 text-[0.95rem] rounded-2xl',
+  sm: 'h-9 px-3.5 text-sm rounded-control coarse:h-11',
+  md: 'h-11 px-5 text-sm rounded-control',
+  lg: 'h-12 px-6 text-[0.95rem] rounded-card',
 };
 
 /**

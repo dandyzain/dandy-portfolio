@@ -1,4 +1,4 @@
-import React, { useId, useRef, useState } from 'react';
+import { useId, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronDown, ArrowUpRight, MapPin, CalendarDays } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
@@ -6,10 +6,12 @@ import { sectionIndex } from '../data/sections';
 import { shortTitle } from '../data/projectMeta';
 import { useCopy } from '../hooks/useCopy';
 import { useProjects } from '../hooks/useProjects';
+import { useMediaQuery } from '../hooks/useMediaQuery';
 import { openProject, projectPath } from '../lib/projectUrl';
 import { cn } from '../lib/cn';
 import { drawLine, duration, ease, pop, rowRise, spring, stagger } from '../lib/motion';
 import Section from './ui/Section';
+import Card from './ui/Card';
 import Chip from './ui/Chip';
 
 const isCurrent = (exp) => /present|sekarang/i.test(exp.period.en);
@@ -24,41 +26,51 @@ function ExperienceDetail({ exp, related, language, ui, compact = false }) {
           {exp.location}
         </p>
       ) : (
-      <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
-        <div>
-          <p className="eyebrow mb-2 flex items-center gap-2">
-            {exp.type}
-            {isCurrent(exp) && (
-              <Chip tone="signal" className="!py-0.5 font-sans normal-case tracking-normal">
-                {ui.current}
-              </Chip>
-            )}
-          </p>
-          <h3 className="text-2xl font-semibold sm:text-3xl">{exp.role}</h3>
-          <p className="mt-1 font-medium text-ink-2">{exp.company}</p>
+        <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
+          <div>
+            <p className="eyebrow mb-2 flex items-center gap-2">
+              {exp.type}
+              {isCurrent(exp) && (
+                <Chip tone="signal" className="py-0.5 font-sans normal-case tracking-normal">
+                  {ui.current}
+                </Chip>
+              )}
+            </p>
+            <h3 className="text-2xl font-semibold sm:text-3xl">{exp.role}</h3>
+            <p className="mt-1 font-medium text-ink-2">{exp.company}</p>
+          </div>
+          <dl className="space-y-1 text-sm text-muted sm:text-right">
+            <div className="flex items-center gap-2 sm:justify-end">
+              <dt className="sr-only">{ui.period}</dt>
+              <CalendarDays size={14} aria-hidden="true" />
+              <dd>{exp.period[language]}</dd>
+            </div>
+            <div className="flex items-center gap-2 sm:justify-end">
+              <dt className="sr-only">{ui.location}</dt>
+              <MapPin size={14} aria-hidden="true" />
+              <dd>{exp.location}</dd>
+            </div>
+          </dl>
         </div>
-        <dl className="space-y-1 text-sm text-muted sm:text-right">
-          <div className="flex items-center gap-2 sm:justify-end">
-            <dt className="sr-only">{ui.period}</dt>
-            <CalendarDays size={14} aria-hidden="true" />
-            <dd>{exp.period[language]}</dd>
-          </div>
-          <div className="flex items-center gap-2 sm:justify-end">
-            <dt className="sr-only">{ui.location}</dt>
-            <MapPin size={14} aria-hidden="true" />
-            <dd>{exp.location}</dd>
-          </div>
-        </dl>
-      </div>
       )}
 
-      <p className={cn('max-w-prose leading-relaxed text-ink-2', compact ? 'mt-4' : 'mt-6')}>{exp.description[language]}</p>
+      <p className={cn('max-w-prose leading-relaxed text-ink-2', compact ? 'mt-4' : 'mt-6')}>
+        {exp.description[language]}
+      </p>
 
       <h4 className="eyebrow mb-3 mt-8">{ui.contributions}</h4>
       <motion.ul key={language} initial="hidden" animate="visible" variants={stagger(0.07, 0.1)} className="space-y-3">
         {exp.highlights[language].map((h) => (
-          <motion.li key={h} variants={rowRise} className="grid grid-cols-[1rem_1fr] gap-3 text-[0.95rem] leading-relaxed text-ink">
-            <motion.span variants={drawLine} className="mt-[0.6rem] h-px w-3 origin-left bg-signal" aria-hidden="true" />
+          <motion.li
+            key={h}
+            variants={rowRise}
+            className="grid grid-cols-[1rem_1fr] gap-3 text-[0.95rem] leading-relaxed text-ink"
+          >
+            <motion.span
+              variants={drawLine}
+              className="mt-[0.6rem] h-px w-3 origin-left bg-signal"
+              aria-hidden="true"
+            />
             {h}
           </motion.li>
         ))}
@@ -88,7 +100,11 @@ function ExperienceDetail({ exp, related, language, ui, compact = false }) {
                   className="group inline-flex items-center gap-1 text-sm font-semibold text-signal-ink"
                 >
                   <span className="link-underline">{shortTitle(p.title)}</span>
-                  <ArrowUpRight size={14} aria-hidden="true" className="transition-transform duration-fast group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  <ArrowUpRight
+                    size={14}
+                    aria-hidden="true"
+                    className="transition-transform duration-fast group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                  />
                 </a>
               </li>
             ))}
@@ -107,6 +123,7 @@ export default function Experience() {
   const [openMobile, setOpenMobile] = useState(experiences[0].id);
   const tabRefs = useRef([]);
   const baseId = useId();
+  const isDesktop = useMediaQuery('(min-width: 1024px)');
 
   const relatedFor = (exp) => projects.filter((p) => p.client.toLowerCase().includes(exp.company.toLowerCase()));
   const activeIndex = experiences.findIndex((e) => e.id === selected);
@@ -132,9 +149,14 @@ export default function Experience() {
       title={ui.experience.title}
       intro={t.experience.subtitle}
     >
-      {/* Desktop: vertical tabs */}
-      <div className="hidden gap-12 lg:grid lg:grid-cols-12">
-        <div role="tablist" aria-orientation="vertical" aria-label={ui.experience.listLabel} className="relative col-span-4 border-l border-line">
+      {/* md: tabs in a row above the detail. lg: tabs down the side, beside it. */}
+      <div className="hidden md:block lg:grid lg:grid-cols-12 lg:gap-12">
+        <div
+          role="tablist"
+          aria-orientation={isDesktop ? 'vertical' : 'horizontal'}
+          aria-label={ui.experience.listLabel}
+          className="mb-8 grid grid-cols-2 gap-x-6 lg:col-span-4 lg:mb-0 lg:block lg:border-l lg:border-line"
+        >
           {experiences.map((exp, i) => {
             const isSel = exp.id === selected;
             return (
@@ -148,13 +170,25 @@ export default function Experience() {
                 tabIndex={isSel ? 0 : -1}
                 onClick={() => setSelected(exp.id)}
                 onKeyDown={(e) => onTabKey(e, i)}
-                className="group relative block w-full py-4 pl-6 pr-2 text-left"
+                className="group relative block w-full border-t border-line py-4 pr-2 text-left lg:border-t-0 lg:pl-6"
               >
                 {isSel && (
-                  <motion.span layoutId="exp-active" transition={spring} className="absolute -left-px bottom-2 top-2 w-0.5 rounded-full bg-signal" aria-hidden="true" />
+                  <motion.span
+                    layoutId="exp-active"
+                    transition={spring}
+                    className="absolute inset-x-0 -top-px h-0.5 rounded-full bg-signal lg:inset-x-auto lg:-left-px lg:bottom-2 lg:top-2 lg:h-auto lg:w-0.5"
+                    aria-hidden="true"
+                  />
                 )}
-                <span className="block font-mono text-[0.7rem] uppercase tracking-wider text-muted">{exp.period[language]}</span>
-                <span className={cn('mt-1 block font-display text-lg font-semibold leading-snug transition-colors', isSel ? 'text-ink' : 'text-ink-2 group-hover:text-ink')}>
+                <span className="block font-mono text-[0.75rem] uppercase tracking-wider text-muted">
+                  {exp.period[language]}
+                </span>
+                <span
+                  className={cn(
+                    'mt-1 block font-display text-lg font-semibold leading-snug transition-colors',
+                    isSel ? 'text-ink' : 'text-ink-2 group-hover:text-ink'
+                  )}
+                >
                   {exp.company}
                 </span>
                 <span className="mt-0.5 block text-sm text-muted">{exp.role}</span>
@@ -163,9 +197,10 @@ export default function Experience() {
           })}
         </div>
 
-        <div className="col-span-8">
+        <div className="lg:col-span-8">
           <AnimatePresence mode="wait" initial={false}>
-            <motion.div
+            <Card
+              as={motion.div}
               key={active.id + language}
               id={`${baseId}-panel`}
               role="tabpanel"
@@ -174,16 +209,18 @@ export default function Experience() {
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0, transition: { duration: duration.base, ease: ease.out } }}
               exit={{ opacity: 0, y: -6, transition: { duration: duration.fast } }}
-              className="rounded-3xl border border-line bg-surface p-8 shadow-card outline-none xl:p-10"
+              radius="panel"
+              elevated
+              className="p-8 outline-none xl:p-10"
             >
               <ExperienceDetail exp={active} related={relatedFor(active)} language={language} ui={ui.experience} />
-            </motion.div>
+            </Card>
           </AnimatePresence>
         </div>
       </div>
 
-      {/* Mobile/tablet: accordion */}
-      <ul className="divide-y divide-line border-y border-line lg:hidden">
+      {/* Phone: accordion */}
+      <ul className="divide-y divide-line border-y border-line md:hidden">
         {experiences.map((exp) => {
           const open = openMobile === exp.id;
           const panelId = `${baseId}-m-${exp.id}`;
@@ -198,11 +235,17 @@ export default function Experience() {
                   className="flex w-full items-start justify-between gap-4 py-5 text-left"
                 >
                   <span>
-                    <span className="block font-mono text-[0.7rem] uppercase tracking-wider text-muted">{exp.period[language]}</span>
+                    <span className="block font-mono text-[0.75rem] uppercase tracking-wider text-muted">
+                      {exp.period[language]}
+                    </span>
                     <span className="mt-1 block font-display text-lg font-semibold leading-snug">{exp.company}</span>
                     <span className="mt-0.5 block text-sm text-muted">{exp.role}</span>
                   </span>
-                  <ChevronDown size={20} aria-hidden="true" className={cn('mt-5 shrink-0 text-muted transition-transform duration-base', open && 'rotate-180')} />
+                  <ChevronDown
+                    size={20}
+                    aria-hidden="true"
+                    className={cn('mt-5 shrink-0 text-muted transition-transform duration-base', open && 'rotate-180')}
+                  />
                 </button>
               </h3>
               <AnimatePresence initial={false}>
@@ -215,7 +258,13 @@ export default function Experience() {
                     className="overflow-hidden"
                   >
                     <div className="pb-8">
-                      <ExperienceDetail exp={exp} related={relatedFor(exp)} language={language} ui={ui.experience} compact />
+                      <ExperienceDetail
+                        exp={exp}
+                        related={relatedFor(exp)}
+                        language={language}
+                        ui={ui.experience}
+                        compact
+                      />
                     </div>
                   </motion.div>
                 )}

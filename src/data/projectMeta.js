@@ -21,8 +21,20 @@ export const projectMeta = {
     logo: '/projects/nexusflow-dag/logo.svg',
     og: '/projects/nexusflow-dag/og.jpg',
     shots: [
-      { src: '/projects/nexusflow-dag/shot-canvas', alt: { en: 'NexusFlow workflow canvas with webhook, rule gate and HTTP action nodes', id: 'Kanvas workflow NexusFlow dengan node webhook, rule gate, dan HTTP action' } },
-      { src: '/projects/nexusflow-dag/shot-dashboard', alt: { en: 'NexusFlow dashboard listing managed workflows and worker status', id: 'Dashboard NexusFlow berisi daftar workflow dan status worker' } },
+      {
+        src: '/projects/nexusflow-dag/shot-canvas',
+        alt: {
+          en: 'NexusFlow workflow canvas with webhook, rule gate and HTTP action nodes',
+          id: 'Kanvas workflow NexusFlow dengan node webhook, rule gate, dan HTTP action',
+        },
+      },
+      {
+        src: '/projects/nexusflow-dag/shot-dashboard',
+        alt: {
+          en: 'NexusFlow dashboard listing managed workflows and worker status',
+          id: 'Dashboard NexusFlow berisi daftar workflow dan status worker',
+        },
+      },
     ],
   },
   22: {
@@ -31,8 +43,20 @@ export const projectMeta = {
     logo: '/projects/cortex-rag/logo.svg',
     og: '/projects/cortex-rag/og.jpg',
     shots: [
-      { src: '/projects/cortex-rag/shot-landing', alt: { en: 'Cortex RAG landing page with the vector search playground', id: 'Halaman utama Cortex RAG dengan playground pencarian vektor' } },
-      { src: '/projects/cortex-rag/shot-workspace', alt: { en: 'Cortex RAG workspace with knowledge base sidebar and grounded assistant', id: 'Workspace Cortex RAG dengan sidebar knowledge base dan asisten grounded' } },
+      {
+        src: '/projects/cortex-rag/shot-landing',
+        alt: {
+          en: 'Cortex RAG landing page with the vector search playground',
+          id: 'Halaman utama Cortex RAG dengan playground pencarian vektor',
+        },
+      },
+      {
+        src: '/projects/cortex-rag/shot-workspace',
+        alt: {
+          en: 'Cortex RAG workspace with knowledge base sidebar and grounded assistant',
+          id: 'Workspace Cortex RAG dengan sidebar knowledge base dan asisten grounded',
+        },
+      },
     ],
   },
   1: { slug: 'asset-management-wfm', internal: true },
@@ -41,7 +65,13 @@ export const projectMeta = {
     logo: '/projects/fintrack/logo-256.webp',
     og: '/projects/fintrack/og.jpg',
     shots: [
-      { src: '/projects/fintrack/shot-dashboard', alt: { en: 'FinTrack AI financial dashboard with balance, health meter and wallet cards', id: 'Dashboard keuangan FinTrack AI dengan saldo, health meter, dan kartu dompet' } },
+      {
+        src: '/projects/fintrack/shot-dashboard',
+        alt: {
+          en: 'FinTrack AI financial dashboard with balance, health meter and wallet cards',
+          id: 'Dashboard keuangan FinTrack AI dengan saldo, health meter, dan kartu dompet',
+        },
+      },
     ],
   },
   19: {
@@ -49,7 +79,13 @@ export const projectMeta = {
     logo: '/projects/taskflow/icon-192.png',
     og: '/projects/taskflow/og.jpg',
     shots: [
-      { src: '/projects/taskflow/shot-board', alt: { en: 'TaskFlow Kanban board with Planned, In Development and Shipped columns', id: 'Papan Kanban TaskFlow dengan kolom Planned, In Development, dan Shipped' } },
+      {
+        src: '/projects/taskflow/shot-board',
+        alt: {
+          en: 'TaskFlow Kanban board with Planned, In Development and Shipped columns',
+          id: 'Papan Kanban TaskFlow dengan kolom Planned, In Development, dan Shipped',
+        },
+      },
     ],
   },
   12: { slug: 'kino-appraisal-dss' },
@@ -61,13 +97,40 @@ export const projectMeta = {
   8: { slug: 'bay-pacific-saas' },
   6: { slug: 'kepo', internal: true },
   10: { slug: 'ai-research-engine' },
-  11: { slug: 'wings-distribution', ...ACADEMIC('Concept project · inspired by Wings Group', 'Proyek konsep · terinspirasi Wings Group') },
-  18: { slug: 'indosehat-clinic', ...ACADEMIC('Academic project · clinic case study', 'Proyek akademik · studi kasus klinik') },
-  13: { slug: 'apotek-abc-pos', ...ACADEMIC('Academic project · pharmacy case study', 'Proyek akademik · studi kasus apotek') },
-  14: { slug: 'umkm-cirebon-marketplace', ...ACADEMIC('Academic project · Cirebon MSME case study', 'Proyek akademik · studi kasus UMKM Cirebon') },
-  16: { slug: 'bpn-ptsl-portal', ...ACADEMIC('Academic project · land registry (PTSL) case study', 'Proyek akademik · studi kasus pendaftaran tanah (PTSL)') },
-  17: { slug: 'pln-billing-portal', ...ACADEMIC('Vocational exam project (UKK) · PLN billing case study', 'Proyek ujian kompetensi (UKK) · studi kasus tagihan PLN') },
-  15: { slug: 'smkn2-library', ...ACADEMIC('School project · SMKN 2 Kuningan library', 'Proyek sekolah · perpustakaan SMKN 2 Kuningan') },
+  11: {
+    slug: 'wings-distribution',
+    ...ACADEMIC('Concept project · inspired by Wings Group', 'Proyek konsep · terinspirasi Wings Group'),
+  },
+  18: {
+    slug: 'indosehat-clinic',
+    ...ACADEMIC('Academic project · clinic case study', 'Proyek akademik · studi kasus klinik'),
+  },
+  13: {
+    slug: 'apotek-abc-pos',
+    ...ACADEMIC('Academic project · pharmacy case study', 'Proyek akademik · studi kasus apotek'),
+  },
+  14: {
+    slug: 'umkm-cirebon-marketplace',
+    ...ACADEMIC('Academic project · Cirebon MSME case study', 'Proyek akademik · studi kasus UMKM Cirebon'),
+  },
+  16: {
+    slug: 'bpn-ptsl-portal',
+    ...ACADEMIC(
+      'Academic project · land registry (PTSL) case study',
+      'Proyek akademik · studi kasus pendaftaran tanah (PTSL)'
+    ),
+  },
+  17: {
+    slug: 'pln-billing-portal',
+    ...ACADEMIC(
+      'Vocational exam project (UKK) · PLN billing case study',
+      'Proyek ujian kompetensi (UKK) · studi kasus tagihan PLN'
+    ),
+  },
+  15: {
+    slug: 'smkn2-library',
+    ...ACADEMIC('School project · SMKN 2 Kuningan library', 'Proyek sekolah · perpustakaan SMKN 2 Kuningan'),
+  },
 };
 
 const slugify = (s) =>

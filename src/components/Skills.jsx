@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import { useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
@@ -38,16 +38,27 @@ export default function Skills() {
   };
 
   return (
-    <Section id="skills" index={sectionIndex('skills')} eyebrow={ui.skills.eyebrow} title={ui.skills.title} intro={ui.skills.intro}>
+    <Section
+      id="skills"
+      index={sectionIndex('skills')}
+      eyebrow={ui.skills.eyebrow}
+      title={ui.skills.title}
+      intro={ui.skills.intro}
+    >
       <motion.div
         initial="hidden"
         whileInView="visible"
         viewport={viewportOnce}
         variants={stagger(0.08)}
-        className="grid gap-px overflow-hidden rounded-3xl border border-line bg-line md:grid-cols-2"
+        className="grid gap-px overflow-hidden rounded-panel border border-line bg-line md:grid-cols-2"
       >
         {groups.map((g, gi) => (
-          <motion.article key={g.id} variants={reveal} {...spotlight} className="group relative flex flex-col bg-surface p-6 sm:p-8">
+          <motion.article
+            key={g.id}
+            variants={reveal}
+            {...spotlight}
+            className="group relative flex flex-col bg-surface p-6 sm:p-8"
+          >
             <div className="spotlight" aria-hidden="true" />
             <p className="font-mono text-xs text-signal-ink">L{gi + 1}</p>
             <h3 className="mt-2 text-xl font-semibold">{g.title}</h3>
@@ -59,7 +70,11 @@ export default function Skills() {
                   <motion.li key={s.name} variants={rowRise} className="flex items-center justify-between gap-3 py-2.5">
                     <span className="min-w-0">
                       <span className="text-[0.95rem] font-medium text-ink">{s.name}</span>
-                      {s.tag && <span className="ml-2 hidden font-mono text-[0.68rem] uppercase tracking-wide text-muted sm:inline">{s.tag}</span>}
+                      {s.tag && (
+                        <span className="ml-2 hidden font-mono text-[0.75rem] uppercase tracking-wide text-muted sm:inline">
+                          {s.tag}
+                        </span>
+                      )}
                     </span>
                     {n > 0 ? (
                       <motion.button
@@ -70,13 +85,19 @@ export default function Skills() {
                         onClick={() => showProjects(s)}
                         aria-label={fmt(ui.skills.showProjects, { n, skill: s.name })}
                         title={n === 1 ? ui.skills.usedInOne : fmt(ui.skills.usedIn, { n })}
-                        className="group/count relative z-10 inline-flex h-8 shrink-0 items-center gap-1 rounded-full border border-line px-2.5 font-mono text-xs font-semibold text-ink-2 transition-colors duration-fast hover:border-signal hover:bg-signal/10 hover:text-signal-ink"
+                        className="group/count relative z-raised inline-flex h-8 coarse:h-11 shrink-0 items-center gap-1 rounded-full border border-line px-2.5 font-mono text-xs font-semibold text-ink-2 transition-colors duration-fast hover:border-signal hover:bg-signal/10 hover:text-signal-ink"
                       >
                         {n}
-                        <ArrowUpRight size={13} aria-hidden="true" className="transition-transform duration-fast group-hover/count:-translate-y-0.5 group-hover/count:translate-x-0.5" />
+                        <ArrowUpRight
+                          size={13}
+                          aria-hidden="true"
+                          className="transition-transform duration-fast group-hover/count:-translate-y-0.5 group-hover/count:translate-x-0.5"
+                        />
                       </motion.button>
                     ) : (
-                      <span className="shrink-0 font-mono text-[0.68rem] uppercase tracking-wide text-muted">{s.ids === null ? ui.skills.practice : '—'}</span>
+                      <span className="shrink-0 font-mono text-[0.75rem] uppercase tracking-wide text-muted">
+                        {s.ids === null ? ui.skills.practice : '—'}
+                      </span>
                     )}
                   </motion.li>
                 );

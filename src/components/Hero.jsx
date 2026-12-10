@@ -1,9 +1,10 @@
-import React, { useRef } from 'react';
+import { useRef } from 'react';
 import { motion, useInView, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { ArrowDown, FileText, Github, Linkedin, Mail } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
 import { useCopy } from '../hooks/useCopy';
 import { scrollToSection } from '../hooks/useActiveSection';
+import { useMediaQuery } from '../hooks/useMediaQuery';
 import { duration, ease, pop, rowRise, stagger } from '../lib/motion';
 import Button from './ui/Button';
 import IconButton from './ui/IconButton';
@@ -14,6 +15,7 @@ import MarkedText from './ui/MarkedText';
 import Magnetic from './ui/Magnetic';
 import { useTilt } from '../hooks/usePointerFx';
 import { allProjects } from '../hooks/useProjects';
+import { useAmbientMotion } from '../context/MotionContext';
 
 // Entrance choreography: one sequence (~1.2s), never repeated.
 const seq = (i) => ({
@@ -59,6 +61,8 @@ function Portrait({ alt, coords, status }) {
   const reduce = useReducedMotion();
   const inView = useInView(figRef);
   const tilt = useTilt(5);
+  const { ambient } = useAmbientMotion();
+  const live = inView && ambient;
   // Gentle parallax: the portrait drifts up a little as the page scrolls.
   const { scrollY } = useScroll();
   const drift = useTransform(scrollY, [0, 700], [0, reduce ? 0 : -48]);
@@ -77,7 +81,10 @@ function Portrait({ alt, coords, status }) {
         style={tilt.style}
         className="group relative aspect-[4/5] overflow-hidden rounded-[1.75rem] border border-line bg-surface-2 will-change-transform"
       >
-        <div className="bg-grid absolute inset-0 [mask-image:radial-gradient(ellipse_at_50%_40%,black_30%,transparent_80%)]" aria-hidden="true" />
+        <div
+          className="bg-grid absolute inset-0 [mask-image:radial-gradient(ellipse_at_50%_40%,black_30%,transparent_80%)]"
+          aria-hidden="true"
+        />
 
         {/* The cable: drawn once on load */}
         <svg
@@ -105,7 +112,7 @@ function Portrait({ alt, coords, status }) {
             animate={{ pathLength: 1, transition: { duration: 1.6, ease: ease.inOut, delay: 0.8 } }}
           />
           {/* Ambient signal pulse: a short bright segment that travels the
-              cable every few seconds once it has been drawn. Paused off-screen. */}
+              cable every few seconds once it has been drawn. Paused off-screen and while ambient motion is paused. */}
           {!reduce && (
             <motion.path
               d={CABLE}
@@ -117,11 +124,18 @@ function Portrait({ alt, coords, status }) {
               style={{ filter: 'drop-shadow(0 0 6px rgb(var(--c-signal) / 0.8))' }}
               initial={{ strokeDashoffset: 0.08, opacity: 0 }}
               animate={
-                inView
+                live
                   ? {
                       strokeDashoffset: [0.08, -1],
                       opacity: [0, 1, 1, 0],
-                      transition: { duration: 2.4, ease: 'easeInOut', delay: 2.3, repeat: Infinity, repeatDelay: 3.2, times: [0, 0.1, 0.85, 1] },
+                      transition: {
+                        duration: 2.4,
+                        ease: 'easeInOut',
+                        delay: 2.3,
+                        repeat: Infinity,
+                        repeatDelay: 3.2,
+                        times: [0, 0.1, 0.85, 1],
+                      },
                     }
                   : { opacity: 0 }
               }
@@ -144,24 +158,36 @@ function Portrait({ alt, coords, status }) {
         </svg>
 
         <picture>
-          <source type="image/avif" srcSet="/images/portrait-640.avif 640w, /images/portrait-960.avif 960w" sizes="(min-width: 1024px) 420px, 80vw" />
-          <source type="image/webp" srcSet="/images/portrait-640.webp 640w, /images/portrait-960.webp 960w" sizes="(min-width: 1024px) 420px, 80vw" />
+          <source
+            type="image/avif"
+            srcSet="/images/portrait-640.avif 640w, /images/portrait-960.avif 960w"
+            sizes="(min-width: 1024px) 420px, 80vw"
+          />
+          <source
+            type="image/webp"
+            srcSet="/images/portrait-640.webp 640w, /images/portrait-960.webp 960w"
+            sizes="(min-width: 1024px) 420px, 80vw"
+          />
           <img
             src="/images/portrait-640.webp"
             alt={alt}
             width="640"
             height="640"
             fetchpriority="high"
+            loading="lazy"
             decoding="async"
             className="absolute bottom-0 left-1/2 w-[98%] max-w-none -translate-x-1/2 select-none object-contain"
           />
         </picture>
 
-        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-surface-2 to-transparent" aria-hidden="true" />
+        <div
+          className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-surface-2 to-transparent"
+          aria-hidden="true"
+        />
         <div className="spotlight" aria-hidden="true" />
       </motion.div>
 
-      <figcaption className="mt-3 flex items-center justify-between gap-3 font-mono text-[0.68rem] uppercase tracking-wider text-muted">
+      <figcaption className="mt-3 flex items-center justify-between gap-3 font-mono text-[0.75rem] uppercase tracking-wider text-muted">
         <span>{coords}</span>
         <span className="inline-flex items-center gap-1.5 text-signal-ink">
           <span className="h-1.5 w-1.5 rounded-full bg-signal" aria-hidden="true" />
@@ -178,6 +204,10 @@ export default function Hero({ onOpenCVModal }) {
   // Headline count excludes coursework/exam/concept projects.
   const projectCount = allProjects.filter((p) => !p.academic).length;
   const h = ui.hero;
+  // Phones get a shorter entrance. The lead is the LCP element there, so it paints at once
+  // rather than fading in (the fade would hold its paint back by a few hundred ms).
+  const compact = !useMediaQuery('(min-width: 768px)');
+  const leadMotion = compact ? { initial: false } : seq(3);
 
   const years = personal.stats.find((s) => /year/i.test(s.label.en))?.value || '4+';
   const proof = [
@@ -188,15 +218,19 @@ export default function Hero({ onOpenCVModal }) {
   ];
 
   return (
-    <section id="hero" aria-labelledby="hero-heading" className="relative overflow-hidden pb-16 pt-[calc(var(--nav-h)+3rem)] sm:pb-24 sm:pt-[calc(var(--nav-h)+5rem)]">
+    <section
+      id="hero"
+      aria-labelledby="hero-heading"
+      className="relative overflow-hidden pb-16 pt-[calc(var(--nav-h)+1.25rem)] sm:pb-24 sm:pt-[calc(var(--nav-h)+5rem)]"
+    >
       <div
         className="bg-grid pointer-events-none absolute inset-0 -z-10 [mask-image:linear-gradient(to_bottom,black,transparent_85%)]"
         aria-hidden="true"
       />
       <div className="container-page">
-        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
-          <div className="lg:col-span-7">
-            <motion.p {...seq(0)} className="eyebrow mb-6 flex flex-wrap items-center gap-x-3 gap-y-2">
+        <div className="flex flex-col gap-6 sm:gap-12 lg:grid lg:grid-cols-12 lg:items-center lg:gap-x-10 lg:gap-y-20">
+          <div className="order-1 lg:col-span-7">
+            <motion.p {...seq(0)} className="eyebrow mb-4 flex flex-wrap items-center gap-x-3 gap-y-2 sm:mb-6">
               <span className="inline-flex items-center gap-2 rounded-full border border-signal/30 bg-signal/10 px-2.5 py-1 normal-case tracking-normal text-signal-ink">
                 <span className="relative flex h-1.5 w-1.5" aria-hidden="true">
                   <span className="status-ping absolute inset-0 rounded-full bg-signal motion-reduce:hidden" />
@@ -207,7 +241,11 @@ export default function Hero({ onOpenCVModal }) {
               <ScrambleText lines={h.roles} />
             </motion.p>
 
-            <h1 id="hero-heading" className="text-display-xl font-semibold" key={language}>
+            <h1
+              id="hero-heading"
+              className="text-[2.125rem] font-semibold leading-[1.02] tracking-[-0.035em] sm:text-display-xl"
+              key={language}
+            >
               <SplitText
                 text={h.titleA}
                 trigger="mount"
@@ -219,7 +257,10 @@ export default function Hero({ onOpenCVModal }) {
                   after: word === h.titleUnderline ? <HeadlineUnderline /> : null,
                 })}
               />
-              <motion.span {...seq(2)} className="mt-4 block max-w-[30ch] text-display-md font-medium text-muted">
+              <motion.span
+                {...seq(2)}
+                className="mt-3 block max-w-[30ch] text-display-md font-medium text-muted sm:mt-4"
+              >
                 <motion.span
                   aria-hidden="true"
                   initial={{ scaleX: 0 }}
@@ -228,15 +269,32 @@ export default function Hero({ onOpenCVModal }) {
                 >
                   —
                 </motion.span>{' '}
-                <MarkedText text={h.titleB} marks={h.titleBMarks} delay={1.25} step={0.35} markClassName="text-ink-2" />
+                <MarkedText
+                  text={h.titleB}
+                  marks={h.titleBMarks}
+                  delay={compact ? 0.2 : 1.25}
+                  step={compact ? 0.2 : 0.35}
+                  markClassName="text-ink-2"
+                />
               </motion.span>
             </h1>
 
-            <motion.p {...seq(3)} className="mt-7 max-w-prose text-base leading-relaxed text-ink-2 sm:text-lg">
-              <MarkedText text={h.lead} marks={h.leadTerms} variant="underline" delay={1.9} step={0.09} duration={0.45} markClassName="font-medium text-ink" />
+            <motion.p
+              {...leadMotion}
+              className="mt-6 max-w-prose text-[0.95rem] leading-[1.6] text-ink-2 sm:mt-7 sm:text-lg sm:leading-relaxed"
+            >
+              <MarkedText
+                text={h.lead}
+                marks={h.leadTerms}
+                variant="underline"
+                delay={compact ? 0.2 : 1.9}
+                step={compact ? 0.06 : 0.09}
+                duration={0.45}
+                markClassName="font-medium text-ink"
+              />
             </motion.p>
 
-            <motion.div {...seq(4)} className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <motion.div {...seq(4)} className="mt-6 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:items-center">
               <Magnetic className="flex sm:inline-flex [&>*]:flex-1">
                 <Button
                   size="lg"
@@ -250,56 +308,79 @@ export default function Hero({ onOpenCVModal }) {
                   <motion.span
                     aria-hidden="true"
                     className="inline-flex"
-                    animate={{ y: [0, 4, 0], transition: { duration: 0.9, ease: 'easeInOut', delay: 2.6, repeat: Infinity, repeatDelay: 2.8 } }}
+                    animate={{
+                      y: [0, 4, 0],
+                      transition: { duration: 0.9, ease: 'easeInOut', delay: 2.6 },
+                    }}
                   >
                     <ArrowDown size={17} />
                   </motion.span>
                 </Button>
               </Magnetic>
-              <Magnetic className="flex sm:inline-flex [&>*]:flex-1">
-                <Button size="lg" variant="secondary" onClick={onOpenCVModal}>
-                  <FileText size={17} aria-hidden="true" />
-                  {h.ctaCV}
-                </Button>
-              </Magnetic>
-              <motion.div initial="hidden" animate="visible" variants={stagger(0.08, 0.9)} className="flex items-center gap-1 sm:ml-2">
-                {[
-                  { label: 'LinkedIn', href: personal.linkedin, Icon: Linkedin },
-                  { label: 'GitHub', href: personal.github, Icon: Github },
-                  { label: 'Email', href: `mailto:${personal.email}`, Icon: Mail },
-                ].map(({ label, href, Icon }) => (
-                  <motion.span key={label} variants={pop} whileHover={{ y: -3, rotate: -8 }} whileTap={{ scale: 0.9 }} className="inline-flex">
-                    <IconButton label={label} href={href} variant="ghost">
-                      <Icon size={18} />
-                    </IconButton>
-                  </motion.span>
-                ))}
-              </motion.div>
+              {/* Phones: the CV button and the social links share one row. From sm up this wrapper is display: contents, so they sit in the row above. */}
+              <div className="flex items-center gap-3 sm:contents">
+                <Magnetic className="flex flex-1 sm:inline-flex sm:flex-none [&>*]:flex-1">
+                  <Button size="lg" variant="secondary" onClick={onOpenCVModal}>
+                    <FileText size={17} aria-hidden="true" />
+                    {h.ctaCV}
+                  </Button>
+                </Magnetic>
+                <motion.div
+                  initial="hidden"
+                  animate="visible"
+                  variants={stagger(0.08, 0.9)}
+                  className="flex shrink-0 items-center gap-1 sm:ml-2"
+                >
+                  {[
+                    { label: 'LinkedIn', href: personal.linkedin, Icon: Linkedin },
+                    { label: 'GitHub', href: personal.github, Icon: Github },
+                    { label: 'Email', href: `mailto:${personal.email}`, Icon: Mail },
+                  ].map(({ label, href, Icon }) => (
+                    <motion.span
+                      key={label}
+                      variants={pop}
+                      whileHover={{ y: -3, rotate: -8 }}
+                      whileTap={{ scale: 0.9 }}
+                      className="inline-flex"
+                    >
+                      <IconButton label={label} href={href} variant="ghost">
+                        <Icon size={18} />
+                      </IconButton>
+                    </motion.span>
+                  ))}
+                </motion.div>
+              </div>
             </motion.div>
           </div>
 
-          <div className="lg:col-span-5">
+          {/* Proof strip: second on phones; a full-width row under the text and portrait on desktop */}
+          <motion.dl
+            key={language}
+            initial="hidden"
+            animate="visible"
+            variants={stagger(0.09, 0.6)}
+            className="order-2 grid grid-cols-2 border-y border-line lg:order-3 lg:col-span-12 lg:grid-cols-4"
+          >
+            {proof.map((p, i) => (
+              <motion.div
+                key={p.label}
+                variants={rowRise}
+                className={`flex flex-col gap-1 border-line py-2 sm:py-6 ${PROOF_CELL[i]}`}
+              >
+                <dt className="order-2 text-sm text-muted">{p.label}</dt>
+                <dd
+                  className={`order-1 font-display font-semibold tracking-tight ${p.count ? 'text-2xl sm:text-4xl' : 'text-xl leading-[2.25rem] sm:text-2xl sm:leading-[2.5rem]'}`}
+                >
+                  {p.count ? <Counter value={p.value} /> : p.value}
+                </dd>
+              </motion.div>
+            ))}
+          </motion.dl>
+
+          <div className="order-3 lg:order-2 lg:col-span-5">
             <Portrait alt={h.portraitAlt} coords={h.coords} status="WIB · UTC+7" />
           </div>
         </div>
-
-        {/* Proof strip */}
-        <motion.dl
-          key={language}
-          initial="hidden"
-          animate="visible"
-          variants={stagger(0.09, 0.6)}
-          className="mt-16 grid grid-cols-2 border-y border-line sm:mt-20 lg:grid-cols-4"
-        >
-          {proof.map((p, i) => (
-            <motion.div key={p.label} variants={rowRise} className={`flex flex-col gap-1 border-line py-5 sm:py-6 ${PROOF_CELL[i]}`}>
-              <dt className="order-2 text-sm text-muted">{p.label}</dt>
-              <dd className={`order-1 font-display font-semibold tracking-tight ${p.count ? 'text-3xl sm:text-4xl' : 'text-xl leading-[2.25rem] sm:text-2xl sm:leading-[2.5rem]'}`}>
-                {p.count ? <Counter value={p.value} /> : p.value}
-              </dd>
-            </motion.div>
-          ))}
-        </motion.dl>
       </div>
     </section>
   );

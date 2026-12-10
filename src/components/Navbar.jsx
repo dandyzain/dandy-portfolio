@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from 'react';
-import { Menu, Moon, Sun, FileText, ArrowUpRight } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Menu, Moon, Sun, FileText, ArrowUpRight, Search } from 'lucide-react';
 import { motion, useScroll, useSpring } from 'framer-motion';
 import { portfolioData } from '../data/portfolioData';
 import { SECTIONS, SECTION_IDS } from '../data/sections';
@@ -24,19 +24,29 @@ function Brand() {
       }}
       className="group flex items-center gap-3"
     >
-      <span aria-hidden="true" className="relative grid h-9 w-9 place-items-center rounded-lg bg-ink font-mono text-[0.8rem] font-semibold tracking-tight text-bg transition-transform duration-fast ease-out group-hover:-rotate-3">
+      <span
+        aria-hidden="true"
+        className="relative grid h-9 w-9 place-items-center rounded-lg bg-ink font-mono text-[0.8rem] font-semibold tracking-tight text-bg transition-transform duration-fast ease-out group-hover:-rotate-3"
+      >
         DZ
-        <span className="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full bg-signal ring-2 ring-bg" aria-hidden="true" />
+        <span
+          className="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full bg-signal ring-2 ring-bg"
+          aria-hidden="true"
+        />
       </span>
       <span className="leading-tight">
-        <span className="block font-display text-[0.95rem] font-semibold text-ink">{portfolioData.personal.preferredName}</span>
-        <span className="hidden font-mono text-[0.68rem] uppercase tracking-wider text-muted sm:block">Full Stack · Mobile</span>
+        <span className="block font-display text-[0.95rem] font-semibold text-ink">
+          {portfolioData.personal.preferredName}
+        </span>
+        <span className="hidden font-mono text-[0.75rem] uppercase tracking-wider text-muted sm:block">
+          Full Stack · Mobile
+        </span>
       </span>
     </a>
   );
 }
 
-export default function Navbar({ onOpenCVModal }) {
+export default function Navbar({ onOpenCVModal, onOpenPalette }) {
   const { language, toggleLanguage } = useLanguage();
   const { isDark, toggleTheme } = useTheme();
   const { ui } = useCopy();
@@ -76,7 +86,7 @@ export default function Navbar({ onOpenCVModal }) {
   return (
     <header
       className={cn(
-        'no-print fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-base',
+        'no-print fixed inset-x-0 top-0 z-nav transition-[background-color,border-color,backdrop-filter] duration-base',
         scrolled ? 'border-b border-line bg-bg/80 backdrop-blur-md' : 'border-b border-transparent'
       )}
     >
@@ -94,7 +104,7 @@ export default function Navbar({ onOpenCVModal }) {
                     onClick={(e) => go(e, s.id)}
                     aria-current={isActive ? 'true' : undefined}
                     className={cn(
-                      'relative inline-flex h-10 items-center px-3 text-sm font-medium transition-colors duration-fast',
+                      'relative inline-flex h-10 coarse:h-11 items-center px-3 text-sm font-medium transition-colors duration-fast',
                       isActive ? 'text-ink' : 'text-muted hover:text-ink'
                     )}
                   >
@@ -118,14 +128,26 @@ export default function Navbar({ onOpenCVModal }) {
           <button
             type="button"
             onClick={toggleLanguage}
-            className="inline-flex h-9 items-center rounded-lg px-2.5 font-mono text-xs font-semibold text-ink-2 transition-colors hover:bg-surface-2 hover:text-ink"
+            className="inline-flex h-9 coarse:h-11 items-center rounded-lg px-2.5 font-mono text-xs font-semibold text-ink-2 transition-colors hover:bg-surface-2 hover:text-ink"
             aria-label={`EN / ID — ${ui.common.languageSwitch}`}
             title={ui.common.languageSwitch}
           >
             <span className={language === 'en' ? 'text-ink' : 'text-muted'}>EN</span>
-            <span className="mx-1 text-line" aria-hidden="true">/</span>
+            <span className="mx-1 text-line" aria-hidden="true">
+              /
+            </span>
             <span className={language === 'id' ? 'text-ink' : 'text-muted'}>ID</span>
           </button>
+          <IconButton
+            label={ui.palette.open}
+            onClick={onOpenPalette}
+            variant="ghost"
+            size="sm"
+            className="hidden lg:inline-flex"
+            aria-keyshortcuts="Control+K Meta+K"
+          >
+            <Search size={17} />
+          </IconButton>
           <IconButton label={themeLabel} onClick={toggleTheme} variant="ghost" size="sm">
             <motion.span
               key={isDark ? 'sun' : 'moon'}
@@ -144,7 +166,11 @@ export default function Navbar({ onOpenCVModal }) {
           <Magnetic className="hidden md:inline-flex" max={5}>
             <Button size="sm" href="#contact" onClick={(e) => go(e, 'contact')}>
               {ui.nav.cta}
-              <ArrowUpRight size={15} aria-hidden="true" className="transition-transform duration-fast group-hover/btn:-translate-y-0.5 group-hover/btn:translate-x-0.5" />
+              <ArrowUpRight
+                size={15}
+                aria-hidden="true"
+                className="transition-transform duration-fast group-hover/btn:-translate-y-0.5 group-hover/btn:translate-x-0.5"
+              />
             </Button>
           </Magnetic>
           <IconButton
@@ -165,7 +191,7 @@ export default function Navbar({ onOpenCVModal }) {
       <motion.div
         aria-hidden="true"
         style={{ scaleX: progress }}
-        className="absolute inset-x-0 bottom-0 h-px origin-left bg-signal"
+        className="absolute inset-x-0 bottom-0 h-px origin-left bg-signal max-xl:h-0.5 max-xl:shadow-[0_0_10px_rgb(var(--c-signal)/0.6)]"
       />
 
       <Dialog
@@ -173,7 +199,7 @@ export default function Navbar({ onOpenCVModal }) {
         onClose={() => setMenuOpen(false)}
         title={ui.common.menu}
         closeLabel={ui.common.menuClose}
-        fullscreenMobile
+        mobile="fullscreen"
         bodyClassName="px-5 py-6 sm:px-7"
       >
         <nav aria-label={ui.nav.primary}>

@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, LayoutGroup, motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { ArrowUpRight, ExternalLink, X } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
@@ -11,12 +11,14 @@ import { useProjectFilter } from '../context/ProjectFilterContext';
 import { closeProject, getProjectSlug, onProjectChange, openProject, projectPath } from '../lib/projectUrl';
 import { track } from '../lib/analytics';
 import { cn } from '../lib/cn';
+import { bentoShape } from '../lib/bento';
 import { drawLine, duration, ease, pop, rowRise, stagger, viewportOnce } from '../lib/motion';
 import { useSpotlight } from '../hooks/usePointerFx';
 import Section from './ui/Section';
 import Chip from './ui/Chip';
 import Button from './ui/Button';
-import ProjectCover from './ProjectCover';
+import Card from './ui/Card';
+import ProjectCover, { coverLayoutId } from './ProjectCover';
 import CaseStudyDialog from './CaseStudyDialog';
 
 const ARCHIVE_PREVIEW = 6;
@@ -59,12 +61,20 @@ function FeaturedProject({ project, index, flip, ui, language }) {
       <motion.a
         variants={coverIn(flip)}
         {...caseLink(project)}
-        className={cn('block overflow-hidden rounded-3xl border border-line shadow-card transition-shadow duration-base hover:shadow-lift lg:col-span-7', flip && 'lg:order-2')}
+        className={cn(
+          'block overflow-hidden rounded-panel border border-line shadow-card transition-shadow duration-base hover:shadow-lift lg:col-span-7',
+          flip && 'lg:order-2'
+        )}
         aria-label={`${ui.projects.readCase}: ${shortTitle(project.title)}`}
         tabIndex={-1}
       >
         <motion.div style={{ y: drift, scale: reduce ? 1 : 1.08 }}>
-          <ProjectCover project={project} className="aspect-[16/10]" sizes="(min-width: 1024px) 40rem, 100vw" />
+          <ProjectCover
+            project={project}
+            className="aspect-[16/10]"
+            sizes="(min-width: 1024px) 40rem, 100vw"
+            layoutId={coverLayoutId(project.slug)}
+          />
         </motion.div>
       </motion.a>
       <motion.div variants={stagger(0.06, 0.15)} className={cn('lg:col-span-5', flip && 'lg:order-1')}>
@@ -99,7 +109,11 @@ function FeaturedProject({ project, index, flip, ui, language }) {
         <motion.div variants={rowRise} className="mt-7 flex flex-wrap items-center gap-3">
           <Button {...caseLink(project)}>
             {ui.projects.readCase}
-            <ArrowUpRight size={16} aria-hidden="true" className="transition-transform duration-fast group-hover/btn:-translate-y-0.5 group-hover/btn:translate-x-0.5" />
+            <ArrowUpRight
+              size={16}
+              aria-hidden="true"
+              className="transition-transform duration-fast group-hover/btn:-translate-y-0.5 group-hover/btn:translate-x-0.5"
+            />
           </Button>
           {project.liveUrl && (
             <Button href={project.liveUrl} variant="secondary">
@@ -114,37 +128,70 @@ function FeaturedProject({ project, index, flip, ui, language }) {
   );
 }
 
-function ProjectCard({ project, ui, language, index = 0 }) {
+// Archive bento on lg+ (see lib/bento.js). Tall and wide cards fill their cell
+// instead of holding the 2:1 cover.
+const SPAN = {
+  tall: 'lg:col-span-7 lg:row-span-2',
+  short: 'lg:col-span-7',
+  side: 'lg:col-span-5',
+  wide: 'lg:col-span-12',
+};
+const COVER = {
+  tall: 'aspect-[16/8] border-b border-line lg:aspect-auto lg:min-h-64 lg:flex-1',
+  wide: 'aspect-[16/8] border-b border-line lg:aspect-auto lg:min-h-72 lg:w-7/12 lg:shrink-0 lg:border-b-0 lg:border-r',
+};
+const COVER_DEFAULT = 'aspect-[16/8] border-b border-line';
+
+function ProjectCard({ project, ui, language, index = 0, shape }) {
   const spotlight = useSpotlight();
+  const wide = shape === 'wide';
   return (
     <motion.li
       layout="position"
       initial={{ opacity: 0, y: 18 }}
-      whileInView={{ opacity: 1, y: 0, transition: { duration: duration.slow, ease: ease.out, delay: (index % 3) * 0.07 } }}
+      whileInView={{
+        opacity: 1,
+        y: 0,
+        transition: { duration: duration.slow, ease: ease.out, delay: (index % 3) * 0.07 },
+      }}
       viewport={viewportOnce}
       exit={{ opacity: 0, transition: { duration: duration.fast } }}
-      className="list-none"
+      className={cn('list-none', shape && SPAN[shape])}
     >
-      <a
+      <Card
+        as="a"
         {...caseLink(project)}
         {...spotlight}
-        className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface transition-[transform,box-shadow,border-color] duration-base ease-out hover:-translate-y-1 hover:border-ink/25 hover:shadow-lift"
+        className={cn(
+          'group relative flex h-full flex-col overflow-hidden transition-[transform,box-shadow,border-color] duration-base ease-out hover:-translate-y-1 hover:border-ink/25 hover:shadow-lift',
+          wide && 'lg:flex-row'
+        )}
       >
-        <span className="spotlight z-10" aria-hidden="true" />
-        <ProjectCover project={project} className="aspect-[16/8] border-b border-line" showLabel={false} sizes="(min-width: 1024px) 24rem, (min-width: 640px) 50vw, 100vw" />
-        <div className="flex flex-1 flex-col p-5">
-          <p className="font-mono text-[0.68rem] uppercase tracking-wider text-muted">{project.category}</p>
+        <span className="spotlight z-raised" aria-hidden="true" />
+        <ProjectCover
+          project={project}
+          className={COVER[shape] ?? COVER_DEFAULT}
+          showLabel={false}
+          layoutId={coverLayoutId(project.slug)}
+          sizes={wide ? '(min-width: 1024px) 58vw, 100vw' : '(min-width: 1024px) 24rem, (min-width: 640px) 50vw, 100vw'}
+        />
+        <div className={cn('flex flex-1 flex-col p-5', shape === 'tall' && 'lg:flex-none', wide && 'lg:p-8')}>
+          <p className="font-mono text-[0.75rem] uppercase tracking-wider text-muted">{project.category}</p>
           <h3 className="mt-1.5 text-lg font-semibold leading-snug">{shortTitle(project.title)}</h3>
           <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-ink-2">{project.description[language]}</p>
           <div className="mt-auto flex items-center justify-between gap-3 pt-5">
             <span className="truncate text-xs text-muted">{clientLabel(project, language)}</span>
             <span className="inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-signal-ink">
               <span className="sr-only">{ui.projects.readCase}</span>
-              <ArrowUpRight size={16} aria-hidden="true" className="transition-transform duration-fast group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              <ArrowUpRight
+                size={16}
+                aria-hidden="true"
+                className="transition-transform duration-fast group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+              />
             </span>
           </div>
         </div>
-      </a>
+      </Card>
     </motion.li>
   );
 }
@@ -160,7 +207,10 @@ export default function Projects() {
 
   useEffect(() => onProjectChange(setSlug), []);
 
-  const featured = useMemo(() => projects.filter((p) => p.featured).sort((a, b) => a.featured - b.featured), [projects]);
+  const featured = useMemo(
+    () => projects.filter((p) => p.featured).sort((a, b) => a.featured - b.featured),
+    [projects]
+  );
   // Professional & personal work first; coursework/exam/concept projects are
   // grouped separately below so they don't dilute the main archive.
   const archive = useMemo(() => projects.filter((p) => !p.featured && !p.academic), [projects]);
@@ -182,6 +232,16 @@ export default function Projects() {
   }, [skill]);
 
   const active = slug ? ordered.find((p) => p.slug === slug) || null : null;
+
+  // The dialog's cover morphs out of the card that opened it. Only the first
+  // case study of each open session does: deep links and prev/next don't morph.
+  // (State is adjusted during render so the dialog mounts with the id already set.)
+  const [wasOpen, setWasOpen] = useState(Boolean(active));
+  const [morphSlug, setMorphSlug] = useState(null);
+  if (Boolean(active) !== wasOpen) {
+    setWasOpen(Boolean(active));
+    if (active) setMorphSlug(active.slug);
+  }
 
   // Keep the tab title in sync and record which case studies get read.
   useEffect(() => {
@@ -212,12 +272,18 @@ export default function Projects() {
       <div className="mb-12 flex flex-col gap-4 border-y border-line py-4 sm:flex-row sm:items-center sm:justify-between">
         <div role="group" aria-label={ui.projects.filterLabel} className="flex flex-wrap gap-2">
           {t.projects.categories.map((label, i) => (
-            <Chip key={label} as="button" pillId="project-filter" selected={category === i} onClick={() => setCategory(i)}>
+            <Chip
+              key={label}
+              as="button"
+              pillId="project-filter"
+              selected={category === i}
+              onClick={() => setCategory(i)}
+            >
               {i === 0 ? ui.projects.all : label}
             </Chip>
           ))}
           {skill && (
-            <Chip tone="signal" className="h-9 gap-2 pl-3.5 pr-1.5 text-sm">
+            <Chip tone="signal" className="h-9 coarse:h-11 gap-2 pl-3.5 pr-1.5">
               {fmt(ui.projects.skillFilter, { skill: skill.label })}
               <button
                 type="button"
@@ -252,13 +318,22 @@ export default function Projects() {
       )}
 
       {gridItems.length === 0 ? (
-        <p className="rounded-2xl border border-dashed border-line py-16 text-center text-muted">{ui.projects.empty}</p>
+        <p className="rounded-card border border-dashed border-line py-16 text-center text-muted">
+          {ui.projects.empty}
+        </p>
       ) : (
         <LayoutGroup>
-          <motion.ul layout className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <motion.ul layout aria-label={ui.projects.archive} className="grid gap-5 sm:grid-cols-2 lg:grid-cols-12">
             <AnimatePresence initial={false} mode="popLayout">
               {gridItems.map((p, i) => (
-                <ProjectCard key={p.id} project={p} ui={ui} language={language} index={i} />
+                <ProjectCard
+                  key={p.id}
+                  project={p}
+                  ui={ui}
+                  language={language}
+                  index={i}
+                  shape={bentoShape(i, gridItems.length)}
+                />
               ))}
             </AnimatePresence>
           </motion.ul>
@@ -303,7 +378,13 @@ export default function Projects() {
         </div>
       )}
 
-      <CaseStudyDialog project={active} list={navList} onClose={closeProject} onNavigate={navigate} />
+      <CaseStudyDialog
+        project={active}
+        list={navList}
+        morphSlug={morphSlug}
+        onClose={closeProject}
+        onNavigate={navigate}
+      />
     </Section>
   );
 }

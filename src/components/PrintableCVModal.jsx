@@ -1,4 +1,3 @@
-import React from 'react';
 import { createPortal } from 'react-dom';
 import { Printer, Download } from 'lucide-react';
 import { useCopy } from '../hooks/useCopy';
@@ -25,7 +24,12 @@ export default function PrintableCVModal({ isOpen, onClose }) {
         bodyClassName="bg-surface-2 p-3 sm:p-6"
         footer={
           <div className="flex flex-wrap items-center justify-end gap-2">
-            <Button variant="secondary" href="/cv-dandy-rahmat-zain.pdf" download="CV-Dandy-Rahmat-Zain.pdf" external={false}>
+            <Button
+              variant="secondary"
+              href="/cv-dandy-rahmat-zain.pdf"
+              download="CV-Dandy-Rahmat-Zain.pdf"
+              external={false}
+            >
               <Download size={16} aria-hidden="true" />
               {cv.downloadOriginal}
             </Button>
@@ -36,7 +40,7 @@ export default function PrintableCVModal({ isOpen, onClose }) {
           </div>
         }
       >
-        <div className="mx-auto max-w-[210mm] overflow-hidden rounded-xl shadow-card ring-1 ring-line">
+        <div className="mx-auto max-w-[210mm] overflow-hidden rounded-control shadow-card ring-1 ring-line">
           <CVDocument language={language} t={cv} />
         </div>
       </Dialog>

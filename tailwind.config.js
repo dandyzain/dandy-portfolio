@@ -1,3 +1,5 @@
+import plugin from 'tailwindcss/plugin';
+
 /** @type {import('tailwindcss').Config} */
 
 // Design tokens live as CSS variables in src/index.css (RGB channels, so
@@ -5,10 +7,7 @@
 const token = (name) => `rgb(var(--c-${name}) / <alpha-value>)`;
 
 export default {
-  content: [
-    "./index.html",
-    "./src/**/*.{js,ts,jsx,tsx}",
-  ],
+  content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   darkMode: 'class',
   theme: {
     extend: {
@@ -42,8 +41,21 @@ export default {
         content: '76rem',
         prose: '42rem',
       },
+      // Semantic radii. Values match the Tailwind classes they replace (xl, 2xl, 3xl).
       borderRadius: {
         '4xl': '2rem',
+        control: '0.75rem',
+        card: '1rem',
+        panel: '1.5rem',
+      },
+      // Named stacking layers, lowest first. Values match the classes they replace.
+      zIndex: {
+        raised: 10,
+        sticky: 40,
+        nav: 50,
+        dialog: 9999,
+        skip: 10000,
+        toast: 10001,
       },
       boxShadow: {
         card: '0 1px 2px rgb(var(--c-shadow) / 0.06), 0 8px 24px -12px rgb(var(--c-shadow) / 0.18)',
@@ -61,5 +73,11 @@ export default {
       },
     },
   },
-  plugins: [],
-}
+  plugins: [
+    // `coarse:` matches touch-first pointers only, so 44px touch targets apply
+    // there without changing the density of mouse layouts.
+    plugin(({ addVariant }) => {
+      addVariant('coarse', '@media (pointer: coarse)');
+    }),
+  ],
+};

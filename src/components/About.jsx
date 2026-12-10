@@ -1,9 +1,11 @@
-import React from 'react';
+import { useId, useState } from 'react';
 import { motion } from 'framer-motion';
-import { MapPin, Check } from 'lucide-react';
+import { Check, ChevronDown, MapPin } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
 import { useCopy } from '../hooks/useCopy';
+import { useMediaQuery } from '../hooks/useMediaQuery';
 import { sectionIndex } from '../data/sections';
+import { cn } from '../lib/cn';
 import { pop, reveal, rowRise, stagger, viewportOnce } from '../lib/motion';
 import Section from './ui/Section';
 import Reveal from './ui/Reveal';
@@ -11,7 +13,13 @@ import Reveal from './ui/Reveal';
 export default function About() {
   const { t, ui, language } = useCopy();
   const { personal } = portfolioData;
-  const [lead, ...rest] = personal.bio[language];
+  // Paragraphs 3–4 fold away below md. While folded they are inert, so screen
+  // readers and keyboard users skip them; the toggle reveals them.
+  const [lead, second, ...more] = personal.bio[language];
+  const [moreOpen, setMoreOpen] = useState(false);
+  const moreId = useId();
+  const isDesktop = useMediaQuery('(min-width: 768px)', true);
+  const folded = !isDesktop && !moreOpen;
 
   return (
     <Section
@@ -24,10 +32,38 @@ export default function About() {
       <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
         <Reveal className="lg:col-span-7">
           <p className="text-lg font-medium leading-relaxed text-ink sm:text-xl">{lead}</p>
-          <div className="mt-6 space-y-5 text-base leading-relaxed text-ink-2">
-            {rest.map((paragraph, i) => (
-              <p key={i}>{paragraph}</p>
-            ))}
+          <div className="mt-6 text-base leading-relaxed text-ink-2">
+            <p>{second}</p>
+            <div
+              id={moreId}
+              inert={folded ? '' : undefined}
+              className={cn(
+                'grid transition-[grid-template-rows] duration-base ease-out motion-reduce:transition-none print:!grid-rows-[1fr]',
+                moreOpen ? 'grid-rows-[1fr]' : 'max-md:grid-rows-[0fr]'
+              )}
+            >
+              <div className="min-h-0 overflow-hidden">
+                <div className="mt-5 space-y-5">
+                  {more.map((paragraph, i) => (
+                    <p key={i}>{paragraph}</p>
+                  ))}
+                </div>
+              </div>
+            </div>
+            <button
+              type="button"
+              aria-expanded={moreOpen}
+              aria-controls={moreId}
+              onClick={() => setMoreOpen((v) => !v)}
+              className="no-print mt-4 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-signal-ink md:hidden"
+            >
+              {moreOpen ? ui.about.showLess : ui.about.readMore}
+              <ChevronDown
+                size={16}
+                aria-hidden="true"
+                className={cn('transition-transform duration-base', moreOpen && 'rotate-180')}
+              />
+            </button>
           </div>
 
           <div className="mt-10 border-t border-line pt-6">
@@ -41,7 +77,11 @@ export default function About() {
               className="grid gap-x-6 gap-y-3 sm:grid-cols-2"
             >
               {t.about.principles.map((item) => (
-                <motion.li key={item} variants={rowRise} className="flex items-start gap-2.5 text-sm font-medium text-ink">
+                <motion.li
+                  key={item}
+                  variants={rowRise}
+                  className="flex items-start gap-2.5 text-sm font-medium text-ink"
+                >
                   <motion.span variants={pop} className="mt-0.5 shrink-0">
                     <Check size={16} className="text-signal-ink" aria-hidden="true" />
                   </motion.span>

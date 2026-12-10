@@ -1,4 +1,4 @@
-import React, { useId, useRef, useState } from 'react';
+import { useId, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, ChevronDown, Copy, FileText, Linkedin, Mail, MapPin, MessageCircle, Send } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
@@ -9,40 +9,12 @@ import { cn } from '../lib/cn';
 import Section from './ui/Section';
 import Button from './ui/Button';
 import Reveal from './ui/Reveal';
+import Card from './ui/Card';
+import Field, { inputCls } from './ui/Field';
 import { useToast } from './ui/Toast';
 import { track } from '../lib/analytics';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-
-function Field({ id, label, error, children }) {
-  return (
-    <div>
-      <label htmlFor={id} className="mb-1.5 block text-sm font-medium text-ink">
-        {label}
-      </label>
-      {children}
-      <AnimatePresence initial={false}>
-        {error && (
-          <motion.p
-            id={`${id}-error`}
-            initial={{ opacity: 0, y: -4 }}
-            animate={{ opacity: 1, y: 0, transition: { duration: duration.fast } }}
-            exit={{ opacity: 0 }}
-            className="mt-1.5 text-sm text-danger"
-          >
-            {error}
-          </motion.p>
-        )}
-      </AnimatePresence>
-    </div>
-  );
-}
-
-const inputCls = (invalid) =>
-  cn(
-    'w-full rounded-xl border bg-surface px-4 py-3 text-[0.95rem] text-ink placeholder:text-muted transition-[border-color,box-shadow] duration-fast focus:outline-none focus:ring-2',
-    invalid ? 'border-danger focus:ring-danger/25' : 'border-line focus:border-signal-ink focus:ring-signal/30'
-  );
 
 export default function Contact({ onOpenCVModal }) {
   const { t, ui, language } = useCopy();
@@ -52,7 +24,12 @@ export default function Contact({ onOpenCVModal }) {
   const toast = useToast();
   const uid = useId();
 
-  const [form, setForm] = useState({ name: '', email: '', service: tc.topicOptions[2]?.value || tc.topicOptions[0].value, message: '' });
+  const [form, setForm] = useState({
+    name: '',
+    email: '',
+    service: tc.topicOptions[2]?.value || tc.topicOptions[0].value,
+    message: '',
+  });
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState('idle'); // idle | opening | done | fallback
   const [website, setWebsite] = useState(''); // honeypot — humans never see it
@@ -95,7 +72,12 @@ export default function Contact({ onOpenCVModal }) {
     const celebrate = async () => {
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       const { default: confetti } = await import('canvas-confetti');
-      confetti({ particleCount: 70, spread: 70, origin: { y: 0.7 }, colors: ['#14B8A6', '#F59E0B', '#0E1220', '#5EEAD4'] });
+      confetti({
+        particleCount: 70,
+        spread: 70,
+        origin: { y: 0.7 },
+        colors: ['#14B8A6', '#F59E0B', '#0E1220', '#5EEAD4'],
+      });
     };
 
     // 1) Send through /api/contact (Resend).
@@ -136,7 +118,8 @@ export default function Contact({ onOpenCVModal }) {
     setTimeout(() => setStatus('fallback'), 600);
   };
 
-  const waText = language === 'id' ? 'Halo Dandy, saya tertarik bekerja sama dengan Anda.' : 'Hi Dandy, I’d like to work with you.';
+  const waText =
+    language === 'id' ? 'Halo Dandy, saya tertarik bekerja sama dengan Anda.' : 'Hi Dandy, I’d like to work with you.';
 
   const channels = [
     { label: c.email, value: personal.email, href: `mailto:${personal.email}`, icon: Mail, copy: true },
@@ -159,7 +142,7 @@ export default function Contact({ onOpenCVModal }) {
           >
             {channels.map(({ label, value, href, icon: Icon, copy }) => (
               <motion.li key={label} variants={rowRise} className="flex items-center gap-3 py-4">
-                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-line bg-surface text-ink-2">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-control border border-line bg-surface text-ink-2">
                   <Icon size={18} aria-hidden="true" />
                 </span>
                 <a
@@ -167,17 +150,21 @@ export default function Contact({ onOpenCVModal }) {
                   {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                   className="group min-w-0 flex-1"
                 >
-                  <span className="block font-mono text-[0.68rem] uppercase tracking-wider text-muted">{label}</span>
+                  <span className="block font-mono text-[0.75rem] uppercase tracking-wider text-muted">{label}</span>
                   <span className="flex items-center gap-1 truncate font-medium text-ink">
                     <span className="link-underline truncate">{value}</span>
-                    <ArrowUpRight size={14} aria-hidden="true" className="shrink-0 text-muted transition-transform duration-fast group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                    <ArrowUpRight
+                      size={14}
+                      aria-hidden="true"
+                      className="shrink-0 text-muted transition-transform duration-fast group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                    />
                   </span>
                 </a>
                 {copy && (
                   <button
                     type="button"
                     onClick={copyEmail}
-                    className="grid h-10 w-10 shrink-0 place-items-center rounded-xl text-muted transition-colors hover:bg-surface-2 hover:text-ink"
+                    className="grid h-10 w-10 coarse:h-11 coarse:w-11 shrink-0 place-items-center rounded-control text-muted transition-colors hover:bg-surface-2 hover:text-ink"
                     aria-label={ui.common.copyEmail}
                     title={ui.common.copyEmail}
                   >
@@ -187,28 +174,28 @@ export default function Contact({ onOpenCVModal }) {
               </motion.li>
             ))}
             <motion.li variants={rowRise} className="flex items-center gap-3 py-4">
-              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-line bg-surface text-ink-2">
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-control border border-line bg-surface text-ink-2">
                 <MapPin size={18} aria-hidden="true" />
               </span>
               <div>
-                <span className="block font-mono text-[0.68rem] uppercase tracking-wider text-muted">{c.location}</span>
+                <span className="block font-mono text-[0.75rem] uppercase tracking-wider text-muted">{c.location}</span>
                 <span className="font-medium text-ink">{c.timezone}</span>
               </div>
             </motion.li>
           </motion.ul>
 
-          <div className="mt-8 rounded-2xl border border-line bg-surface p-5">
+          <Card className="mt-8 p-5">
             <p className="font-display text-lg font-semibold">{c.cvTitle}</p>
             <p className="mt-1 text-sm text-ink-2">{c.cvBody}</p>
             <Button variant="secondary" className="mt-4" onClick={onOpenCVModal}>
               <FileText size={16} aria-hidden="true" />
               {ui.hero.ctaCV}
             </Button>
-          </div>
+          </Card>
         </Reveal>
 
         <Reveal delay={0.08} className="lg:col-span-7">
-          <div className="rounded-3xl border border-line bg-surface p-6 shadow-card sm:p-8">
+          <Card radius="panel" elevated className="p-6 sm:p-8">
             <AnimatePresence mode="wait" initial={false}>
               {status === 'done' || status === 'fallback' ? (
                 <motion.div
@@ -233,14 +220,19 @@ export default function Contact({ onOpenCVModal }) {
                         strokeLinecap="round"
                         strokeLinejoin="round"
                         initial={{ pathLength: 0 }}
-                        animate={{ pathLength: 1, transition: { duration: duration.slow, ease: ease.out, delay: 0.15 } }}
+                        animate={{
+                          pathLength: 1,
+                          transition: { duration: duration.slow, ease: ease.out, delay: 0.15 },
+                        }}
                       />
                     </svg>
                   </motion.span>
                   <h3 className="mt-5 text-2xl font-semibold">{status === 'done' ? c.doneTitle : c.fallbackTitle}</h3>
                   <p className="mt-2 text-ink-2">{status === 'done' ? c.doneBody : c.fallbackBody}</p>
                   <div className="mt-4 flex flex-wrap items-center gap-2">
-                    <code className="rounded-lg bg-surface-2 px-3 py-2 font-mono text-sm text-ink">{personal.email}</code>
+                    <code className="rounded-lg bg-surface-2 px-3 py-2 font-mono text-sm text-ink">
+                      {personal.email}
+                    </code>
                     <Button variant="secondary" size="sm" onClick={copyEmail}>
                       <Copy size={14} aria-hidden="true" />
                       {ui.common.copyEmail}
@@ -295,14 +287,23 @@ export default function Contact({ onOpenCVModal }) {
                   </div>
                   <Field id={`${uid}-service`} label={tc.topicLabel}>
                     <div className="relative">
-                      <select id={`${uid}-service`} value={form.service} onChange={set('service')} className={cn(inputCls(false), 'appearance-none pr-10')}>
+                      <select
+                        id={`${uid}-service`}
+                        value={form.service}
+                        onChange={set('service')}
+                        className={cn(inputCls(false), 'appearance-none pr-10')}
+                      >
                         {tc.topicOptions.map((opt) => (
                           <option key={opt.value} value={opt.value}>
                             {opt.label}
                           </option>
                         ))}
                       </select>
-                      <ChevronDown size={16} aria-hidden="true" className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-muted" />
+                      <ChevronDown
+                        size={16}
+                        aria-hidden="true"
+                        className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-muted"
+                      />
                     </div>
                   </Field>
                   <Field id={`${uid}-message`} label={tc.messageLabel} error={errors.message}>
@@ -321,7 +322,14 @@ export default function Contact({ onOpenCVModal }) {
                   <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
                     <label>
                       Website
-                      <input type="text" name="website" tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} />
+                      <input
+                        type="text"
+                        name="website"
+                        tabIndex={-1}
+                        autoComplete="off"
+                        value={website}
+                        onChange={(e) => setWebsite(e.target.value)}
+                      />
                     </label>
                   </div>
                   <Button type="submit" size="lg" className="w-full sm:w-auto" disabled={status === 'opening'}>
@@ -331,7 +339,7 @@ export default function Contact({ onOpenCVModal }) {
                 </motion.form>
               )}
             </AnimatePresence>
-          </div>
+          </Card>
         </Reveal>
       </div>
     </Section>

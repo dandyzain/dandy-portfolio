@@ -1,24 +1,9 @@
-import React from 'react';
 import { Mail, Phone, MapPin, Linkedin } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
+import { cvKeyProjects, cvKeyProjectsTitle, cvSkillLines } from '../data/cvContent';
 
 // The A4 CV content. Rendered inside the CV dialog (screen) and in a
 // print-only container (print). Always light: it represents paper.
-const KEY_PROJECTS = [
-  ['Asset Management & WFM System v2.1', 'PM & CM work orders, dynamic QR code tagging, GPS tracking, Oracle DB.'],
-  ['LION — NOC Submarine Cable GIS', 'Web GIS submarine cable mapping, KML/KMZ overlay, vessel hazard buffer alerts.'],
-  ['NOC-RAN — Radio Access Center', 'Nationwide 4G/5G cellular tower monitoring, alarm telemetry, Redis caching.'],
-  ['RENATA — HR Talent & E-Learning', 'Recruitment pipeline, corporate LMS, technical skill competency matrix.'],
-  ['WBS — Whistleblowing System', 'Encrypted compliance incident reporting, tiered investigation workflows.'],
-  ['KEPO & TSA — Docs & Tower Audit', 'Dynamic PDF watermarking repository & tower site activity telemetry audit.'],
-];
-
-const SKILL_LINES = [
-  ['Frontend', 'React, Next.js, Vue, Nuxt, Tailwind CSS, TypeScript'],
-  ['Backend', 'Laravel, Express.js, PHP, Node.js, MySQL, PostgreSQL, Redis'],
-  ['Mobile', 'Flutter, Kotlin Native, Android SDK, Firebase'],
-  ['Tools & AI', 'Git/GitHub, Docker, AI Prompting, Systems Thinking'],
-];
 
 function H({ children }) {
   return (
@@ -35,10 +20,16 @@ export default function CVDocument({ language, t, id }) {
       <header className="mb-6 flex flex-col justify-between gap-4 border-b-2 border-[#0E1220] pb-6 sm:flex-row sm:items-end">
         <div className="flex items-center gap-4">
           <div className="h-24 w-20 shrink-0 overflow-hidden rounded-lg border border-[#DDDAD1] bg-[#EFEDE7]">
-            <img src="/images/portrait-320.webp" alt={personal.fullName} className="h-full w-full object-cover object-top" />
+            <img
+              src="/images/portrait-320.webp"
+              alt={personal.fullName}
+              className="h-full w-full object-cover object-top"
+            />
           </div>
           <div>
-            <h1 className="font-display text-[26px] font-semibold leading-tight tracking-tight text-[#0E1220]">{personal.fullName}</h1>
+            <h1 className="font-display text-[26px] font-semibold leading-tight tracking-tight text-[#0E1220]">
+              {personal.fullName}
+            </h1>
             <p className="mt-0.5 text-sm font-semibold text-[#0F766E]">{personal.role[language]}</p>
             <p className="mt-1 max-w-md text-xs italic text-[#585F72]">“{personal.tagline}”</p>
           </div>
@@ -58,7 +49,7 @@ export default function CVDocument({ language, t, id }) {
           </li>
           <li className="flex items-center gap-1.5 sm:justify-end">
             <Linkedin size={12} aria-hidden="true" />
-            linkedin.com/in/dandy-zain-ab380a290
+            {personal.linkedin.replace(/^https?:\/\/(www\.)?/, '')}
           </li>
         </ul>
       </header>
@@ -93,14 +84,14 @@ export default function CVDocument({ language, t, id }) {
       </section>
 
       <section className="cv-avoid-break mb-6">
-        <H>{language === 'en' ? 'Key Enterprise Projects (Telkominfra)' : 'Proyek Unggulan Enterprise (Telkominfra)'}</H>
+        <H>{cvKeyProjectsTitle[language]}</H>
         <div className="grid grid-cols-1 gap-2 text-xs sm:grid-cols-2">
-          {KEY_PROJECTS.map(([title, desc], i) => (
-            <div key={title}>
+          {cvKeyProjects.map((project, i) => (
+            <div key={project.title}>
               <p className="font-semibold">
-                {i + 1}. {title}
+                {i + 1}. {project.title}
               </p>
-              <p className="text-[11px] text-[#585F72]">{desc}</p>
+              <p className="text-[11px] text-[#585F72]">{project.description[language]}</p>
             </div>
           ))}
         </div>
@@ -137,10 +128,10 @@ export default function CVDocument({ language, t, id }) {
       <section className="cv-avoid-break">
         <H>{t.skillsTitle}</H>
         <div className="grid grid-cols-2 gap-2 text-xs sm:grid-cols-4">
-          {SKILL_LINES.map(([k, v]) => (
-            <div key={k}>
-              <span className="mb-0.5 block font-semibold">{k}</span>
-              <span className="text-[11px] text-[#585F72]">{v}</span>
+          {cvSkillLines.map((line) => (
+            <div key={line.label.en}>
+              <span className="mb-0.5 block font-semibold">{line.label[language]}</span>
+              <span className="text-[11px] text-[#585F72]">{line.value[language]}</span>
             </div>
           ))}
         </div>

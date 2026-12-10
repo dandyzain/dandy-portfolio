@@ -13,17 +13,17 @@
 ------------------------------------------------------------------- */
 @layer base {
   :root {
-    --c-bg: 247 246 242;        /* paper  #F7F6F2 */
+    --c-bg: 247 246 242; /* paper  #F7F6F2 */
     --c-surface: 255 255 255;
     --c-surface-2: 239 237 231;
-    --c-ink: 14 18 32;          /* ink    #0E1220 */
+    --c-ink: 14 18 32; /* ink    #0E1220 */
     --c-ink-2: 52 58 76;
-    --c-muted: 88 95 114;       /* 5.6:1 on paper */
+    --c-muted: 88 95 114; /* 5.6:1 on paper */
     --c-line: 221 218 209;
-    --c-signal: 20 184 166;     /* teal   #14B8A6 (decorative) */
+    --c-signal: 20 184 166; /* teal   #14B8A6 (decorative) */
     --c-signal-ink: 15 118 110; /* #0F766E — 5.4:1 on white */
-    --c-amber: 245 158 11;      /* #F59E0B (decorative) */
-    --c-amber-ink: 180 83 9;    /* #B45309 */
+    --c-amber: 245 158 11; /* #F59E0B (decorative) */
+    --c-amber-ink: 180 83 9; /* #B45309 */
     --c-danger: 190 18 60;
     --c-shadow: 14 18 32;
     --grid-line: rgb(14 18 32 / 0.06);
@@ -34,14 +34,14 @@
   }
 
   .dark {
-    --c-bg: 9 13 24;            /* #090D18 */
+    --c-bg: 9 13 24; /* #090D18 */
     --c-surface: 16 21 37;
     --c-surface-2: 24 31 52;
     --c-ink: 236 238 243;
     --c-ink-2: 196 201 214;
-    --c-muted: 145 153 173;     /* 6.9:1 on bg */
+    --c-muted: 145 153 173; /* 6.9:1 on bg */
     --c-line: 39 48 74;
-    --c-signal: 45 212 191;     /* #2DD4BF */
+    --c-signal: 45 212 191; /* #2DD4BF */
     --c-signal-ink: 94 234 212; /* #5EEAD4 */
     --c-amber: 251 191 36;
     --c-amber-ink: 252 211 77;
@@ -57,7 +57,16 @@
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  /* Tablet: the section pill bar sits under the navbar, so anchored sections need room for it. */
+  @media (min-width: 768px) and (max-width: 1023.98px) {
+    html {
+      scroll-padding-top: calc(var(--nav-h) + 4rem);
+    }
   }
 
   body {
@@ -76,12 +85,17 @@
     border-radius: 6px;
   }
 
-  h1, h2, h3, h4 {
+  h1,
+  h2,
+  h3,
+  h4 {
     @apply font-display text-ink;
     text-wrap: balance;
   }
 
-  p { text-wrap: pretty; }
+  p {
+    text-wrap: pretty;
+  }
 }
 
 @layer components {
@@ -114,32 +128,60 @@
   }
 
   .skip-link {
-    @apply fixed left-4 top-3 z-[10000] -translate-y-24 rounded-lg bg-ink px-4 py-2 text-sm font-semibold text-bg transition-transform duration-fast;
+    @apply fixed left-4 top-3 z-skip -translate-y-24 rounded-lg bg-ink px-4 py-2 text-sm font-semibold text-bg transition-transform duration-fast;
   }
-  .skip-link:focus { @apply translate-y-0; }
+  .skip-link:focus {
+    @apply translate-y-0;
+  }
 
   /* Cursor spotlight overlay: parent sets --mx/--my via useSpotlight(). */
   .spotlight {
     @apply pointer-events-none absolute inset-0 rounded-[inherit] opacity-0 transition-opacity duration-base;
-    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgb(var(--c-signal) / 0.12), transparent 60%);
+    background: radial-gradient(
+      420px circle at var(--mx, 50%) var(--my, 50%),
+      rgb(var(--c-signal) / 0.12),
+      transparent 60%
+    );
   }
   .group:hover > .spotlight,
-  .group:focus-visible > .spotlight { @apply opacity-100; }
+  .group:focus-visible > .spotlight {
+    @apply opacity-100;
+  }
 
   /* Soft expanding ring for live-status dots. */
   @keyframes status-ping {
-    0% { transform: scale(1); opacity: 0.55; }
-    80%, 100% { transform: scale(2.6); opacity: 0; }
+    0% {
+      transform: scale(1);
+      opacity: 0.55;
+    }
+    80%,
+    100% {
+      transform: scale(2.6);
+      opacity: 0;
+    }
   }
-  .status-ping { animation: status-ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite; }
+  .status-ping {
+    animation: status-ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+  /* Ambient motion paused by the reader (MotionContext): keep the dot, drop the ring. */
+  html[data-ambient='paused'] .status-ping {
+    animation: none;
+    opacity: 0;
+  }
 
   /* Teal gradient accent for headline words, with a glint that sweeps across
-     every few seconds (static gradient for reduced motion). */
+     once on load (static gradient for reduced motion). */
   .text-accent {
-    background-image: linear-gradient(105deg,
-      rgb(var(--c-signal-ink)) 0%, rgb(var(--c-signal-ink)) 38%,
-      rgb(var(--c-signal)) 48%, rgb(var(--c-amber)) 52%, rgb(var(--c-signal)) 56%,
-      rgb(var(--c-signal-ink)) 66%, rgb(var(--c-signal-ink)) 100%);
+    background-image: linear-gradient(
+      105deg,
+      rgb(var(--c-signal-ink)) 0%,
+      rgb(var(--c-signal-ink)) 38%,
+      rgb(var(--c-signal)) 48%,
+      rgb(var(--c-amber)) 52%,
+      rgb(var(--c-signal)) 56%,
+      rgb(var(--c-signal-ink)) 66%,
+      rgb(var(--c-signal-ink)) 100%
+    );
     background-size: 300% 100%;
     background-position: 100% 0;
     -webkit-background-clip: text;
@@ -148,33 +190,65 @@
     -webkit-text-fill-color: transparent;
   }
   @keyframes accent-glint {
-    0%, 55% { background-position: 100% 0; }
-    85%, 100% { background-position: 0% 0; }
+    0%,
+    55% {
+      background-position: 100% 0;
+    }
+    85%,
+    100% {
+      background-position: 0% 0;
+    }
   }
   @media (prefers-reduced-motion: no-preference) {
-    .text-accent { animation: accent-glint 5.5s ease-in-out 1.6s infinite; }
+    .text-accent {
+      animation: accent-glint 1.4s ease-in-out 1.6s 1;
+    }
   }
-
+  /* Forced colors drop background-clip text, so use the system text color. */
+  @media (forced-colors: active) {
+    .text-accent {
+      background: none;
+      color: CanvasText;
+      -webkit-text-fill-color: CanvasText;
+      animation: none;
+    }
+  }
+  html[data-ambient='paused'] .text-accent {
+    animation: none;
+  }
 }
 
 @layer utilities {
-  .scrollbar-none { scrollbar-width: none; }
-  .scrollbar-none::-webkit-scrollbar { display: none; }
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 /* Scrollbar */
-::-webkit-scrollbar { width: 10px; height: 10px; }
-::-webkit-scrollbar-track { background: rgb(var(--c-bg)); }
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: rgb(var(--c-bg));
+}
 ::-webkit-scrollbar-thumb {
   background: rgb(var(--c-line));
   border-radius: 9999px;
   border: 2px solid rgb(var(--c-bg));
 }
-::-webkit-scrollbar-thumb:hover { background: rgb(var(--c-muted)); }
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--c-muted));
+}
 
 /* Respect reduced motion for any CSS animation/transition */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
@@ -184,23 +258,66 @@
 /* ---------------- Print: clean A4 CV ----------------
    The CV dialog mounts a .print-only copy directly under <body>.
    When printing, every other top-level node is removed from layout. */
-.print-only { display: none; }
+.print-only {
+  display: none;
+}
 
 @media print {
-  @page { size: A4; margin: 12mm 12mm 14mm; }
-  html, body {
+  @page {
+    size: A4;
+    margin: 12mm 12mm 14mm;
+  }
+  html,
+  body {
     background: #fff !important;
     overflow: visible !important;
     padding: 0 !important;
     height: auto !important;
   }
-  body > *:not(.print-only) { display: none !important; }
-  .print-only { display: block !important; }
-  .print-only .cv-paper { padding: 0 !important; }
-  .cv-avoid-break { break-inside: avoid; }
+  body > *:not(.print-only) {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .print-only .cv-paper {
+    padding: 0 !important;
+  }
+  .cv-avoid-break {
+    break-inside: avoid;
+  }
   * {
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
-  .no-print { display: none !important; }
+  .no-print {
+    display: none !important;
+  }
+}
+
+/* Theme change: the new theme opens as a circle from the control that was pressed
+   (ThemeContext sets --vt-x / --vt-y / --vt-r). Under reduced motion the theme
+   changes at once and no transition is started. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) {
+  animation: none;
+}
+::view-transition-new(root) {
+  animation: theme-reveal 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes theme-reveal {
+  from {
+    clip-path: circle(0px at var(--vt-x, 100%) var(--vt-y, 0px));
+  }
+  to {
+    clip-path: circle(var(--vt-r, 150vmax) at var(--vt-x, 100%) var(--vt-y, 0px));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-new(root) {
+    animation: none;
+  }
 }

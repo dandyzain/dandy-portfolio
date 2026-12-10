@@ -1,0 +1,14 @@
+# Build output and generated files
+dist
+node_modules
+coverage
+playwright-report
+.lighthouseci
+test-results
+package-lock.json
+
+# Static assets (binary or generated)
+public
+
+# Prose is edited by hand
+*.md

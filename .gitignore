@@ -10,6 +10,9 @@ lerna-debug.log*
 node_modules
 dist
 dist-ssr
+coverage
+playwright-report
+test-results
 *.local
 
 # Editor directories and files
@@ -25,3 +28,6 @@ dist-ssr
 
 # Vercel CLI project link
 .vercel
+
+# Lighthouse CI reports (generated)
+.lighthouseci

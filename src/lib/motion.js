@@ -2,8 +2,10 @@
 // Rules:
 // - animate transform/opacity only (plus SVG stroke offsets for the "cable");
 // - scroll reveals play once;
-// - the only repeating motion is the hero's ambient signal pulse and the
-//   status dot, both paused off-screen and disabled for reduced motion;
+// - the only repeating motion is two ambient loops, the hero's signal pulse and
+//   status dot. Both stop off-screen, when the reader pauses ambient motion in the
+//   footer (MotionContext), and for reduced motion. The headline decode runs two
+//   passes and settles; nothing else repeats;
 // - pointer effects (tilt, magnetic, spotlight) only on fine pointers.
 
 export const duration = {
@@ -44,6 +46,13 @@ export const dialogMotion = {
     initial: { opacity: 0, y: 24, scale: 0.98 },
     animate: { opacity: 1, y: 0, scale: 1, transition: { duration: duration.slow, ease: ease.out } },
     exit: { opacity: 0, y: 12, scale: 0.98, transition: { duration: duration.fast, ease: ease.inOut } },
+  },
+  // Reduced motion: fade only. A transform here would sit at its start value for a
+  // frame or two and then snap into place.
+  panelFade: {
+    initial: { opacity: 0 },
+    animate: { opacity: 1, transition: { duration: duration.base } },
+    exit: { opacity: 0, transition: { duration: duration.fast } },
   },
 };
 

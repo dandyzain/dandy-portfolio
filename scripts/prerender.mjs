@@ -42,14 +42,16 @@ const HOME = {
     description:
       'Full Stack & Mobile Developer at Telkominfra (Telkom Group). Case studies in GIS, real-time telemetry, workflow automation and RAG search — Laravel, Vue, React, Next.js, React Native, Flutter.',
     ogTitle: 'Dandy Rahmat Zain — Full Stack & Mobile Developer',
-    ogDescription: 'I build mission-critical systems — from submarine cable monitoring to mobile apps. Case studies, experience and CV.',
+    ogDescription:
+      'I build mission-critical systems — from submarine cable monitoring to mobile apps. Case studies, experience and CV.',
   },
   id: {
     title: 'Dandy Rahmat Zain | Portofolio Full Stack & Mobile Developer',
     description:
       'Full Stack & Mobile Developer di Telkominfra (Telkom Group). Studi kasus GIS, telemetri real-time, otomasi workflow, dan pencarian RAG — Laravel, Vue, React, Next.js, React Native, Flutter.',
     ogTitle: 'Dandy Rahmat Zain — Full Stack & Mobile Developer',
-    ogDescription: 'Saya membangun sistem misi-kritis — dari pemantauan kabel bawah laut hingga aplikasi mobile. Studi kasus, pengalaman, dan CV.',
+    ogDescription:
+      'Saya membangun sistem misi-kritis — dari pemantauan kabel bawah laut hingga aplikasi mobile. Studi kasus, pengalaman, dan CV.',
   },
 };
 
@@ -62,10 +64,25 @@ const person = {
   url: `${SITE_URL}/`,
   image: abs('/images/portrait-640.webp'),
   worksFor: { '@type': 'Organization', name: 'PT. Infrastruktur Telekomunikasi Indonesia (Telkominfra)' },
-  alumniOf: education?.[0]?.institution ? { '@type': 'CollegeOrUniversity', name: education[0].institution } : undefined,
+  alumniOf: education?.[0]?.institution
+    ? { '@type': 'CollegeOrUniversity', name: education[0].institution }
+    : undefined,
   address: { '@type': 'PostalAddress', addressLocality: 'Jakarta', addressCountry: 'ID' },
   sameAs: [personal.linkedin, personal.github].filter(Boolean),
-  knowsAbout: ['Laravel', 'Vue.js', 'React', 'Next.js', 'React Native', 'Flutter', 'Kotlin', 'GIS', 'Leaflet', 'Redis', 'PostgreSQL', 'RAG'],
+  knowsAbout: [
+    'Laravel',
+    'Vue.js',
+    'React',
+    'Next.js',
+    'React Native',
+    'Flutter',
+    'Kotlin',
+    'GIS',
+    'Leaflet',
+    'Redis',
+    'PostgreSQL',
+    'RAG',
+  ],
 };
 
 function pagesFor(lang) {
@@ -78,7 +95,10 @@ function pagesFor(lang) {
     ogDescription: HOME[lang].ogDescription,
     image: abs('/og-image.jpg'),
     type: 'website',
-    jsonld: { '@context': 'https://schema.org', '@graph': [person, { '@type': 'WebSite', url: `${SITE_URL}/`, name: personal.fullName, inLanguage: lang }] },
+    jsonld: {
+      '@context': 'https://schema.org',
+      '@graph': [person, { '@type': 'WebSite', url: `${SITE_URL}/`, name: personal.fullName, inLanguage: lang }],
+    },
     priority: '1.0',
   };
   const work = projects.map((p) => {
@@ -88,6 +108,8 @@ function pagesFor(lang) {
     const summary = clip(study ? study.problem[lang] : p.description[lang]);
     const caseLabel = lang === 'id' ? 'Studi kasus' : 'Case study';
     return {
+      // The case study's first screenshot is its LCP image on a deep link; the head asks for it early.
+      heroShot: p.shots?.[0]?.src ?? null,
       path: `${prefix(lang)}/work/${p.slug}`,
       alt: { en: `/work/${p.slug}`, id: `/id/work/${p.slug}` },
       title: `${name}${sub ? ` — ${sub}` : ''} | ${caseLabel} · Dandy Rahmat Zain`,
@@ -143,6 +165,12 @@ function headFor(page, lang) {
     `<meta name="twitter:description" content="${esc(page.ogDescription)}" />`,
     `<meta name="twitter:image" content="${esc(page.image)}" />`,
     `<script type="application/ld+json">${JSON.stringify(page.jsonld).replace(/</g, '\\u003c')}</script>`,
+    // Same URLs and sizes as the case-study cover image (CaseStudyDialog), so the browser reuses this fetch.
+    ...(page.heroShot
+      ? [
+          `<link rel="preload" as="image" href="${esc(`${page.heroShot}-960.webp`)}" imagesrcset="${esc(`${page.heroShot}-960.webp 960w, ${page.heroShot}-1600.webp 1600w`)}" imagesizes="(min-width: 1024px) 64rem, 100vw" fetchpriority="high" />`,
+        ]
+      : []),
   ];
   return tags.map((t) => `    ${t}`).join('\n');
 }
@@ -162,7 +190,10 @@ async function main() {
   let count = 0;
   for (const lang of LANGS) {
     for (const page of pagesFor(lang)) {
-      const html = `${before}${SEO_START}\n${headFor(page, lang)}\n    ${SEO_END}${after}`.replace('<html lang="en">', `<html lang="${lang}">`);
+      const html = `${before}${SEO_START}\n${headFor(page, lang)}\n    ${SEO_END}${after}`.replace(
+        '<html lang="en">',
+        `<html lang="${lang}">`
+      );
       const file = join(DIST, page.path, 'index.html');
       await mkdir(dirname(file), { recursive: true });
       await writeFile(file, html);
@@ -191,7 +222,10 @@ ${sitemap
 </urlset>
 `;
   await writeFile(join(DIST, 'sitemap.xml'), xml);
-  await writeFile(join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
+  await writeFile(
+    join(DIST, 'robots.txt'),
+    `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${SITE_URL}/sitemap.xml\n`
+  );
 
   console.log(`prerender: ${count} pages, sitemap with ${sitemap.length * 2} URLs → ${SITE_URL}`);
 }

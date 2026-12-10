@@ -69,11 +69,19 @@ export default async function handler(req, res) {
   if (!name || !EMAIL_RE.test(email) || message.length < 10) {
     return res.status(422).json({ ok: false, error: 'invalid_fields' });
   }
-  if (name.length > LIMITS.name || email.length > LIMITS.email || service.length > LIMITS.service || message.length > LIMITS.message) {
+  if (
+    name.length > LIMITS.name ||
+    email.length > LIMITS.email ||
+    service.length > LIMITS.service ||
+    message.length > LIMITS.message
+  ) {
     return res.status(422).json({ ok: false, error: 'too_long' });
   }
 
-  const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'unknown';
+  const ip =
+    String(req.headers['x-forwarded-for'] || '')
+      .split(',')[0]
+      .trim() || 'unknown';
   if (rateLimited(ip)) {
     return res.status(429).json({ ok: false, error: 'rate_limited' });
   }
